@@ -440,6 +440,25 @@ public class LanguageTests
     }
 }
 
+public class SystemCheckTests
+{
+    static SystemCheck Good() => new SystemCheck { Build = 22631, Windows = "Windows 11 23H2", Cpu = "x", MemoryGb = 16, Adapter = true, LowEnergy = true, RadioOn = true, SendError = "" };
+    static string States(SystemCheck c) => string.Join(" ", c.Judge().Select(i => i.state));
+
+    [Fact]
+    public void JudgesWhatIsMissing()
+    {
+        Assert.Equal("ok ok ok ok ok", States(Good()));
+        var c = Good(); c.Build = 17134; c.MemoryGb = 2; Assert.Equal("warn ok warn ok ok", States(c));
+        c = Good(); c.Build = 9600; Assert.StartsWith("bad", States(c));
+        c = Good(); c.Adapter = c.LowEnergy = c.RadioOn = false; c.SendError = null; Assert.Equal("ok ok ok bad warn", States(c));
+        c = Good(); c.LowEnergy = false; c.SendError = null; Assert.Equal("ok ok ok bad warn", States(c));
+        c = Good(); c.RadioOn = false; c.SendError = null; Assert.Equal("ok ok ok bad warn", States(c));
+        c = Good(); c.BluetoothKnown = false; c.SendError = null; Assert.Equal("ok ok ok warn warn", States(c));
+        c = Good(); c.SendError = "NotSupported"; Assert.Equal("ok ok ok ok bad", States(c)); Assert.Equal("NotSupported", c.Judge().Last().values["value"]);
+    }
+}
+
 static class StreamExtensions
 {
     public static byte[] ToBytes(this System.IO.Stream s) { using (s) { var m = new System.IO.MemoryStream(); s.CopyTo(m); return m.ToArray(); } }

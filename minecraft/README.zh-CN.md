@@ -11,7 +11,7 @@
 
 如果两个都安装，每次受伤会反应两次。
 
-从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.1 或更高版本）下载 jar，或[自行构建](#构建)到 `dist\minecraft`。
+从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.2 或更高版本）下载 jar，或[自行构建](#构建)到 `dist\minecraft`。
 
 ## DamageBuzz
 
@@ -19,10 +19,10 @@
 
 | 文件 | 支持版本 | 已实际启动确认的版本 |
 | --- | --- | --- |
-| `DamageBuzz-3.0.1-fabric.jar` | 1.14 及以后 | 26.1.2 |
-| `DamageBuzz-3.0.1-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
-| `DamageBuzz-3.0.1-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.0.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.2-fabric.jar` | 1.14 及以后 | 26.1.2 |
+| `DamageBuzz-3.0.2-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
+| `DamageBuzz-3.0.2-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.0.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 如果 LoveSpouse 未运行，会在后台自动启动，并随游戏一起结束（仅限 Windows）。如果先打开 LoveSpouse 窗口，则会使用该窗口。
 

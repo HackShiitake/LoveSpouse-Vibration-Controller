@@ -6,7 +6,30 @@
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:,">
 <body>
-<div class="app">
+<div class="hello" id="hello" hidden><div>
+  <header><h1>はじめに</h1><label class="lang"><span aria-hidden="true">🌐</span><select id="lang-first" aria-label="言語"></select></label></header>
+  <section>
+    <h2>PCの動作チェック</h2>
+    <ul class="checks" id="checks" role="status"><li><span>確認しています…</span></li></ul>
+    <p class="hint" id="check-sum"></p>
+    <div class="row"><button class="btn" id="recheck">もう一度チェック</button></div>
+  </section>
+  <section>
+    <h2>免責事項</h2>
+    <ul class="rules">
+      <li data-t>このソフトは無保証です。使ったことで起きたけが、体調不良、玩具やPCの故障、その他の損害について、作者は法律で認められる範囲で一切の責任を負いません。</li>
+      <li data-t>玩具メーカーや公式アプリとは関係のない、非公式のソフトです。</li>
+      <li data-t>自分の責任で使ってください。共有URLでほかの人に操作してもらう場合も同じです。</li>
+      <li data-t><b>痛みや異常を感じたら、すぐに玩具本体の電源を切ってください。</b></li>
+      <li data-t>ペースメーカーなどの医療機器を使っている人、妊娠中の人、体調に不安がある人は、先に医師に相談してください。</li>
+      <li data-t>18歳以上の人だけが使えます。</li>
+    </ul>
+    <label class="field" id="agree-row">18歳以上で、上の内容を読んで同意します<input type="checkbox" id="agree-ok"></label>
+    <div class="row"><button class="btn" id="decline">同意しないで終了</button><button class="btn main" id="agree" disabled>同意して始める</button></div>
+    <div class="row"><button class="btn main" id="hello-close" hidden>閉じる</button></div>
+  </section>
+</div></div>
+<div class="app" id="app">
   <div class="notice" id="notice" role="alert" hidden></div>
   <main class="stage">
     <section class="now">
@@ -96,7 +119,7 @@
         </div>
       </div>
     </section>
-    <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label>
+    <div class="lang"><button id="about">動作チェック・免責</button><label><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label></div>
   </aside>
 </div>
 <script type="module" src="app.js"></script>

@@ -12,7 +12,7 @@ namespace LoveSpouse
 {
     public static class Program
     {
-        public const string Version = "3.0.1";
+        public const string Version = "3.0.2";
 
         [STAThread]
         static int Main(string[] args)
@@ -104,7 +104,7 @@ namespace LoveSpouse
                     engine.SetChannel(channel);
                     LocalApi api = null;
                     string notice = null;
-                    try { api = new LocalApi(engine, patterns, host, port, share.Pause, () => share.Locked); }
+                    try { api = new LocalApi(engine, patterns, host, port, share.Pause, () => share.Locked || !Consent.Given); }
                     catch (HttpListenerException e) { notice = ApiError(e, host, port); }
                     using (var form = new MainForm(engine, patterns, share, notice))
                     using (var show = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEvent))

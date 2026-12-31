@@ -17,7 +17,7 @@ Controla juguetes Bluetooth de tipo Love Spouse desde Windows.
 ## Primeros pasos
 
 1. Activa el Bluetooth del PC
-2. Descarga `LSVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 o posterior) o [compílalo](#desarrollo), y ábrelo
+2. Descarga `LSVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.2 o posterior) o [compílalo](#desarrollo), y ábrelo
 3. Usa el control deslizante, un ritmo o un patrón
 
 En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la ventana, salvo que los «Efectos de transparencia» estén desactivados en Windows.
@@ -25,6 +25,17 @@ En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la 
 `Esc` o el botón Parar lo detienen al instante (salvo con la parada bloqueada). Las teclas `1`–`9` cambian la intensidad y `0` para.
 
 Al cerrar la ventana, la app sigue en marcha en la bandeja del sistema, con la vibración, el enlace y la API activos. Haz clic en el icono para recuperar la ventana, o clic derecho para Parar y Salir. Al salir, el juguete se detiene.
+
+## Aviso legal
+
+La primera vez se comprueba el PC (Windows, CPU, memoria, Bluetooth y un envío de prueba) y se muestra este aviso. No se puede controlar nada hasta aceptarlo. Se puede volver a abrir desde abajo a la derecha.
+
+- Este software se ofrece sin garantía. En la medida en que lo permita la ley, el autor no se hace responsable de lesiones, problemas de salud, daños en el juguete o el PC ni de ninguna otra pérdida derivada de su uso
+- Es software no oficial, sin relación con el fabricante del juguete ni con la app oficial
+- Úsalo bajo tu propia responsabilidad, también si dejas que otros controlen mediante un enlace o usas el mod o el plugin de Minecraft
+- **Si sientes dolor o algo extraño, apaga enseguida el juguete con su propio botón**
+- Si usas un marcapasos u otro dispositivo médico, estás embarazada o tienes dudas sobre tu salud, consulta antes a un médico
+- Solo para mayores de 18 años
 
 ## Enlace para compartir
 

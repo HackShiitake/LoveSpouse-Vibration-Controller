@@ -11,7 +11,7 @@
 
 両方入れると、1回のダメージに2回反応します。
 
-jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.1以降から入手するか、[ビルド](#ビルド)すると`dist\minecraft`にできます。
+jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.2以降から入手するか、[ビルド](#ビルド)すると`dist\minecraft`にできます。
 
 ## DamageBuzz
 
@@ -19,10 +19,10 @@ jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller
 
 | ファイル | 対応バージョン | 起動を確認した版 |
 | --- | --- | --- |
-| `DamageBuzz-3.0.1-fabric.jar` | 1.14 以降 | 26.1.2 |
-| `DamageBuzz-3.0.1-neoforge.jar` | 1.20.5 以降 | 1.21.1、26.3 |
-| `DamageBuzz-3.0.1-forge.jar` | 1.16.5 以降 | 1.16.5、1.20.1、26.3 |
-| `DamageBuzz-3.0.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.2-fabric.jar` | 1.14 以降 | 26.1.2 |
+| `DamageBuzz-3.0.2-neoforge.jar` | 1.20.5 以降 | 1.21.1、26.3 |
+| `DamageBuzz-3.0.2-forge.jar` | 1.16.5 以降 | 1.16.5、1.20.1、26.3 |
+| `DamageBuzz-3.0.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 LoveSpouseが起動していなければ、画面なしで自動的に起動し、ゲームと一緒に終わります（Windowsのみ）。先にLoveSpouseの画面を開いておくと、そちらを使います。
 

@@ -17,7 +17,7 @@ Control Love Spouse style Bluetooth toys from Windows.
 ## Getting started
 
 1. Turn on Bluetooth on your PC
-2. Get `LSVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 or later) or [build it](#development), then open it
+2. Get `LSVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.2 or later) or [build it](#development), then open it
 3. Use the slider, a rhythm or a pattern
 
 On Windows 11 (22H2 or later) the blurred desktop shows through the window, unless “Transparency effects” is off in Windows settings.
@@ -25,6 +25,17 @@ On Windows 11 (22H2 or later) the blurred desktop shows through the window, unle
 `Esc` or the Stop button stops at once (except while the stop lock is on). Keys `1`–`9` set the strength and `0` stops.
 
 Closing the window keeps the app running in the system tray, including the vibration, the share link and the API. Click the tray icon to bring the window back, or right-click it for Stop and Exit. Exiting stops the toy.
+
+## Disclaimer
+
+The first start checks your PC (Windows, CPU, memory, Bluetooth and a trial transmission) and shows this disclaimer. Nothing can be controlled until you accept it. You can open the page again from the bottom right.
+
+- This software comes with no warranty. To the extent permitted by law, the author accepts no liability for injury, ill health, damage to your toy or PC, or any other loss resulting from its use
+- It is unofficial and not connected with the toy maker or the official app
+- Use it at your own risk, also when you let others take control through a share link or use the Minecraft mod or plugin
+- **If you feel pain or anything unusual, turn off the toy’s own power at once**
+- If you use a pacemaker or another medical device, are pregnant, or have health concerns, ask a doctor first
+- For adults aged 18 or over only
 
 ## Share link
 

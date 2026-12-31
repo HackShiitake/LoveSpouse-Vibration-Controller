@@ -7,7 +7,7 @@ const level = new Level($('level'), v => send('level', { v }));
 let wanted = 1, patterns = [], channel = 1, rules = '';
 
 tabs($('tabs'));
-languageMenu($('lang'), v => send('lang', { v }));
+for (const id of ['lang', 'lang-first']) languageMenu($(id), v => send('lang', { v }));
 fillPads($('pads'), v => send('mode', { v }));
 for (const id of ['limit', 'cap', 'cap-now']) for (let n = 1; n <= 10; n++) $(id).add(new Option(n, n));
 $('limit').value = 10; $('cap').value = 7;
@@ -19,6 +19,7 @@ const stop = () => { if (locked) return; level.reset(); send('stop'); };
 $('stop').onpointerdown = stop;   // react on press, not on release
 $('stop').onclick = e => { if (e.detail === 0) stop(); }; // keyboard activation
 addEventListener('keydown', e => {
+  if (!$('hello').hidden && e.key !== 'Escape') return;
   if (e.key === 'Escape') { e.preventDefault(); if (!e.repeat) stop(); return; }
   if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.target.matches('select, input[type=text]') || locked) return;
   if (/^[0-9]$/.test(e.key)) e.key === '0' ? stop() : send('level', { v: +e.key });
@@ -57,10 +58,44 @@ $('cap-now').onchange = $('modes-now').onchange = () => send('rules', { cap: +$(
 $('resume').onclick = () => send('resume');
 $('copy').onclick = () => send('copy');
 
+const MARK = { ok: '✓', warn: '!', bad: '✕' };
+let agreed = null, checked = false;
+/** The first start and the "PC check & disclaimer" button share this page. */
+function hello(open) {
+  $('hello').hidden = !open; $('app').hidden = open;
+  $('agree-row').hidden = $('decline').hidden = $('agree').hidden = agreed; $('hello-close').hidden = !agreed;
+  if (open && !checked) check();
+}
+function check() {
+  checked = true; $('recheck').disabled = true; $('check-sum').textContent = '';
+  const li = document.createElement('li'), text = document.createElement('span');
+  text.textContent = t('確認しています…'); li.append(text); $('checks').replaceChildren(li);
+  send('check');
+}
+function showCheck(items) {
+  $('recheck').disabled = false;
+  $('checks').replaceChildren(...items.map(x => {
+    const li = document.createElement('li'), mark = document.createElement('i'), name = document.createElement('b'), text = document.createElement('span');
+    mark.textContent = MARK[x.state]; mark.className = x.state + '-mark'; mark.setAttribute('aria-hidden', 'true');
+    name.textContent = t(x.name); text.textContent = t(x.text, x.values);
+    li.append(mark, name, text);
+    return li;
+  }));
+  $('check-sum').textContent = items.some(x => x.state === 'bad') ? t('問題が見つかりました。このままでも始められますが、玩具は動かないかもしれません。')
+    : items.every(x => x.state === 'ok') ? t('このPCで使えます。玩具が反応するかどうかは、実際に動かして確かめてください。') : '';
+}
+$('recheck').onclick = check;
+$('about').onclick = () => { checked = false; hello(true); };
+$('hello-close').onclick = () => hello(false);
+$('agree-ok').onchange = e => { $('agree').disabled = !e.target.checked; };
+$('agree').onclick = () => send('agree');
+$('decline').onclick = () => send('quit');
+
 const WHO = { local: '', api: t('ほかのアプリが操作しています') };
 
 function state(s) {
   document.documentElement.classList.toggle('clear', s.clear);
+  if (agreed !== s.agreed) { agreed = s.agreed; hello(!agreed); }
   showNow(s, patterns, scope, s.source === 'remote' ? t('{name}さんが操作中', { name: s.share.by ?? t('共有相手') }) : WHO[s.source] ?? '');
   level.limit(s.limit);
   level.follow(s.pattern || s.kind === 'mode' ? 0 : s.value);
@@ -109,6 +144,7 @@ function state(s) {
 
 chrome.webview.addEventListener('message', ({ data }) => {
   if (data.type === 'state') state(data);
+  else if (data.type === 'check') showCheck(data.items);
   else if (data.type === 'patterns') {
     patterns = data.list; $('empty').hidden = patterns.length > 0;
     fillPatterns($('patterns'), patterns, v => send('pattern', { v }));

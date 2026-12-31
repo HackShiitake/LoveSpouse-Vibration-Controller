@@ -33,6 +33,8 @@ namespace LoveSpouse
 
         readonly object _gate = new object();
         readonly IDriver _driver;
+        /// <summary>false for --dry-run</summary>
+        public bool Transmits => _driver is BluetoothDriver;
         readonly Thread _thread;
         readonly Stopwatch _clock = Stopwatch.StartNew();
 

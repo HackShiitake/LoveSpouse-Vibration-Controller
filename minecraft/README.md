@@ -11,7 +11,7 @@ Your LoveSpouse toy vibrates when you take damage.
 
 With both installed, each hit counts twice.
 
-Get the jars from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 or later), or [build them](#building) into `dist\minecraft`.
+Get the jars from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.2 or later), or [build them](#building) into `dist\minecraft`.
 
 ## DamageBuzz
 
@@ -19,10 +19,10 @@ Install exactly one jar, the one for your loader. No other mods are needed, not 
 
 | File | Versions | Actually launched on |
 | --- | --- | --- |
-| `DamageBuzz-3.0.1-fabric.jar` | 1.14 and later | 26.1.2 |
-| `DamageBuzz-3.0.1-neoforge.jar` | 1.20.5 and later | 1.21.1, 26.3 |
-| `DamageBuzz-3.0.1-forge.jar` | 1.16.5 and later | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.0.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.2-fabric.jar` | 1.14 and later | 26.1.2 |
+| `DamageBuzz-3.0.2-neoforge.jar` | 1.20.5 and later | 1.21.1, 26.3 |
+| `DamageBuzz-3.0.2-forge.jar` | 1.16.5 and later | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.0.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 If LoveSpouse is not running, it is started without a window and closes with the game (Windows only). Open the LoveSpouse window first if you want to use that instead.
 

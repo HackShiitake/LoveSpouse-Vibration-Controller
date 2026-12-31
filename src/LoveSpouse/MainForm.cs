@@ -133,14 +133,31 @@ namespace LoveSpouse
             CoreWebView2WebResourceResponse env404(CoreWebView2 c) => c.Environment.CreateWebResourceResponse(null, 404, "Not Found", "");
         }
 
+        static readonly string[] BeforeConsent = { "ready", "check", "agree", "quit", "lang" };
+
+        /// <summary>The trial transmission is a stop command, and is skipped while the toy is in use.</summary>
+        async void CheckPc()
+        {
+            Action send = null;
+            if (_engine.Transmits)
+                if (_engine.State.Output.Kind != OutputKind.Off) { string error = _engine.State.Error; send = () => { if (error != null) throw new InvalidOperationException(error); }; }
+                else send = () => { using (var driver = new BluetoothDriver()) driver.Show(Protocol.LevelCode(0)); };
+            var result = await SystemCheck.Run(send);
+            Send(new { type = "check", items = result.Judge() });
+        }
+
         void OnMessage(Dictionary<string, object> q)
         {
             string action = q.Str("a");
             // While locked the host has agreed to stop only with the toy's own power button.
             if (_share.Locked && action != "ready") return;
+            if (!Consent.Given && Array.IndexOf(BeforeConsent, action) < 0) return;
             switch (action)
             {
                 case "ready": Send(new { type = "patterns", list = _patterns.All.Select(RemoteSession.Describe).ToArray() }); Push(); break;
+                case "check": CheckPc(); break;
+                case "agree": Consent.Give(); Push(); break;
+                case "quit": Exit(); break;
                 case "stop": StopAll(); break;
                 case "level": _engine.SetLevel(q.Int("v"), "local"); break;
                 case "mode": if (q.Int("v") >= 1 && q.Int("v") <= Protocol.ModeCount) _engine.SetMode(q.Int("v"), "local"); break;
@@ -183,7 +200,7 @@ namespace LoveSpouse
                     {
                         type = "state", kind = s.Output.Kind.ToString().ToLowerInvariant(), value = s.Output.Value,
                         source = s.Source, pattern = s.PatternKey, limit = s.Limit, channel = s.Channel, loop = s.Loop,
-                        error = s.Error ?? _notice, share = _share.State, download = Tunnel.NeedsDownload, clear = _clear,
+                        error = s.Error ?? _notice, share = _share.State, download = Tunnel.NeedsDownload, clear = _clear, agreed = Consent.Given,
                     });
                 }));
             }
@@ -195,7 +212,7 @@ namespace LoveSpouse
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             // Windows shutting down still closes for real.
-            if (e.CloseReason == CloseReason.UserClosing && !_exit) { e.Cancel = true; Hide(); ExplainTray(); }
+            if (e.CloseReason == CloseReason.UserClosing && !_exit && Consent.Given) { e.Cancel = true; Hide(); ExplainTray(); }
             base.OnFormClosing(e);
         }
 
