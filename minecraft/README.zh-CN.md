@@ -1,6 +1,6 @@
 # Minecraft 联动
 
-[English](README.md) | [日本語](README.ja.md) | **简体中文** | [한국어](README.ko.md) | [Español](README.es.md)
+[English](README.md) | [日本語](README.ja.md) | **简体中文** | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 受到伤害时，LoveSpouse 玩具会振动。
 
@@ -11,7 +11,7 @@
 
 如果两个都安装，每次受伤会反应两次。
 
-从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.2 或更高版本）下载 jar，或[自行构建](#构建)到 `dist\minecraft`。
+从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.3 或更高版本）下载 jar，或[自行构建](#构建)到 `dist\minecraft`。
 
 ## DamageBuzz
 
@@ -19,14 +19,14 @@
 
 | 文件 | 支持版本 | 已实际启动确认的版本 |
 | --- | --- | --- |
-| `DamageBuzz-3.0.2-fabric.jar` | 1.14 及以后 | 26.1.2 |
-| `DamageBuzz-3.0.2-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
-| `DamageBuzz-3.0.2-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.0.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.3-fabric.jar` | 1.14 及以后 | 26.1.2 |
+| `DamageBuzz-3.0.3-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
+| `DamageBuzz-3.0.3-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.0.3-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 如果 LoveSpouse 未运行，会在后台自动启动，并随游戏一起结束（仅限 Windows）。如果先打开 LoveSpouse 窗口，则会使用该窗口。
 
-设置文件是 `config/damagebuzz.properties`，首次启动时会连同说明一起生成，游戏运行时修改也会生效。会继承 1.12.2 旧版的设置。 说明使用电脑的语言（中、英、日、韩、西）。
+设置文件是 `config/damagebuzz.properties`，首次启动时会连同说明一起生成，游戏运行时修改也会生效。会继承 1.12.2 旧版的设置。 说明使用电脑的语言（中、英、日、韩、西、他加禄语）。
 
 ## DamageCurl
 
@@ -43,7 +43,7 @@
 | `url <地址>` | 运行 LoveSpouse 的电脑 |
 | `test` / `status` / `reload` | 以强度 1 测试 / 当前设置 / 重新读取 `config.yml` |
 
-回复使用玩家游戏的语言（中、英、日、韩、西）。除 `on` 和 `off` 外都需要 `damagecurl.admin` 权限（默认为 OP）。
+回复使用玩家游戏的语言（中、英、日、韩、西、他加禄语）。除 `on` 和 `off` 外都需要 `damagecurl.admin` 权限（默认为 OP）。
 
 如果服务器和 LoveSpouse 在不同的电脑上，请用 `--host 0.0.0.0` 启动 LoveSpouse，并将 `url` 设为 `http://该电脑的IP:4545/API/`。API 没有身份验证，请仅在可信网络中使用。
 

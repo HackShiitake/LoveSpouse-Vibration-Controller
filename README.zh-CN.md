@@ -1,6 +1,6 @@
 # LoveSpouse Controller
 
-[English](README.md) | [日本語](README.ja.md) | **简体中文** | [한국어](README.ko.md) | [Español](README.es.md)
+[English](README.md) | [日本語](README.ja.md) | **简体中文** | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![界面截图](docs/screenshot-zh.png)
 
@@ -12,12 +12,12 @@
 - **`.vibepattern`**：播放自己编写的模式
 - **共享链接**：远处的人可以通过浏览器操作，无需端口转发
 - **HTTP API**：可以从 Minecraft 或脚本控制
-- **5 种语言**：简体中文、英语、日语、韩语、西班牙语。点击右下角的 🌐 切换。对方的页面会使用其浏览器的语言
+- **6 种语言**：简体中文、英语、日语、韩语、西班牙语、他加禄语。点击右下角的 🌐 切换。对方的页面会使用其浏览器的语言
 
 ## 使用方法
 
 1. 打开电脑的蓝牙
-2. 从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.2 或更高版本）下载 `LSVC-release-V3.exe`，或[自行构建](#开发)，然后打开
+2. 从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.3 或更高版本）下载 `LSVC-release-V3.exe`，或[自行构建](#开发)，然后打开
 3. 使用滑块、节奏或模式
 
 在 Windows 11（22H2 及以后）中，窗口会透出模糊的桌面。如果在 Windows 设置中关闭了“透明效果”，则不会透明。
@@ -103,7 +103,7 @@ M2-10s
 | `--host 0.0.0.0` | 也接受其他电脑的 API 请求。没有身份验证，请仅在可信网络中使用 |
 | `--pattern-dir FOLDER` | 模式文件夹的位置 |
 | `--channel 1` | 节奏的作用部位。1 = 功能 1，2 = 功能 2，0 = 全部。**在某些玩具上 0 和 2 会产生电刺激** |
-| `--lang en` | 显示语言：`zh`、`en`、`ja`、`ko`、`es` |
+| `--lang en` | 显示语言：`zh`、`en`、`ja`、`ko`、`es`、`tl` |
 | `--parent PID` | 与 `--headless` 一起使用时，该进程结束后停止并退出 |
 | `--dry-run` | 不发送，仅写入日志 |
 | `--verbose` | 输出详细日志 |
@@ -138,4 +138,4 @@ M2-10s
 | `Remote.cs` / `Tunnel.cs` | 共享链接 |
 | `Backdrop.cs` | 窗口透明 |
 | `MainForm.cs` / `web/` | 界面（HTML / CSS / JavaScript） |
-| `web/i18n.json` | 翻译。以日文原文为键的英、中、韩、西对照表 |
+| `web/i18n.json` | 翻译。以日文原文为键的英、中、韩、西、他加禄语对照表 |

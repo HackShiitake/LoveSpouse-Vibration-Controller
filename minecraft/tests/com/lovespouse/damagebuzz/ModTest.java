@@ -97,6 +97,9 @@ public final class ModTest {
         }));
         same(20f, seen[0]);
         server.stop(0);
+        String[] all = {"ja", "en", "zh", "ko", "es", "tl"};
+        for (String[] x : new String[][] {{"ja_jp", "ja"}, {"zh_cn", "zh"}, {"fil_ph", "tl"}, {"tl", "tl"}, {"fi_fi", "en"}, {"", "en"}, {null, "en"}})
+            same(x[1], com.lovespouse.common.Texts.pick(x[0], all));
         System.out.println("ModTest OK");
     }
 }

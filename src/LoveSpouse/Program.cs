@@ -12,7 +12,7 @@ namespace LoveSpouse
 {
     public static class Program
     {
-        public const string Version = "3.0.2";
+        public const string Version = "3.0.3";
 
         [STAThread]
         static int Main(string[] args)
@@ -46,7 +46,7 @@ namespace LoveSpouse
                     case "--channel" when int.TryParse(next, out int c) && c >= 0 && c <= 2: channel = c; i++; break;
                     case "--pattern-dir" when next != null: patternDir = Path.GetFullPath(next); i++; break;
                     default: return Fail(headless, T("使えないオプションです: {option}", "option", args[i]) +
-                        "\n\n--headless  --port N  --host ADDRESS  --pattern-dir FOLDER  --channel 0|1|2  --lang ja|en|zh|ko|es  --dry-run  --verbose");
+                        "\n\n--headless  --port N  --host ADDRESS  --pattern-dir FOLDER  --channel 0|1|2  --lang ja|en|zh|ko|es|tl  --dry-run  --verbose");
                 }
             }
 

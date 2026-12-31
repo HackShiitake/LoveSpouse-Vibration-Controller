@@ -39,7 +39,7 @@ namespace LoveSpouse
     /// <summary>Texts for the user. The Japanese text is the key into web/i18n.json, shared with the pages.</summary>
     public static class Lang
     {
-        static readonly string[] Codes = { "ja", "en", "zh", "ko", "es" };
+        static readonly string[] Codes = { "ja", "en", "zh", "ko", "es", "tl" };
         static readonly Dictionary<string, object> Table = Json.Read(System.Text.Encoding.UTF8.GetString(Assets.Read("web/i18n.json")));
         static string Saved => Path.Combine(Assets.DataDir, "language.txt");
         static volatile string _code = Load();
@@ -51,6 +51,7 @@ namespace LoveSpouse
             string code = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
             try { if (File.Exists(Saved)) code = File.ReadAllText(Saved).Trim(); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { }
+            if (code == "fil") code = "tl"; // how Windows calls Tagalog
             return Array.IndexOf(Codes, code) < 0 ? "en" : code;
         }
 

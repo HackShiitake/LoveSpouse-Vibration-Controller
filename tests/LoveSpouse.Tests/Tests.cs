@@ -426,7 +426,7 @@ public class LanguageTests
             }
         }
         Assert.Empty(missing);
-        Assert.All(table, row => Assert.Equal(4, ((object[])row.Value).Count(x => (string)x != "")));
+        Assert.All(table, row => Assert.Equal(5, ((object[])row.Value).Count(x => (string)x != "")));
     }
 
     [Fact]

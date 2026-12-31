@@ -1,6 +1,6 @@
 # LoveSpouse Controller
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | **Español**
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | **Español** | [Tagalog](README.tl.md)
 
 ![Captura de pantalla](docs/screenshot-es.png)
 
@@ -12,12 +12,12 @@ Controla juguetes Bluetooth de tipo Love Spouse desde Windows.
 - **`.vibepattern`**: reproduce patrones escritos por ti
 - **Enlace para compartir**: alguien a distancia puede controlar desde el navegador, sin abrir puertos
 - **API HTTP**: contrólalo desde Minecraft o scripts
-- **5 idiomas**: español, inglés, japonés, chino simplificado y coreano. Se cambia con 🌐, abajo a la derecha. Los invitados ven la página en el idioma de su navegador
+- **6 idiomas**: español, inglés, japonés, chino simplificado, coreano y tagalo. Se cambia con 🌐, abajo a la derecha. Los invitados ven la página en el idioma de su navegador
 
 ## Primeros pasos
 
 1. Activa el Bluetooth del PC
-2. Descarga `LSVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.2 o posterior) o [compílalo](#desarrollo), y ábrelo
+2. Descarga `LSVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.3 o posterior) o [compílalo](#desarrollo), y ábrelo
 3. Usa el control deslizante, un ritmo o un patrón
 
 En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la ventana, salvo que los «Efectos de transparencia» estén desactivados en Windows.
@@ -103,7 +103,7 @@ En versiones anteriores, la «intensidad 0» enviaba en realidad la vibración m
 | `--host 0.0.0.0` | Acepta también llamadas de otros equipos. No hay autenticación: úsalo solo en una red de confianza |
 | `--pattern-dir FOLDER` | Carpeta de los patrones |
 | `--channel 1` | Qué mueven los ritmos: 1 = función 1, 2 = función 2, 0 = todo. **En algunos juguetes, 0 y 2 producen estimulación eléctrica** |
-| `--lang en` | Idioma: `es`, `en`, `ja`, `zh`, `ko` |
+| `--lang en` | Idioma: `es`, `en`, `ja`, `zh`, `ko`, `tl` |
 | `--parent PID` | Con `--headless`: para y se cierra cuando termina ese proceso |
 | `--dry-run` | No envía nada, solo lo registra |
 | `--verbose` | Registro detallado |
@@ -138,4 +138,4 @@ Hace falta el SDK de .NET 8 o posterior.
 | `Remote.cs` / `Tunnel.cs` | Enlace para compartir |
 | `Backdrop.cs` | Transparencia de la ventana |
 | `MainForm.cs` / `web/` | La ventana (HTML / CSS / JavaScript) |
-| `web/i18n.json` | Traducciones, con el texto japonés como clave: inglés, chino, coreano y español |
+| `web/i18n.json` | Traducciones, con el texto japonés como clave: inglés, chino, coreano, español y tagalo |

@@ -1,6 +1,6 @@
 # Minecraft連携
 
-[English](README.md) | **日本語** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md)
+[English](README.md) | **日本語** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ダメージを受けると、LoveSpouseの玩具が振動します。
 
@@ -11,7 +11,7 @@
 
 両方入れると、1回のダメージに2回反応します。
 
-jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.2以降から入手するか、[ビルド](#ビルド)すると`dist\minecraft`にできます。
+jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.3以降から入手するか、[ビルド](#ビルド)すると`dist\minecraft`にできます。
 
 ## DamageBuzz
 
@@ -19,14 +19,14 @@ jarは[Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller
 
 | ファイル | 対応バージョン | 起動を確認した版 |
 | --- | --- | --- |
-| `DamageBuzz-3.0.2-fabric.jar` | 1.14 以降 | 26.1.2 |
-| `DamageBuzz-3.0.2-neoforge.jar` | 1.20.5 以降 | 1.21.1、26.3 |
-| `DamageBuzz-3.0.2-forge.jar` | 1.16.5 以降 | 1.16.5、1.20.1、26.3 |
-| `DamageBuzz-3.0.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.3-fabric.jar` | 1.14 以降 | 26.1.2 |
+| `DamageBuzz-3.0.3-neoforge.jar` | 1.20.5 以降 | 1.21.1、26.3 |
+| `DamageBuzz-3.0.3-forge.jar` | 1.16.5 以降 | 1.16.5、1.20.1、26.3 |
+| `DamageBuzz-3.0.3-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 LoveSpouseが起動していなければ、画面なしで自動的に起動し、ゲームと一緒に終わります（Windowsのみ）。先にLoveSpouseの画面を開いておくと、そちらを使います。
 
-設定は`config/damagebuzz.properties`です。初回起動時に説明つきで作られ、ゲーム中に書き換えても反映されます。1.12.2の旧版の設定は引き継ぎます。説明はPCの言語（日・英・中・韓・西）で書かれます。
+設定は`config/damagebuzz.properties`です。初回起動時に説明つきで作られ、ゲーム中に書き換えても反映されます。1.12.2の旧版の設定は引き継ぎます。説明はPCの言語（日・英・中・韓・西・タガログ語）で書かれます。
 
 ## DamageCurl
 
@@ -43,7 +43,7 @@ Spigot / Paper / Folia の 1.8.8 以降に、1つのjarで対応します。
 | `url <アドレス>` | LoveSpouseを開いているPC |
 | `test` / `status` / `reload` | 強さ1で試す / 今の設定 / `config.yml`を読み直す |
 
-返事は、プレイヤーのゲームの言語（日・英・中・韓・西）で表示されます。`on`と`off`以外には`damagecurl.admin`権限（初期設定はOP）が必要です。
+返事は、プレイヤーのゲームの言語（日・英・中・韓・西・タガログ語）で表示されます。`on`と`off`以外には`damagecurl.admin`権限（初期設定はOP）が必要です。
 
 サーバーとLoveSpouseが別のPCのときは、LoveSpouseを`--host 0.0.0.0`で起動し、`url`を`http://そのPCのIP:4545/API/`にします。APIには認証がないので、信頼できるネットワークだけで使ってください。
 

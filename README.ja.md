@@ -1,6 +1,6 @@
 # LoveSpouse Controller
 
-[English](README.md) | **日本語** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md)
+[English](README.md) | **日本語** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![画面](docs/screenshot-ja.png)
 
@@ -12,12 +12,12 @@ Love Spouse系のBluetooth玩具を、Windowsから操作するアプリです�
 - **`.vibepattern`**：自分で作ったパターンを再生します
 - **共有URL**：離れた相手がブラウザから操作できます。ポート開放はいりません
 - **HTTP API**：Minecraftやスクリプトから操作できます
-- **5言語**：日本語、英語、中国語（簡体字）、韓国語、スペイン語。右下の🌐で切り替えます。共有相手の画面は、相手のブラウザの言語になります
+- **6言語**：日本語、英語、中国語（簡体字）、韓国語、スペイン語、タガログ語。右下の🌐で切り替えます。共有相手の画面は、相手のブラウザの言語になります
 
 ## 使い方
 
 1. PCのBluetoothをオンにします
-2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.2以降から`LSVC-release-V3.exe`を入手するか、[自分でビルド](#開発)して、開きます
+2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.3以降から`LSVC-release-V3.exe`を入手するか、[自分でビルド](#開発)して、開きます
 3. スライダー、リズム、パターンのどれかを選びます
 
 Windows 11（22H2以降）では、デスクトップがぼかされて窓越しに透けます。Windowsの設定で「透明効果」をオフにしていると透けません。
@@ -103,7 +103,7 @@ M2-10s
 | `--host 0.0.0.0` | ほかのPCからのAPIも受け付ける。認証はないので、信頼できるネットワークだけで使う |
 | `--pattern-dir フォルダー` | パターンの場所 |
 | `--channel 1` | リズムで動かす部分。1＝機能1、2＝機能2、0＝全体。**0と2は電気刺激が出る玩具があります** |
-| `--lang ja` | 表示の言語。`ja`、`en`、`zh`、`ko`、`es` |
+| `--lang ja` | 表示の言語。`ja`、`en`、`zh`、`ko`、`es`、`tl` |
 | `--parent プロセスID` | `--headless`のとき、そのプロセスが終わると停止して終了する |
 | `--dry-run` | 送信せず、内容をログに出す |
 | `--verbose` | 詳しいログを出す |
@@ -138,4 +138,4 @@ M2-10s
 | `Remote.cs` / `Tunnel.cs` | 共有URL |
 | `Backdrop.cs` | 窓の透過 |
 | `MainForm.cs` / `web/` | 画面（HTML / CSS / JavaScript） |
-| `web/i18n.json` | 翻訳。日本語の文をキーにした、英・中・韓・西の表 |
+| `web/i18n.json` | 翻訳。日本語の文をキーにした、英・中・韓・西・タガログ語の表 |

@@ -1,6 +1,6 @@
 # LoveSpouse Controller
 
-**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md)
+**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![Screenshot](docs/screenshot-en.png)
 
@@ -12,12 +12,12 @@ Control Love Spouse style Bluetooth toys from Windows.
 - **`.vibepattern`**: plays patterns you write yourself
 - **Share link**: someone far away can take control from a browser. No port forwarding
 - **HTTP API**: control it from Minecraft or scripts
-- **5 languages**: English, Japanese, Simplified Chinese, Korean and Spanish. Switch with 🌐 at the bottom right. Guests see the page in their browser’s language
+- **6 languages**: English, Japanese, Simplified Chinese, Korean, Spanish and Tagalog. Switch with 🌐 at the bottom right. Guests see the page in their browser’s language
 
 ## Getting started
 
 1. Turn on Bluetooth on your PC
-2. Get `LSVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.2 or later) or [build it](#development), then open it
+2. Get `LSVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.3 or later) or [build it](#development), then open it
 3. Use the slider, a rhythm or a pattern
 
 On Windows 11 (22H2 or later) the blurred desktop shows through the window, unless “Transparency effects” is off in Windows settings.
@@ -103,7 +103,7 @@ In older versions “strength 0” actually sent the weakest vibration. It now r
 | `--host 0.0.0.0` | Also accept API calls from other PCs. There is no authentication, so use it only on a network you trust |
 | `--pattern-dir FOLDER` | Where the patterns are |
 | `--channel 1` | What rhythms drive: 1 = function 1, 2 = function 2, 0 = all. **0 and 2 give electric stimulation on some toys** |
-| `--lang en` | Display language: `en`, `ja`, `zh`, `ko`, `es` |
+| `--lang en` | Display language: `en`, `ja`, `zh`, `ko`, `es`, `tl` |
 | `--parent PID` | With `--headless`: stop and exit when that process ends |
 | `--dry-run` | Send nothing, only log it |
 | `--verbose` | Detailed log |
@@ -138,4 +138,4 @@ Needs the .NET SDK 8 or later.
 | `Remote.cs` / `Tunnel.cs` | Share link |
 | `Backdrop.cs` | Window transparency |
 | `MainForm.cs` / `web/` | The window (HTML / CSS / JavaScript) |
-| `web/i18n.json` | Translations, keyed by the Japanese text: English, Chinese, Korean, Spanish |
+| `web/i18n.json` | Translations, keyed by the Japanese text: English, Chinese, Korean, Spanish, Tagalog |

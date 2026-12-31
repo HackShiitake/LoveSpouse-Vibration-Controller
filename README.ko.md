@@ -1,6 +1,6 @@
 # LoveSpouse Controller
 
-[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **한국어** | [Español](README.es.md)
+[English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **한국어** | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![화면](docs/screenshot-ko.png)
 
@@ -12,12 +12,12 @@ Love Spouse 계열 Bluetooth 장난감을 Windows에서 조작하는 앱입니�
 - **`.vibepattern`**: 직접 만든 패턴을 재생합니다
 - **공유 URL**: 멀리 있는 상대가 브라우저로 조작할 수 있습니다. 포트 개방은 필요 없습니다
 - **HTTP API**: Minecraft나 스크립트에서 조작할 수 있습니다
-- **5개 언어**: 한국어, 영어, 일본어, 중국어(간체), 스페인어. 오른쪽 아래의 🌐에서 바꿉니다. 상대의 화면은 상대 브라우저의 언어로 표시됩니다
+- **6개 언어**: 한국어, 영어, 일본어, 중국어(간체), 스페인어, 타갈로그어. 오른쪽 아래의 🌐에서 바꿉니다. 상대의 화면은 상대 브라우저의 언어로 표시됩니다
 
 ## 사용 방법
 
 1. PC의 Bluetooth를 켭니다
-2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.2 이상에서 `LSVC-release-V3.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
+2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.3 이상에서 `LSVC-release-V3.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
 3. 슬라이더, 리듬, 패턴 중 하나를 선택합니다
 
 Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다. Windows 설정에서 ‘투명 효과’를 끄면 비치지 않습니다.
@@ -103,7 +103,7 @@ M2-10s
 | `--host 0.0.0.0` | 다른 PC의 API 요청도 받음. 인증이 없으므로 믿을 수 있는 네트워크에서만 사용 |
 | `--pattern-dir FOLDER` | 패턴 폴더의 위치 |
 | `--channel 1` | 리듬으로 작동할 부분. 1 = 기능 1, 2 = 기능 2, 0 = 전체. **장난감에 따라 0과 2는 전기 자극이 나옵니다** |
-| `--lang en` | 표시 언어: `ko`, `en`, `ja`, `zh`, `es` |
+| `--lang en` | 표시 언어: `ko`, `en`, `ja`, `zh`, `es`, `tl` |
 | `--parent PID` | `--headless`와 함께 쓰면 해당 프로세스가 끝날 때 정지하고 종료 |
 | `--dry-run` | 전송하지 않고 로그에만 기록 |
 | `--verbose` | 자세한 로그 |
@@ -138,4 +138,4 @@ M2-10s
 | `Remote.cs` / `Tunnel.cs` | 공유 URL |
 | `Backdrop.cs` | 창 투명 효과 |
 | `MainForm.cs` / `web/` | 화면(HTML / CSS / JavaScript) |
-| `web/i18n.json` | 번역. 일본어 문장을 키로 한 영·중·한·서 표 |
+| `web/i18n.json` | 번역. 일본어 문장을 키로 한 영·중·한·서·타갈로그어 표 |
