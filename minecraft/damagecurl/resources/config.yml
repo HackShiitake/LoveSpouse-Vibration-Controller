@@ -1,0 +1,10 @@
+server:
+  # API of the PC running LoveSpouse. For another PC: http://<its IP>:4545/API/
+  url: http://127.0.0.1:4545/API/
+  # FIXED = always "power" / SCALED = more damage, more strength (up to "power")
+  mode: FIXED
+  power: 9
+  damage-for-max: 20.0
+  time: 0.4
+  cooldown-ms: 250
+enabled-players: []

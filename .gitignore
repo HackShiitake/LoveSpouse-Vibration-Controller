@@ -1,24 +1,12 @@
-# Python
-__pycache__/
-*.pyc
-build/
+bin/
+obj/
 dist/
-*.spec
-*.egg-info/
-.venv/
+.vs/
+*.user
+TestResults/
 
-# PyInstaller / transmitter build output (large binary, build it locally)
-lovespouse-ble.exe
-DamageBuzz/src/main/resources/assets/damagebuzz/lovespouse-ble.exe
+minecraft/build/
+minecraft/.cache/
 
-# Gradle / Forge (DamageBuzz mod)
-DamageBuzz/.gradle/
-DamageBuzz/build/
-DamageBuzz/run/
-DamageBuzz/eclipse/
-DamageBuzz/.idea/
-DamageBuzz/*.iml
-
-# OS / editor
 .DS_Store
 *.swp

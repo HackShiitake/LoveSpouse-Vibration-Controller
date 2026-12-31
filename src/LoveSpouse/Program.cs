@@ -1,0 +1,150 @@
+using System;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Windows.Forms;
+using static LoveSpouse.Lang;
+
+namespace LoveSpouse
+{
+    public static class Program
+    {
+        public const string Version = "3.0.0";
+
+        [STAThread]
+        static int Main(string[] args)
+        {
+            AppDomain.CurrentDomain.AssemblyResolve += (s, e) =>
+            {
+                var bytes = Assets.Read("lib/" + new AssemblyName(e.Name).Name + ".dll");
+                return bytes == null ? null : Assembly.Load(bytes);
+            };
+            return Run(args);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static int Run(string[] args)
+        {
+            string host = "127.0.0.1", patternDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pattern");
+            int port = 4545, channel = 1, parent = 0;
+            bool headless = false, dryRun = false;
+            for (int i = 0; i < args.Length; i++)
+            {
+                string next = i + 1 < args.Length ? args[i + 1] : null;
+                switch (args[i])
+                {
+                    case "--headless": headless = true; break;
+                    case "--dry-run": dryRun = true; Log.Verbose = true; break;
+                    case "--verbose": Log.Verbose = true; break;
+                    case "--host" when next != null: host = next; i++; break;
+                    case "--port" when int.TryParse(next, out int n) && n > 0 && n < 65536: port = n; i++; break;
+                    case "--parent" when int.TryParse(next, out int pid): parent = pid; i++; break;
+                    case "--lang" when Set(next, save: false): i++; break;
+                    case "--channel" when int.TryParse(next, out int c) && c >= 0 && c <= 2: channel = c; i++; break;
+                    case "--pattern-dir" when next != null: patternDir = Path.GetFullPath(next); i++; break;
+                    default: return Fail(headless, T("使えないオプションです: {option}", "option", args[i]) +
+                        "\n\n--headless  --port N  --host ADDRESS  --pattern-dir FOLDER  --channel 0|1|2  --lang ja|en|zh|ko|es  --dry-run  --verbose");
+                }
+            }
+
+            var patterns = new PatternStore(patternDir);
+            try { if (!headless) patterns.EnsureFolder(); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Log.Warn(e.Message); }
+            patterns.Load();
+            return headless ? RunHeadless(patterns, host, port, channel, dryRun, parent) : RunWindow(patterns, host, port, channel, dryRun);
+        }
+
+        /// <param name="parent">Process to follow: when the game that started us is gone, stop and quit.</param>
+        static int RunHeadless(PatternStore patterns, string host, int port, int channel, bool dryRun, int parent)
+        {
+            using (var engine = new Engine(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver()))
+            {
+                engine.SetChannel(channel);
+                LocalApi api;
+                try { api = new LocalApi(engine, patterns, host, port); }
+                catch (HttpListenerException e) { return Fail(true, ApiError(e, host, port)); }
+                using (api)
+                using (var quit = new ManualResetEvent(false))
+                {
+                    Console.CancelKeyPress += (s, e) => { e.Cancel = true; quit.Set(); };
+                    if (!dryRun && BluetoothDriver.PrepareRadio().GetAwaiter().GetResult() is string problem) Log.Warn(problem);
+                    Console.WriteLine($"LoveSpouse {Version} ready on http://127.0.0.1:{port}/API/");
+                    if (parent != 0)
+                    {
+                        try
+                        {
+                            var game = System.Diagnostics.Process.GetProcessById(parent);
+                            game.EnableRaisingEvents = true;
+                            game.Exited += (s, e) => { try { quit.Set(); } catch (ObjectDisposedException) { } };
+                            if (game.HasExited) quit.Set();
+                        }
+                        catch (ArgumentException) { quit.Set(); }
+                    }
+                    quit.WaitOne();
+                }
+            }
+            return 0;
+        }
+
+        static int RunWindow(PatternStore patterns, string host, int port, int channel, bool dryRun)
+        {
+            using (new Mutex(true, "LoveSpouseController.Window", out bool first))
+            {
+                if (!first) return Fail(false, T("すでに起動しています。"));
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+                LoadNative();
+
+                using (var engine = new Engine(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver()))
+                using (var share = new RemoteShare(engine, patterns))
+                {
+                    engine.SetChannel(channel);
+                    LocalApi api = null;
+                    string notice = null;
+                    try { api = new LocalApi(engine, patterns, host, port, share.Pause, () => share.Locked); }
+                    catch (HttpListenerException e) { notice = ApiError(e, host, port); }
+                    using (var form = new MainForm(engine, patterns, share, notice))
+                    {
+                        if (!dryRun) form.Shown += async (s, e) => form.SetNotice(await BluetoothDriver.PrepareRadio());
+                        Application.Run(form);
+                    }
+                    api?.Dispose();
+                }
+            }
+            return 0;
+        }
+
+        /// <summary>WebView2 needs its small native loader as a real file.</summary>
+        static void LoadNative()
+        {
+            string dir = Path.Combine(Assets.DataDir, "native-" + Version);
+            string file = Path.Combine(dir, "WebView2Loader.dll");
+            var bytes = Assets.Read("native/WebView2Loader.dll");
+            try
+            {
+                if (!File.Exists(file) || new FileInfo(file).Length != bytes.Length)
+                {
+                    Directory.CreateDirectory(dir);
+                    File.WriteAllBytes(file, bytes);
+                }
+            }
+            catch (IOException e) { Log.Warn(e.Message); }
+            Microsoft.Web.WebView2.Core.CoreWebView2Environment.SetLoaderDllFolderPath(dir);
+        }
+
+        static string ApiError(HttpListenerException e, string host, int port) =>
+            e.ErrorCode == 5
+                ? T("外部向けAPIには許可が必要です。管理者のターミナルで実行: {command}", "command",
+                    $"netsh http add urlacl url=http://{(host == "0.0.0.0" ? "+" : host)}:{port}/ user={Environment.UserName}")
+                : T("ポート{port}は使用中です。Minecraftなどからの操作は使えません", "port", port);
+
+        static int Fail(bool headless, string message)
+        {
+            if (headless) Console.Error.WriteLine(message);
+            else MessageBox.Show(message, "LoveSpouse Controller", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return 1;
+        }
+    }
+}

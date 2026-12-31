@@ -1,211 +1,128 @@
-# LoveSpouse Vibration Controller
+# LoveSpouse Controller
 
-A Windows desktop controller for LoveSpouse-style Bluetooth LE toys. It ships a
-polished tkinter GUI, a local HTTP API for automation, a `.vibepattern` playback
-engine, a headless sidecar mode, and Minecraft integrations — a **Forge 1.12.2
-mod** ([`DamageBuzz/`](DamageBuzz/README.md)) that vibrates when you take damage,
-plus an older Paper server plugin ([`DamageCurl/`](DamageCurl)).
+**English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [한국어](README.ko.md) | [Español](README.es.md)
 
-The device is driven purely through **BLE advertising** — no pairing, no GATT
-connection. Commands are serialized through a dedicated worker thread so the UI
-and the API can never step on each other.
+![Screenshot](docs/screenshot-en.png)
 
-<p align="center">
-  <em>Light and dark themes, a live intensity meter, and a pattern library — all
-  from a single design-token file.</em>
-</p>
+Control Love Spouse style Bluetooth toys from Windows.
 
-## Highlights
+- **One file**: a single exe of about 1 MB. Nothing else to install (Windows 10 / 11)
+- **Strength 0–10**: the same steps as the official app
+- **Built-in rhythms 1–9**: Heartbeat, Wave, Leap, Entwine, Climax, Sea wave, Dance, Surge, Cha-cha (order follows the official app’s dial)
+- **`.vibepattern`**: plays patterns you write yourself
+- **Share link**: someone far away can take control from a browser. No port forwarding
+- **HTTP API**: control it from Minecraft or scripts
+- **5 languages**: English, Japanese, Simplified Chinese, Korean and Spanish. Switch with 🌐 at the bottom right. Guests see the page in their browser’s language
 
-- **Professional UI** — light/dark themes, a segmented intensity meter, live
-  status indicator, and keyboard shortcuts. Every color, font, and spacing value
-  lives in one file (`theme.py`), so reskinning is a five-minute job.
-- **Robust BLE backend** — the radio is checked (and turned on) at startup, and
-  advertising never hangs: a failed publish reports a clear reason instead of
-  blocking forever.
-- **Clean architecture** — playback, transport, HTTP, GUI, config, and parsing
-  are separate modules with single responsibilities. Easy to read, easy to fork.
-- **Automation-friendly** — a tiny HTTP API any script, stream deck, or game can
-  hit.
+## Getting started
 
-## Requirements
+1. Turn on Bluetooth on your PC
+2. Get `LoveSpouse.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.0 or later) or [build it](#development), then open it
+3. Use the slider, a rhythm or a pattern
 
-- Windows 10 or newer (BLE advertising uses the Windows Runtime)
-- Python 3.9+
-- [`winsdk`](https://pypi.org/project/winsdk/) for real Bluetooth control
-- Java 17 + Maven — only if you build the Paper plugin
+On Windows 11 (22H2 or later) the blurred desktop shows through the window, unless “Transparency effects” is off in Windows settings.
 
-```bash
-pip install winsdk
-```
+`Esc` or the Stop button stops at once (except while the stop lock is on). Keys `1`–`9` set the strength and `0` stops. Closing the window also stops.
 
-> **Bluetooth must be on.** The app tries to enable the radio automatically at
-> startup; if it can't, it tells you instead of failing silently. See
-> [Troubleshooting](#troubleshooting).
+## Share link
 
-## Quick start
+Choose the duration and strength limit on the Share tab, then press “Create link”.
 
-```bash
-python main.py                 # normal hardware mode
-python main.py --dry-run       # develop without any Bluetooth hardware
-python main.py --theme dark    # start in dark mode
-```
+- The first time, the relay program `cloudflared` (about 55 MB) is downloaded from Cloudflare’s official source and its hash is checked
+- It can take about 2 minutes until the link works
+- **Anyone who has the link can take control.** Send it only to people you trust
+- Allow 1 to 10 guests. With several guests, the latest action wins
+- Guests enter a name when they connect. Everyone sees who is in control
+- You can require a password. Five wrong tries block entry for 30 seconds
+- After you stop, guests cannot do anything until you press “Let guests continue”
+- If a guest’s connection drops for about 8 seconds, whatever they started stops by itself
+- The link stops working when time runs out or you press “End sharing”
+- The guest strength limit and the rhythm permission can be changed while sharing
+- The strength limit does not apply to built-in rhythms, so guests may not use them unless you allow it
 
-All options:
+### Stop lock
 
-| Flag | Default | Description |
-| --- | --- | --- |
-| `--host` | `127.0.0.1` | HTTP API bind host |
-| `--port` | `4545` | HTTP API port |
-| `--pattern-dir` | `pattern/` | Directory of `.vibepattern` files |
-| `--dry-run` | off | Log commands instead of advertising them |
-| `--log-level` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` / `CRITICAL` |
-| `--theme` | `light` | `light` or `dark` |
-| `--headless` | off | Run the API + BLE backend with no GUI (sidecar mode) |
+While a guest is connected, you can agree to give up your own ability to stop, for 3 to 30 minutes.
 
-**Keyboard shortcuts:** `Esc` = emergency stop · `Ctrl+D` = toggle theme ·
-`Enter` / double-click a pattern to play it.
+- **While locked, the only way to stop it yourself is the toy’s own power button.** The app has no emergency stop. Test the power button first
+- When time runs out or every guest disconnects, it stops and unlocks. Guests can also unlock it
+- The HTTP API answers `423` while locked, and rhythms are fixed to function 1
+- Keep the toy’s power button within reach at all times. Do not use this with electric-stimulation toys, when unwell, after drinking, or while restrained
 
-## HTTP API
-
-```text
-GET /API/{strength}-{duration}{unit}
-```
-
-`strength` is `0`–`9`; `unit` is `ms`, `s`, `m` (minutes), or `h` (hours).
-
-```bash
-curl http://localhost:4545/API/5-1000ms
-curl http://localhost:4545/API/3-1.5s
-curl http://localhost:4545/API/0-100ms      # 0 = stop
-```
-
-```json
-{ "status": "ok", "strength": 5, "duration": "1000ms" }
-```
-
-Any request to a path that isn't a valid command returns a small usage hint, so
-`GET /` is a handy health check.
+Only the guest page can be reached from outside. Traffic goes through Cloudflare. It uses their free quick tunnel, so availability is not guaranteed.
 
 ## Pattern files
 
-Patterns live in `pattern/` and use the `.vibepattern` extension. The first line
-is an optional JSON header; every following line is a step
-`{strength}-{duration}{unit}` (`unit` = `ms`, `s`, `m`, `h`):
+Put `.vibepattern` files in the `pattern` folder next to the exe and press “Reload”.
 
 ```text
-{"name": "Pulse Wave", "author": "Developer"}
+{"name": "Waves", "author": "me"}
 3-500ms
-0-250ms
-5-750ms
-7-1s
-0-2m
+7-1.5s
+M2-10s
+0-2s
 ```
 
-Drop a new file in `pattern/` and hit **Reload** in the UI — no restart needed.
-Invalid lines are skipped with a warning; a pattern with zero valid steps is
-ignored.
+The first line holds the name (optional). Every other line is `strength-duration`. `M2-10s` means built-in rhythm 2 for 10 seconds. Units: `ms`, `s`, `m`, `h`.
 
-## Architecture
+## HTTP API
 
-```text
-main.py ── src/lovespouse_controller/
-   __main__.py     CLI entry point
-   config.py       AppConfig + argument parsing
-   models.py       VibrationCommand / Pattern (parsing, validation)
-   patterns.py     PatternRepository — loads .vibepattern files
-   bluetooth.py    BLE advertising driver (+ dry-run driver)
-   worker.py       CommandWorker — serializes all device I/O on one thread
-   playback.py     PlaybackService — continuous + pattern playback
-   api.py          ApiServer — the local HTTP API
-   theme.py        Design tokens + ttk styling (all visuals live here)
-   gui.py          ControllerWindow — the desktop UI
-```
+While the app is open it listens on `http://127.0.0.1:4545/API/`.
 
-Data flows one way: **UI / API → PlaybackService → CommandWorker → ToyDriver →
-BLE**. The worker is the single choke point that talks to hardware, which is why
-nothing races and why swapping the driver (e.g. for tests) is trivial.
+| URL | Action |
+| --- | --- |
+| `/API/5-1000ms` | Strength 5 for 1 second, then back to what was running |
+| `/API/M3-10s` | Built-in rhythm 3 for 10 seconds |
+| `/API/mode/3` | Built-in rhythm 3 until stopped |
+| `/API/pattern/WAVE` | Plays a pattern (file name without extension) |
+| `/API/stop` | Stops (`/API/0-50ms` works too) |
 
-## Extending it
+The longest duration is 10 minutes. Calls from web pages open in a browser are refused.
 
-Common changes and where they go:
+In older versions “strength 0” actually sent the weakest vibration. It now really stops, and strengths 1–9 match the official app, so everything feels **one step weaker than before**.
 
-- **Restyle the whole app** — edit a `Palette` in `theme.py`, or add a new
-  `Theme` and register it in `THEMES`; run with `--theme <name>`.
-- **Add a UI control** — write a `_build_<name>` method in `gui.py` and call it
-  from `ControllerWindow._build`. It never touches raw colors — ask the theme.
-- **Add an API endpoint** — extend `RequestHandler.do_GET` in `api.py`.
-- **Support a new command unit** — add it to `COMMAND_PATTERN` and
-  `_UNIT_SECONDS` in `models.py` (and the API regex in `api.py`).
-- **Swap the transport** — implement the `ToyDriver` protocol in `bluetooth.py`
-  and hand it to `CommandWorker`.
+## Command-line options
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+| Option | Meaning |
+| --- | --- |
+| `--headless` | Run only the API, without a window |
+| `--port 4545` | API port |
+| `--host 0.0.0.0` | Also accept API calls from other PCs. There is no authentication, so use it only on a network you trust |
+| `--pattern-dir FOLDER` | Where the patterns are |
+| `--channel 1` | What rhythms drive: 1 = function 1, 2 = function 2, 0 = all. **0 and 2 give electric stimulation on some toys** |
+| `--lang en` | Display language: `en`, `ja`, `zh`, `ko`, `es` |
+| `--parent PID` | With `--headless`: stop and exit when that process ends |
+| `--dry-run` | Send nothing, only log it |
+| `--verbose` | Detailed log |
 
-## Tests
+## Minecraft
+
+A mod (Fabric / NeoForge / Forge) and a server plugin (Spigot / Paper) make the toy vibrate when you take damage. See the [Minecraft guide](minecraft/README.md) for installation and versions.
+
+## Toys with two functions
+
+“Function” on the Rhythms tab chooses what the rhythms drive. The app always starts with function 1.
+
+**On some toys function 2 is electric stimulation.** The app asks before switching to function 2 or “All”; check the manual first. If your toy has one function and rhythms do nothing, choose “All”. The setting also applies to `M` lines in patterns, the API and guests’ rhythms.
+
+## Development
+
+Needs the .NET SDK 8 or later.
 
 ```powershell
-$env:PYTHONPATH = "src"
-python -m unittest discover -s tests
+.\build.ps1             # builds dist\LoveSpouse.exe
+.\build.ps1 -Test       # runs the tests first
+.\minecraft\build.ps1   # builds the Minecraft jars (JDK 17 or later)
 ```
 
-## Minecraft 1.12.2 mod (DamageBuzz)
-
-[`DamageBuzz/`](DamageBuzz/README.md) is a client-side Forge mod that fires a
-vibration whenever you take damage, with strength either fixed or scaled to the
-hit. Because Minecraft/Java can't emit BLE advertisements itself, the mod drives
-this controller running as a **headless sidecar** and launches it automatically:
-
-```bash
-python main.py --headless        # or the packaged lovespouse-ble.exe --headless
-```
-
-Build a self-contained transmitter exe for the mod to bundle/launch:
-
-```powershell
-pip install pyinstaller winsdk
-./tools/build_transmitter.ps1     # -> dist/lovespouse-ble.exe
-```
-
-See [DamageBuzz/README.md](DamageBuzz/README.md) for mod install, config
-(`FIXED`/`SCALED` strength, cooldown, etc.), and build steps.
-
-## Paper plugin (Minecraft)
-
-```bash
-cd DamageCurl
-mvn package
-```
-
-```yaml
-server:
-  url: "http://localhost:4545/API/"
-  power: 9
-  time: 0.4
-players: {}
-```
-
-```text
-/damagecurl player <player> <true|false>
-/damagecurl url <url>
-/damagecurl power <1-9>
-/damagecurl time <seconds>
-/damagecurl status
-```
-
-## Troubleshooting
-
-**The GUI runs but nothing vibrates.** Almost always the Bluetooth radio. On
-startup the controller checks the radio and turns it on when it can; if it
-can't, it logs a clear warning and each pulse reports `RADIO_NOT_AVAILABLE`
-instead of hanging. Turn Bluetooth on in Windows settings and try again. Run with
-`--log-level DEBUG` to see each command as it is sent.
-
-**`winsdk is required…` on startup.** Install it (`pip install winsdk`) or use
-`--dry-run` to develop without hardware.
-
-## Safety
-
-Use the **Emergency Stop** button, press `Esc`, or send strength `0` to stop
-output immediately. The app also sends a stop command on shutdown and whenever
-the playback mode changes.
+| File (`src/LoveSpouse/`) | Role |
+| --- | --- |
+| `Protocol.cs` | Builds the data sent to the toy |
+| `Engine.cs` | Decides what runs now and sends it. Only the newest command is sent |
+| `Bluetooth.cs` | Bluetooth output |
+| `Pattern.cs` | Reads patterns |
+| `LocalApi.cs` | HTTP API |
+| `Remote.cs` / `Tunnel.cs` | Share link |
+| `Backdrop.cs` | Window transparency |
+| `MainForm.cs` / `web/` | The window (HTML / CSS / JavaScript) |
+| `web/i18n.json` | Translations, keyed by the Japanese text: English, Chinese, Korean, Spanish |

@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "@LICENSE@"
+
+[[mods]]
+modId = "damagebuzz"
+version = "@VERSION@"
+displayName = "DamageBuzz"
+description = "Your LoveSpouse toy vibrates when you take damage."
+logoFile = "icon.png"
+
+[[dependencies.damagebuzz]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.20.5,)"
+ordering = "NONE"
+side = "CLIENT"

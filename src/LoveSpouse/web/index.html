@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LoveSpouse Controller</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:,">
+<body>
+<div class="app">
+  <div class="notice" id="notice" role="alert" hidden></div>
+  <main class="stage">
+    <section class="now">
+      <div class="read"><output id="num">0</output><p id="what">停止中<small id="who"></small></p></div>
+      <canvas class="scope" id="scope" aria-hidden="true"></canvas>
+    </section>
+    <section class="deck">
+      <div class="slider" id="level"><input type="range" min="0" max="10" value="0" aria-label="強さ"><div class="ticks" aria-hidden="true"></div></div>
+      <div class="foot">
+        <button class="stop" id="stop">停止<kbd>Esc</kbd></button>
+        <label class="limit" title="内蔵リズムには効きません">強さの上限<select id="limit"></select></label>
+      </div>
+    </section>
+  </main>
+  <aside class="side">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-controls="p-mode">リズム</button>
+      <button role="tab" aria-controls="p-pattern">パターン</button>
+      <button role="tab" aria-controls="p-share" id="t-share">共有</button>
+    </div>
+    <section class="pane" id="p-mode" role="tabpanel">
+      <p class="hint">玩具に内蔵されたリズムです。停止するまで続きます。画面の波形はイメージです。</p>
+      <div class="pads" id="pads"></div>
+      <div class="group"><label class="field">動かす部分<select id="channel"><option value="1">機能1</option><option value="2">機能2</option><option value="0">全体（1と2）</option></select></label></div>
+      <p class="hint">機能が1つの玩具でリズムが動かないときは「全体」にしてください。リズムには強さの上限が効きません。</p>
+      <p class="warn" id="shock" data-t hidden>機能2が動く設定です。玩具によっては<b>電気刺激</b>が出ます。</p>
+      <div class="warn" id="ask2" role="alert" hidden>
+        <span id="ask-what"></span> <span data-t>機能2は、玩具によっては<b>電気刺激</b>です。説明書で確認してから使ってください。</span>
+        <div class="row"><button class="btn" id="no2">やめる</button><button class="btn main" id="yes2">確認したので使う</button></div>
+      </div>
+    </section>
+    <section class="pane" id="p-pattern" role="tabpanel" hidden>
+      <ul class="list" id="patterns"></ul>
+      <p class="hint" id="empty" hidden>パターンがありません。フォルダーに .vibepattern ファイルを入れて、読み込み直してください。</p>
+      <div class="group"><label class="field">くり返す<input type="checkbox" id="loop" checked></label></div>
+      <div class="row"><button class="btn" id="folder">フォルダーを開く</button><button class="btn" id="reload">読み込み直す</button></div>
+    </section>
+    <section class="pane" id="p-share" role="tabpanel" hidden>
+      <div id="s-off">
+        <p class="hint">離れた相手がブラウザから操作できるURLを作ります。ポート開放はいりません。</p>
+        <div class="group">
+        <label class="field">有効な時間<select id="minutes"><option value="15">15分</option><option value="30" selected>30分</option><option value="60">1時間</option><option value="180">3時間</option></select></label>
+        <label class="field">相手の強さの上限<select id="cap"></select></label>
+        <label class="field">内蔵リズムも許可する<input type="checkbox" id="modes"></label>
+        <label class="field">最大の接続人数<select id="guests"></select></label>
+        <label class="field">パスワードを付ける<input type="checkbox" id="use-pass"></label>
+        <label class="field" id="pass-row" hidden>パスワード<input type="text" id="pass" maxlength="64" placeholder="4文字以上" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p class="hint">リズムには強さの上限が効きません。複数人のときは、最後の操作が優先されます。</p>
+        <p class="warn" id="s-error" role="alert" hidden></p>
+        <div class="row"><button class="btn main" id="share">URLを作る</button></div>
+        <p class="hint" id="s-dl" style="margin-top:14px">初回だけ、Cloudflareの中継ソフト（約55MB）をダウンロードします。</p>
+      </div>
+      <div id="s-wait" hidden>
+        <p class="status"><span id="s-msg" role="status"></span><span class="dots" aria-hidden="true"></span></p>
+        <div class="bar"><progress id="s-bar" max="100" aria-label="URLの準備"></progress><i id="s-fill"></i></div>
+        <p class="hint">長いと2分ほどかかります。</p>
+        <div class="row"><button class="btn" data-unshare>やめる</button></div>
+      </div>
+      <div id="s-on" hidden>
+        <p class="status" id="s-status"></p>
+        <p class="hint names" id="s-names" hidden></p>
+        <div class="group">
+        <label class="field">相手の強さの上限<select id="cap-now"></select></label>
+        <label class="field">内蔵リズムも許可する<input type="checkbox" id="modes-now"></label>
+        </div>
+        <p class="hint" id="s-rule" style="margin-bottom:12px"></p>
+        <span class="link" id="s-url"></span>
+        <div class="row"><button class="btn main" id="copy">URLをコピー</button></div>
+        <p class="hint" id="s-who" style="margin-top:12px"></p>
+        <p class="clock" id="s-left"></p><p class="hint">で自動的に終了</p>
+        <div class="row"><button class="btn" id="resume" hidden>相手の操作を再開する</button><button class="btn" data-unshare>共有を終了</button></div>
+        <div class="row"><button class="btn" id="lock-open">自分では停止できなくする…</button></div>
+        <p class="hint" id="lock-why" style="margin-top:8px">相手が接続すると使えます。</p>
+        <div class="warn" id="lock-ask" role="alertdialog" aria-labelledby="lock-title" hidden>
+          <b id="lock-title">始める前に読んでください</b>
+          <ul>
+            <li data-t>停止ボタン、Escキー、強さの変更、共有の終了が使えなくなり、ウィンドウも閉じられなくなります。<b>このアプリに緊急停止はありません。</b></li>
+            <li data-t><b>自分で止める方法は、玩具本体の電源だけです。</b>電源ボタンで止まることを先に試し、いつでも手が届く状態で使ってください。</li>
+            <li>時間が来るか、相手全員の接続が切れると、停止して解除されます。相手も解除できます。</li>
+            <li>電気刺激のある玩具、体調が悪いとき、飲酒時、体を拘束しているときは使わないでください。</li>
+          </ul>
+          <label class="field">ロックする時間<select id="lock-min"><option value="3">3分</option><option value="5" selected>5分</option><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option></select></label>
+          <label class="field">読んで理解し、自分の意思で同意します<input type="checkbox" id="lock-ok"></label>
+          <div class="row"><button class="btn" id="lock-no">やめる</button><button class="btn main" id="lock-go" disabled>ロックを始める</button></div>
+        </div>
+      </div>
+    </section>
+    <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label>
+  </aside>
+</div>
+<script type="module" src="app.js"></script>

@@ -1,0 +1,15 @@
+name: DamageCurl
+version: '@VERSION@'
+main: com.lovespouse.damagecurl.DamageCurlPlugin
+description: Your LoveSpouse toy vibrates when you take damage.
+api-version: '1.13'
+folia-supported: true
+commands:
+  damagecurl:
+    description: Choose whether your own damage triggers it
+    usage: /damagecurl <on|off>
+    aliases: [dc]
+permissions:
+  damagecurl.admin:
+    description: Change the server settings and those of other players
+    default: op

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "damagebuzz",
+  "version": "@VERSION@",
+  "name": "DamageBuzz",
+  "description": "Your LoveSpouse toy vibrates when you take damage.",
+  "license": "@LICENSE@",
+  "icon": "icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.lovespouse.damagebuzz.fabric.FabricEntry"] },
+  "depends": { "minecraft": ">=1.14" }
+}

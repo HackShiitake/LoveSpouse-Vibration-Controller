@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9cc7f3">
+<title>リモコン</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:,">
+<body>
+<div class="gate" id="gate"><div>
+  <h1 id="g-title">リモコンに招待されています</h1>
+  <p class="hint" id="g-text">名前は、つないでいる全員に表示されます。</p>
+  <input type="text" id="name" maxlength="20" placeholder="あなたの名前" aria-label="あなたの名前" autocomplete="nickname">
+  <input type="password" id="pass" maxlength="64" placeholder="パスワード" aria-label="パスワード" autocomplete="off" hidden>
+  <button class="btn main" id="join">つなぐ</button>
+  <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label>
+</div></div>
+<div class="app" id="app" hidden>
+  <div class="notice" id="notice" role="alert" hidden></div>
+  <main class="stage">
+    <section class="now">
+      <div class="read"><output id="num">0</output><p id="what">停止中<small id="who"></small></p></div>
+      <canvas class="scope" id="scope" aria-hidden="true"></canvas>
+    </section>
+    <section class="deck">
+      <div class="lockbar" id="lockbar" hidden>
+        <p><b><span>停止ロック中</span>　<span id="lock-left"></span></b><br>相手は玩具の電源でしか止められません。様子を確かめ、返事がないときはすぐ停止してください。</p>
+        <button class="btn" id="unlock">解除</button>
+      </div>
+      <div class="slider" id="level"><input type="range" min="0" max="10" value="0" aria-label="強さ"><div class="ticks" aria-hidden="true"></div></div>
+      <div class="foot">
+        <button class="stop" id="stop">停止</button>
+      </div>
+      <p class="hint names" id="names"></p>
+    </section>
+  </main>
+  <aside class="side">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-controls="p-mode" id="t-mode">リズム</button>
+      <button role="tab" aria-controls="p-pattern" id="t-pattern">パターン</button>
+    </div>
+    <section class="pane" id="p-mode" role="tabpanel"><div class="pads" id="pads"></div></section>
+    <section class="pane" id="p-pattern" role="tabpanel" hidden><ul class="list" id="patterns"></ul></section>
+  </aside>
+</div>
+<script type="module" src="remote.js"></script>
