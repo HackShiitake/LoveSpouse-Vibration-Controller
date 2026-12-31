@@ -11,7 +11,7 @@ Tu juguete LoveSpouse vibra cuando recibes daño.
 
 Con los dos instalados, cada golpe cuenta dos veces.
 
-Descarga los jar de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.0 o posterior) o [compílalos](#compilación) en `dist\minecraft`.
+Descarga los jar de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 o posterior) o [compílalos](#compilación) en `dist\minecraft`.
 
 ## DamageBuzz
 
@@ -19,10 +19,10 @@ Instala un solo jar, el de tu cargador. No hacen falta otros mods, ni siquiera F
 
 | Archivo | Versiones | Probado al iniciar en |
 | --- | --- | --- |
-| `DamageBuzz-3.0.0-fabric.jar` | 1.14 y posteriores | 26.1.2 |
-| `DamageBuzz-3.0.0-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
-| `DamageBuzz-3.0.0-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.0.0-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.1-fabric.jar` | 1.14 y posteriores | 26.1.2 |
+| `DamageBuzz-3.0.1-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
+| `DamageBuzz-3.0.1-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.0.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 Si LoveSpouse no está abierto, se inicia sin ventana y se cierra con el juego (solo Windows). Si abres antes la ventana de LoveSpouse, se usará esa.
 
@@ -52,7 +52,7 @@ Si el servidor y LoveSpouse están en equipos distintos, inicia LoveSpouse con `
 Solo hace falta un JDK 17 o posterior, sin Gradle.
 
 ```powershell
-..\build.ps1        # crea antes LoveSpouse.exe (va incluido en los mods)
+..\build.ps1        # crea antes LSVC-release-V3.exe (va incluido en los mods)
 .\build.ps1 -Test   # crea los jar en dist\minecraft
 ```
 

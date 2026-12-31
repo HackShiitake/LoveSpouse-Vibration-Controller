@@ -17,12 +17,14 @@ Love Spouse 계열 Bluetooth 장난감을 Windows에서 조작하는 앱입니�
 ## 사용 방법
 
 1. PC의 Bluetooth를 켭니다
-2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.0 이상에서 `LoveSpouse.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
+2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.1 이상에서 `LSVC-release-V3.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
 3. 슬라이더, 리듬, 패턴 중 하나를 선택합니다
 
 Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다. Windows 설정에서 ‘투명 효과’를 끄면 비치지 않습니다.
 
-`Esc` 키나 ‘정지’ 버튼으로 바로 멈춥니다(정지 잠금 중 제외). 숫자 키 `1`–`9`는 세기 변경, `0`은 정지입니다. 창을 닫아도 정지합니다.
+`Esc` 키나 ‘정지’ 버튼으로 바로 멈춥니다(정지 잠금 중 제외). 숫자 키 `1`–`9`는 세기 변경, `0`은 정지입니다.
+
+× 버튼으로 창을 닫아도 시스템 트레이에 남아 계속 작동합니다(진동, 공유 URL, API 모두 유지). 트레이 아이콘을 클릭하면 창이 돌아오고, 오른쪽 클릭으로 ‘정지’와 ‘종료’를 선택할 수 있습니다. 종료하면 진동도 멈춥니다.
 
 ## 공유 URL
 
@@ -110,7 +112,7 @@ M2-10s
 .NET SDK 8 이상이 필요합니다.
 
 ```powershell
-.\build.ps1             # dist\LoveSpouse.exe 생성
+.\build.ps1             # dist\LSVC-release-V3.exe 생성
 .\build.ps1 -Test       # 테스트 후 생성
 .\minecraft\build.ps1   # Minecraft용 jar 생성 (JDK 17 이상)
 ```

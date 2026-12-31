@@ -17,12 +17,14 @@ Love Spouse系のBluetooth玩具を、Windowsから操作するアプリです�
 ## 使い方
 
 1. PCのBluetoothをオンにします
-2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.0以降から`LoveSpouse.exe`を入手するか、[自分でビルド](#開発)して、開きます
+2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)の3.0.1以降から`LSVC-release-V3.exe`を入手するか、[自分でビルド](#開発)して、開きます
 3. スライダー、リズム、パターンのどれかを選びます
 
 Windows 11（22H2以降）では、デスクトップがぼかされて窓越しに透けます。Windowsの設定で「透明効果」をオフにしていると透けません。
 
-`Esc`キーか「停止」ボタンで、いつでもすぐ止まります（停止ロック中を除く）。数字キー`1`〜`9`は強さの変更、`0`は停止です。ウィンドウを閉じても停止します。
+`Esc`キーか「停止」ボタンで、いつでもすぐ止まります（停止ロック中を除く）。数字キー`1`〜`9`は強さの変更、`0`は停止です。
+
+×ボタンで閉じても、タスクトレイに残って動き続けます（振動、共有URL、APIもそのまま）。トレイのアイコンをクリックすると画面が戻り、右クリックから「停止」と「終了」が選べます。終了すると振動も止まります。
 
 ## 共有URL
 
@@ -110,7 +112,7 @@ M2-10s
 .NET SDK 8以降が必要です。
 
 ```powershell
-.\build.ps1         # dist\LoveSpouse.exe を作る
+.\build.ps1         # dist\LSVC-release-V3.exe を作る
 .\build.ps1 -Test   # テストしてから作る
 .\minecraft\build.ps1   # Minecraft用のjarを作る（JDK 17以降）
 ```

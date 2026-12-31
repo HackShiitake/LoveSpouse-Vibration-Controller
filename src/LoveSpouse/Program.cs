@@ -3,6 +3,7 @@ using System.IO;
 using System.Net;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using static LoveSpouse.Lang;
@@ -11,7 +12,7 @@ namespace LoveSpouse
 {
     public static class Program
     {
-        public const string Version = "3.0.0";
+        public const string Version = "3.0.1";
 
         [STAThread]
         static int Main(string[] args)
@@ -92,7 +93,7 @@ namespace LoveSpouse
         {
             using (new Mutex(true, "LoveSpouseController.Window", out bool first))
             {
-                if (!first) return Fail(false, T("すでに起動しています。"));
+                if (!first) return ShowRunning() ? 0 : Fail(false, T("すでに起動しています。"));
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 LoadNative();
@@ -106,14 +107,37 @@ namespace LoveSpouse
                     try { api = new LocalApi(engine, patterns, host, port, share.Pause, () => share.Locked); }
                     catch (HttpListenerException e) { notice = ApiError(e, host, port); }
                     using (var form = new MainForm(engine, patterns, share, notice))
+                    using (var show = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEvent))
                     {
+                        var wait = ThreadPool.RegisterWaitForSingleObject(show, (s, timedOut) =>
+                        {
+                            try { form.BeginInvoke((Action)form.Reveal); } catch (InvalidOperationException) { } // starting or closing
+                        }, null, -1, false);
                         if (!dryRun) form.Shown += async (s, e) => form.SetNotice(await BluetoothDriver.PrepareRadio());
                         Application.Run(form);
+                        wait.Unregister(null);
                     }
                     api?.Dispose();
                 }
             }
             return 0;
+        }
+
+        const string ShowEvent = "LoveSpouseController.Show";
+        [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int processId);
+
+        /// <summary>Opening the app again brings back the window that is hidden in the tray.</summary>
+        static bool ShowRunning()
+        {
+            try
+            {
+                using (var show = EventWaitHandle.OpenExisting(ShowEvent))
+                {
+                    AllowSetForegroundWindow(-1);
+                    return show.Set();
+                }
+            }
+            catch (Exception e) when (e is WaitHandleCannotBeOpenedException || e is UnauthorizedAccessException) { return false; }
         }
 
         /// <summary>WebView2 needs its small native loader as a real file.</summary>

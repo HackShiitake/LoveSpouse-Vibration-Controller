@@ -11,7 +11,7 @@
 
 둘 다 넣으면 피해 한 번에 두 번 반응합니다.
 
-jar는 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.0 이상에서 받거나 [빌드](#빌드)하면 `dist\minecraft`에 만들어집니다.
+jar는 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.1 이상에서 받거나 [빌드](#빌드)하면 `dist\minecraft`에 만들어집니다.
 
 ## DamageBuzz
 
@@ -19,10 +19,10 @@ jar는 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controlle
 
 | 파일 | 지원 버전 | 실제로 실행해 확인한 버전 |
 | --- | --- | --- |
-| `DamageBuzz-3.0.0-fabric.jar` | 1.14 이상 | 26.1.2 |
-| `DamageBuzz-3.0.0-neoforge.jar` | 1.20.5 이상 | 1.21.1, 26.3 |
-| `DamageBuzz-3.0.0-forge.jar` | 1.16.5 이상 | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.0.0-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.0.1-fabric.jar` | 1.14 이상 | 26.1.2 |
+| `DamageBuzz-3.0.1-neoforge.jar` | 1.20.5 이상 | 1.21.1, 26.3 |
+| `DamageBuzz-3.0.1-forge.jar` | 1.16.5 이상 | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.0.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 LoveSpouse가 실행 중이 아니면 창 없이 자동으로 실행되고 게임과 함께 종료됩니다(Windows만). 먼저 LoveSpouse 창을 열어 두면 그쪽을 사용합니다.
 
@@ -52,7 +52,7 @@ jar 하나로 Spigot / Paper / Folia 1.8.8 이상을 지원합니다.
 JDK 17 이상만 있으면 됩니다. Gradle은 필요 없습니다.
 
 ```powershell
-..\build.ps1        # 먼저 LoveSpouse.exe 생성 (모드에 포함됨)
+..\build.ps1        # 먼저 LSVC-release-V3.exe 생성 (모드에 포함됨)
 .\build.ps1 -Test   # dist\minecraft에 jar 생성
 ```
 

@@ -17,12 +17,14 @@ Control Love Spouse style Bluetooth toys from Windows.
 ## Getting started
 
 1. Turn on Bluetooth on your PC
-2. Get `LoveSpouse.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.0 or later) or [build it](#development), then open it
+2. Get `LSVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 or later) or [build it](#development), then open it
 3. Use the slider, a rhythm or a pattern
 
 On Windows 11 (22H2 or later) the blurred desktop shows through the window, unless “Transparency effects” is off in Windows settings.
 
-`Esc` or the Stop button stops at once (except while the stop lock is on). Keys `1`–`9` set the strength and `0` stops. Closing the window also stops.
+`Esc` or the Stop button stops at once (except while the stop lock is on). Keys `1`–`9` set the strength and `0` stops.
+
+Closing the window keeps the app running in the system tray, including the vibration, the share link and the API. Click the tray icon to bring the window back, or right-click it for Stop and Exit. Exiting stops the toy.
 
 ## Share link
 
@@ -110,7 +112,7 @@ A mod (Fabric / NeoForge / Forge) and a server plugin (Spigot / Paper) make the 
 Needs the .NET SDK 8 or later.
 
 ```powershell
-.\build.ps1             # builds dist\LoveSpouse.exe
+.\build.ps1             # builds dist\LSVC-release-V3.exe
 .\build.ps1 -Test       # runs the tests first
 .\minecraft\build.ps1   # builds the Minecraft jars (JDK 17 or later)
 ```

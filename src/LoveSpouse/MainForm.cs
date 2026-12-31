@@ -20,7 +20,8 @@ namespace LoveSpouse
         readonly Engine _engine; readonly PatternStore _patterns; readonly RemoteShare _share;
         static readonly Color Painted = Color.FromArgb(0x5F, 0x9A, 0xEA);
         readonly WebView2 _web = new WebView2 { Dock = DockStyle.Fill };
-        bool _clear;
+        readonly NotifyIcon _tray = new NotifyIcon();
+        bool _clear, _exit;
         string _notice;
         int _pushQueued;
 
@@ -35,8 +36,50 @@ namespace LoveSpouse
             StartPosition = FormStartPosition.CenterScreen;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (ArgumentException) { }
             Controls.Add(_web);
+            BuildTray();
             _engine.Changed += Push;
             _share.Changed += Push;
+        }
+
+        // ---- Tray: closing the window only hides it; the toy, the share link and the API keep running. ----
+
+        void BuildTray()
+        {
+            var open = new ToolStripMenuItem("", null, (s, e) => Reveal());
+            var stop = new ToolStripMenuItem("", null, (s, e) => StopAll());
+            var exit = new ToolStripMenuItem("", null, (s, e) => Exit());
+            open.Font = new Font(open.Font, FontStyle.Bold);
+            var menu = new ContextMenuStrip { ShowImageMargin = false };
+            menu.Items.AddRange(new ToolStripItem[] { open, stop, new ToolStripSeparator(), exit });
+            menu.Opening += (s, e) =>
+            {
+                open.Text = T("開く"); stop.Text = T("停止"); exit.Text = T("終了");
+                stop.Enabled = exit.Enabled = !_share.Locked;
+            };
+            _tray.ContextMenuStrip = menu;
+            _tray.Icon = Icon; _tray.Text = Text; _tray.Visible = true;
+            _tray.MouseClick += (s, e) => { if (e.Button == MouseButtons.Left) Reveal(); };
+            _tray.BalloonTipClicked += (s, e) => Reveal();
+        }
+
+        void StopAll() { if (_share.Locked) return; _engine.Stop(); _share.Pause(); }
+
+        public void Reveal()
+        {
+            Show();
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            Activate();
+        }
+
+        void Exit() { if (_share.Locked) return; _exit = true; Close(); }
+
+        /// <summary>Says once, ever, where the window went.</summary>
+        void ExplainTray()
+        {
+            string seen = Path.Combine(Assets.DataDir, "tray-explained");
+            try { if (File.Exists(seen)) return; File.WriteAllText(seen, ""); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { }
+            _tray.ShowBalloonTip(8000, Text, T("閉じても動き続けています。終了するには、このアイコンを右クリックしてください。"), ToolTipIcon.None);
         }
 
         public void SetNotice(string notice) { if (notice != null) { _notice = notice; Push(); } }
@@ -62,7 +105,7 @@ namespace LoveSpouse
             catch (Exception x)
             {
                 MessageBox.Show(this, T("画面を表示できません。Microsoft Edge WebView2 ランタイムを入れてください。") + "\n\n" + x.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Close();
+                Exit();
                 return;
             }
             var core = _web.CoreWebView2;
@@ -98,7 +141,7 @@ namespace LoveSpouse
             switch (action)
             {
                 case "ready": Send(new { type = "patterns", list = _patterns.All.Select(RemoteSession.Describe).ToArray() }); Push(); break;
-                case "stop": _engine.Stop(); _share.Pause(); break;
+                case "stop": StopAll(); break;
                 case "level": _engine.SetLevel(q.Int("v"), "local"); break;
                 case "mode": if (q.Int("v") >= 1 && q.Int("v") <= Protocol.ModeCount) _engine.SetMode(q.Int("v"), "local"); break;
                 case "pattern": var p = _patterns.Find(q.Str("v")); if (p != null) _engine.Play(p, "local"); break;
@@ -135,6 +178,7 @@ namespace LoveSpouse
                 {
                     _pushQueued = 0;
                     var s = _engine.State;
+                    _tray.Text = Text + "\n" + (s.Output.Kind == OutputKind.Off ? T("停止中") : T(s.Output.Kind == OutputKind.Mode ? "リズム {n}" : "強さ {n}", "n", s.Output.Value));
                     Send(new
                     {
                         type = "state", kind = s.Output.Kind.ToString().ToLowerInvariant(), value = s.Output.Value,
@@ -150,7 +194,8 @@ namespace LoveSpouse
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && _share.Locked) e.Cancel = true;
+            // Windows shutting down still closes for real.
+            if (e.CloseReason == CloseReason.UserClosing && !_exit) { e.Cancel = true; Hide(); ExplainTray(); }
             base.OnFormClosing(e);
         }
 
@@ -158,6 +203,7 @@ namespace LoveSpouse
         {
             _engine.Changed -= Push;
             _share.Changed -= Push;
+            _tray.Dispose(); // or the icon lingers until the mouse passes over it
             base.OnFormClosed(e);
         }
 

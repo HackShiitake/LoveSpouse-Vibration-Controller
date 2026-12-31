@@ -17,12 +17,14 @@ Controla juguetes Bluetooth de tipo Love Spouse desde Windows.
 ## Primeros pasos
 
 1. Activa el Bluetooth del PC
-2. Descarga `LoveSpouse.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.0 o posterior) o [compílalo](#desarrollo), y ábrelo
+2. Descarga `LSVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases) (3.0.1 o posterior) o [compílalo](#desarrollo), y ábrelo
 3. Usa el control deslizante, un ritmo o un patrón
 
 En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la ventana, salvo que los «Efectos de transparencia» estén desactivados en Windows.
 
-`Esc` o el botón Parar lo detienen al instante (salvo con la parada bloqueada). Las teclas `1`–`9` cambian la intensidad y `0` para. Cerrar la ventana también lo detiene.
+`Esc` o el botón Parar lo detienen al instante (salvo con la parada bloqueada). Las teclas `1`–`9` cambian la intensidad y `0` para.
+
+Al cerrar la ventana, la app sigue en marcha en la bandeja del sistema, con la vibración, el enlace y la API activos. Haz clic en el icono para recuperar la ventana, o clic derecho para Parar y Salir. Al salir, el juguete se detiene.
 
 ## Enlace para compartir
 
@@ -110,7 +112,7 @@ Hay un mod (Fabric / NeoForge / Forge) y un plugin de servidor (Spigot / Paper) 
 Hace falta el SDK de .NET 8 o posterior.
 
 ```powershell
-.\build.ps1             # crea dist\LoveSpouse.exe
+.\build.ps1             # crea dist\LSVC-release-V3.exe
 .\build.ps1 -Test       # ejecuta antes las pruebas
 .\minecraft\build.ps1   # crea los jar de Minecraft (JDK 17 o posterior)
 ```
