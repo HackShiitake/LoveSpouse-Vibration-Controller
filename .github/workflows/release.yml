@@ -1,0 +1,33 @@
+# Pushing a tag such as ReleaseV3.1.0 builds everything and publishes it with .github/release-notes.md.
+name: Release
+on:
+  push:
+    tags: ['ReleaseV*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app
+        run: .\build.ps1
+      - name: Build and test the Minecraft jars
+        run: |
+          $env:JAVA_HOME = $env:JAVA_HOME_21_X64
+          .\minecraft\build.ps1 -Test
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^ReleaseV'
+          $built = (Get-Item dist\HDVC-release-V3.exe).VersionInfo.ProductVersion
+          if ($built -ne $version) { throw "The tag says $version, the app says $built" }
+          $jars = @(Get-ChildItem "dist\minecraft\*-$version*.jar" | ForEach-Object FullName)
+          if ($jars.Count -ne 5) { throw "Expected 5 jars, found $($jars.Count)" }
+          gh release create $env:GITHUB_REF_NAME dist\HDVC-release-V3.exe @jars --title $env:GITHUB_REF_NAME --notes-file .github\release-notes.md --verify-tag --latest
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

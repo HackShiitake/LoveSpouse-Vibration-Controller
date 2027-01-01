@@ -1,0 +1,50 @@
+## English
+
+**HapticDeck** is the new name of LoveSpouse Controller. Close the old version and open `HDVC-release-V3.exe`: settings and patterns carry over.
+
+**New in 3.1.0**
+- **More toys and sensors**: Joyhub, Lovense, DG-Lab, Svakom, We-Vibe, Satisfyer, Kiiroo, Magic Motion, OhMiBod, MysteryVibe, The Handy, LOOB, Vorze and others, including strokers. The window adapts to the model
+- **Automation**: arrange blocks to drive several devices by time, sensors and conditions, and make your own buttons
+- **VRChat (SPS)**: devices follow what enters or touches your avatar’s SPS
+- **HTTP API**: choose which device or program each kind of call goes to
+- **Share link**: guests can also use added devices and automation, if you allow it
+- **Electro-stimulators** (DG-Lab Coyote, ElectraStim Linx): off until you read the warning and hold the button for 5 seconds
+- **Settings and developer mode**: change the safety limits at your own risk
+
+Love Spouse toys work as before.
+
+| File | For |
+| --- | --- |
+| `HDVC-release-V3.exe` | The app (about 1.4 MB, Windows 10 / 11). Just open it |
+| `DamageBuzz-3.1.0-fabric.jar` | Fabric 1.14 and later |
+| `DamageBuzz-3.1.0-neoforge.jar` | NeoForge 1.20.5 and later |
+| `DamageBuzz-3.1.0-forge.jar` | Forge 1.16.5 and later |
+| `DamageBuzz-3.1.0-forge-1.12.2.jar` | Forge 1.12.2 |
+| `DamageCurl-3.1.0.jar` | Server plugin, Spigot / Paper 1.8.8 and later |
+
+**Not tested yet:** real toys, real VRChat, and taking real damage in a Minecraft world. Start with a low strength, and check how a stroker moves before putting it on. The 3.1.0 mods passed automated tests but were not launched in the game again.
+
+Unofficial software for adults aged 18 or over. The exe is not code-signed, so Windows may show a SmartScreen warning.
+
+[README](https://github.com/HackShiitake/HapticDeck-Vibration-Controller#readme) · [Minecraft guide](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/blob/main/minecraft/README.md)
+
+## 日本語
+
+LoveSpouse Controllerは、**HapticDeck**に名前が変わりました。前の版を終了して`HDVC-release-V3.exe`を開くと、設定とパターンはそのまま引き継がれます。
+
+**3.1.0の変更点**
+- **対応する玩具とセンサーを追加**：Joyhub、Lovense、DG-Lab、Svakom、We-Vibe、Satisfyer、Kiiroo、Magic Motion、OhMiBod、MysteryVibe、The Handy、LOOB、Vorzeなど。オナホール・往復する機種も含みます。画面は機種に合わせて変わります
+- **自動化**：ブロックを並べて、時間、センサー、条件に合わせて複数の機器を動かせます。好きなボタンも作れます
+- **VRChat（SPS）**：アバターのSPSに入ったり触れたりした動きに合わせて、機器が動きます
+- **HTTP API**：呼び出しの種類ごとに、動かす機器や自動化を選べます
+- **共有URL**：許可すると、相手も追加した機器と自動化を使えます
+- **電気刺激器**（DG-Lab Coyote、ElectraStim Linx）：警告を読んでボタンを5秒間長押しするまで出力しません
+- **設定とデベロッパーモード**：安全のための制限を、自己責任で変えられます
+
+Love Spouseの玩具は今までどおり使えます。ファイルの一覧は上の表をご覧ください。
+
+**まだ試していないこと：** 実際の玩具、実際のVRChat、Minecraftのワールドで実際にダメージを受けたときの動作。最初は弱い強さで試し、往復する機種は体に着ける前に動きを確かめてください。3.1.0のModは自動テストに合格していますが、ゲームでの起動は再確認していません。
+
+18歳以上向けの非公式ソフトです。exeには署名がないので、WindowsのSmartScreenの警告が出ることがあります。
+
+[README](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/blob/main/README.ja.md) · [Minecraft連携の説明](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/blob/main/minecraft/README.ja.md)
