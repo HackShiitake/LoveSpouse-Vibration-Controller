@@ -28,6 +28,7 @@
         <p><b><span>停止ロック中</span>　<span id="lock-left"></span></b><br>相手は玩具の電源でしか止められません。様子を確かめ、返事がないときはすぐ停止してください。</p>
         <button class="btn" id="unlock">解除</button>
       </div>
+      <div class="group" id="which-row" hidden><label class="field">操作する機器<select id="which"></select></label></div>
       <div class="slider" id="level"><input type="range" min="0" max="10" value="0" aria-label="強さ"><div class="ticks" aria-hidden="true"></div></div>
       <div class="foot">
         <button class="stop" id="stop">停止</button>
@@ -39,9 +40,57 @@
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" aria-controls="p-mode" id="t-mode">リズム</button>
       <button role="tab" aria-controls="p-pattern" id="t-pattern">パターン</button>
+      <button role="tab" aria-controls="p-parts" id="t-parts" hidden>機能</button>
+      <button role="tab" aria-controls="p-auto" id="t-auto" hidden>自動化</button>
     </div>
-    <section class="pane" id="p-mode" role="tabpanel"><div class="pads" id="pads"></div></section>
+    <section class="pane" id="p-mode" role="tabpanel"><p class="hint" id="imitated" hidden>Love Spouseのリズムをまねた動きです。この機種では違う動きをすることがあります。</p><div class="pads" id="pads"></div></section>
     <section class="pane" id="p-pattern" role="tabpanel" hidden><ul class="list" id="patterns"></ul></section>
+    <section class="pane" id="p-parts" role="tabpanel" hidden><div class="group" id="parts"></div></section>
+    <section class="pane" id="p-auto" role="tabpanel" hidden>
+      <p class="hint" id="a-none" hidden>実行できる自動化は、まだありません。</p>
+      <div class="keys" id="a-keys"></div>
+      <div class="warn" id="a-error" role="alert" hidden></div>
+      <div class="row" id="a-edit-row"><button class="btn main" id="a-edit">プログラムを作る・直す</button></div>
+      <h2>機器</h2>
+      <div class="group"><ul class="list units" id="a-units"></ul></div>
+      <p class="hint">機器の追加、接続、電気刺激などの解放は、相手のPCでしかできません。</p>
+      <div id="a-routes">
+      <p class="status">HTTP APIの割り当て</p>
+      <p class="hint">ほかのアプリやMinecraftからの呼び出しで、何を動かすかを選びます。</p>
+      <div class="group">
+        <label class="field">強さの呼び出し<select data-route="level"></select></label>
+        <label class="field">リズムの呼び出し<select data-route="mode"></select></label>
+        <label class="field">パターンの呼び出し<select data-route="pattern"></select></label>
+      </div>
+      <p class="hint">自動化を選ぶと、呼ばれるたびに1回実行します。実行中に呼ばれても、二重には動きません。強さやリズムの番号は、変数「API」で条件に使えます。</p>
+      <p class="hint">選んだ機器や自動化が使えないときは、何も動きません。停止の呼び出しは、いつも全部を止めます。</p>
+      </div>
+    </section>
   </aside>
+</div>
+<div class="editor" id="editor" hidden>
+  <header class="glass">
+    <button class="btn" id="g-close">閉じる</button>
+    <select id="g-pick" aria-label="プログラム"></select>
+    <button class="btn" id="g-new">新しく作る</button>
+    <span class="grow"></span>
+    <button class="btn main" id="g-run">実行</button>
+    <button class="stop" id="g-stop">停止<kbd>Esc</kbd></button>
+  </header>
+  <nav class="glass palette" id="g-palette" aria-label="ブロック"></nav>
+  <section class="glass canvas">
+    <div class="props" id="g-props">
+      <label>名前 <input type="text" id="g-name" maxlength="40" autocomplete="off" spellcheck="false"></label>
+      <span class="dots-row" id="g-colors" role="radiogroup" aria-label="ボタンの色"></span>
+      <label><input type="checkbox" id="g-button"> ボタンとして表示</label>
+      <label><input type="checkbox" id="g-hold"> 押している間だけ動かす</label>
+      <span class="grow"></span>
+      <button class="btn" id="g-undo" disabled>元に戻す</button>
+      <button class="btn" id="g-copy">複製</button>
+      <button class="btn" id="g-delete">削除</button>
+    </div>
+    <p class="warn" id="g-error" role="alert" hidden></p>
+    <div class="script" id="g-script"></div>
+  </section>
 </div>
 <script type="module" src="remote.js"></script>

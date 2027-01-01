@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>LoveSpouse Controller</title>
+<title>HapticDeck</title>
 <link rel="stylesheet" href="app.css">
 <link rel="icon" href="data:,">
 <body>
@@ -40,6 +40,7 @@
       <div class="slider" id="level"><input type="range" min="0" max="10" value="0" aria-label="強さ"><div class="ticks" aria-hidden="true"></div></div>
       <div class="foot">
         <button class="stop" id="stop">停止<kbd>Esc</kbd></button>
+        <button class="btn" id="v-resume" hidden>VRChatを再開</button>
         <label class="limit" title="内蔵リズムには効きません">強さの上限<select id="limit"></select></label>
       </div>
     </section>
@@ -49,12 +50,16 @@
       <button role="tab" aria-controls="p-mode">リズム</button>
       <button role="tab" aria-controls="p-pattern">パターン</button>
       <button role="tab" aria-controls="p-share" id="t-share">共有</button>
+      <button role="tab" aria-controls="p-toy" id="t-toy">玩具</button>
+      <button role="tab" aria-controls="p-auto" id="t-auto">自動化</button>
+      <button role="tab" aria-controls="p-set" id="t-set" hidden>設定</button>
     </div>
     <section class="pane" id="p-mode" role="tabpanel">
-      <p class="hint">玩具に内蔵されたリズムです。停止するまで続きます。画面の波形はイメージです。</p>
+      <p class="hint" id="imitated" hidden>Love Spouseのリズムをまねた動きです。この機種では違う動きをすることがあります。</p>
+      <p class="hint" data-lovespouse>玩具に内蔵されたリズムです。停止するまで続きます。画面の波形はイメージです。</p>
       <div class="pads" id="pads"></div>
-      <div class="group"><label class="field">動かす部分<select id="channel"><option value="1">機能1</option><option value="2">機能2</option><option value="0">全体（1と2）</option></select></label></div>
-      <p class="hint">機能が1つの玩具でリズムが動かないときは「全体」にしてください。リズムには強さの上限が効きません。</p>
+      <div class="group" data-lovespouse><label class="field">動かす部分<select id="channel"><option value="1">機能1</option><option value="2">機能2</option><option value="0">全体（1と2）</option></select></label></div>
+      <p class="hint" data-lovespouse>機能が1つの玩具でリズムが動かないときは「全体」にしてください。リズムには強さの上限が効きません。</p>
       <p class="warn" id="shock" data-t hidden>機能2が動く設定です。玩具によっては<b>電気刺激</b>が出ます。</p>
       <div class="warn" id="ask2" role="alert" hidden>
         <span id="ask-what"></span> <span data-t>機能2は、玩具によっては<b>電気刺激</b>です。説明書で確認してから使ってください。</span>
@@ -74,10 +79,14 @@
         <label class="field">有効な時間<select id="minutes"><option value="15">15分</option><option value="30" selected>30分</option><option value="60">1時間</option><option value="180">3時間</option></select></label>
         <label class="field">相手の強さの上限<select id="cap"></select></label>
         <label class="field">内蔵リズムも許可する<input type="checkbox" id="modes"></label>
+        <label class="field" data-other hidden>振動以外の機能も許可する<input type="checkbox" id="parts-ok"></label>
+        <label class="field">追加した機器と自動化の実行も許可する<input type="checkbox" id="auto-ok"></label>
+        <label class="field" id="edit-row" hidden>自動化の編集とAPIの割り当ても許可する<input type="checkbox" id="edit-ok"></label>
         <label class="field">最大の接続人数<select id="guests"></select></label>
         <label class="field">パスワードを付ける<input type="checkbox" id="use-pass"></label>
         <label class="field" id="pass-row" hidden>パスワード<input type="text" id="pass" maxlength="64" placeholder="4文字以上" autocomplete="off" spellcheck="false"></label>
         </div>
+        <p class="warn" id="edit-warn" hidden>相手が作った自動化は、共有を終えてもこのPCに残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
         <p class="hint">リズムには強さの上限が効きません。複数人のときは、最後の操作が優先されます。</p>
         <p class="warn" id="s-error" role="alert" hidden></p>
         <div class="row"><button class="btn main" id="share">URLを作る</button></div>
@@ -96,7 +105,11 @@
         <div class="group">
         <label class="field">相手の強さの上限<select id="cap-now"></select></label>
         <label class="field">内蔵リズムも許可する<input type="checkbox" id="modes-now"></label>
+        <label class="field" data-other hidden>振動以外の機能も許可する<input type="checkbox" id="parts-now"></label>
+        <label class="field">追加した機器と自動化の実行も許可する<input type="checkbox" id="auto-now"></label>
+        <label class="field" id="edit-now-row" hidden>自動化の編集とAPIの割り当ても許可する<input type="checkbox" id="edit-now"></label>
         </div>
+        <p class="warn" id="edit-now-warn" hidden>相手が作った自動化は、共有を終えてもこのPCに残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
         <p class="hint" id="s-rule" style="margin-bottom:12px"></p>
         <span class="link" id="s-url"></span>
         <div class="row"><button class="btn main" id="copy">URLをコピー</button></div>
@@ -113,13 +126,148 @@
             <li>時間が来るか、相手全員の接続が切れると、停止して解除されます。相手も解除できます。</li>
             <li>電気刺激のある玩具、体調が悪いとき、飲酒時、体を拘束しているときは使わないでください。</li>
           </ul>
+          <p id="lock-dev" hidden></p>
           <label class="field">ロックする時間<select id="lock-min"><option value="3">3分</option><option value="5" selected>5分</option><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option></select></label>
           <label class="field">読んで理解し、自分の意思で同意します<input type="checkbox" id="lock-ok"></label>
           <div class="row"><button class="btn" id="lock-no">やめる</button><button class="btn main" id="lock-go" disabled>ロックを始める</button></div>
         </div>
       </div>
     </section>
-    <div class="lang"><button id="about">動作チェック・免責</button><label><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label></div>
+    <section class="pane" id="p-toy" role="tabpanel" hidden>
+      <div class="group" id="y-which-row" hidden><label class="field">操作する機器<select id="y-which"></select></label></div>
+      <p class="status" id="y-name"></p>
+      <p class="hint" id="y-info" role="status"></p>
+      <p class="warn" id="y-error" role="alert" hidden></p>
+      <div id="y-find">
+        <p class="hint" style="margin-top:10px">Joyhub、Lovense、Svakom、We-Vibe、Satisfyer、Kiiroo、The Handyなどの玩具は、さがして接続すると使えます。先に玩具の電源を入れ、公式アプリとの接続を切ってください。</p>
+        <div class="group"><ul class="list" id="y-found"></ul></div>
+        <div class="row"><button class="btn main" id="y-scan">さがす</button></div>
+      </div>
+      <div class="row"><button class="btn" id="y-back" hidden>Love Spouseに戻す</button></div>
+      <div id="y-on" hidden>
+        <div class="group" id="y-level-row" hidden><label class="field part wide"><span>強さ <output id="y-level-n">0</output></span><input type="range" id="y-level" min="0" max="10" value="0"></label></div>
+        <div class="group"><label class="field">振動以外の機能を使う<input type="checkbox" id="extras"></label></div>
+        <div class="warn" id="y-ask" role="alert" hidden>
+          <span>吸引、締めつけ、ピストン、加熱なども動くようになります。説明書で確認し、弱い強さから試してください。締めつけと加熱は長く続けないでください。</span>
+          <div class="row"><button class="btn" id="y-no">やめる</button><button class="btn main" id="y-yes">確認したので使う</button></div>
+        </div>
+        <div class="group" id="y-serial" hidden><label class="field">本体のシリアル番号（7桁）<input id="serial" inputmode="numeric" maxlength="7" size="8" autocomplete="off"></label></div>
+        <p class="warn" id="serial-error" role="alert" hidden></p>
+        <div class="row" id="serial-row" hidden><button class="btn main" id="serial-go">認証</button></div>
+        <div class="group" id="e-group" hidden><label class="field">電気刺激を使う<input type="checkbox" id="electric"></label></div>
+        <div class="warn" id="e-ask" role="alertdialog" aria-labelledby="e-title" hidden>
+          <b id="e-title">電気刺激は危険です。先に読んでください</b>
+          <ul>
+            <li data-t><b>ペースメーカーなどの植込み機器がある人、心臓病やてんかんのある人、妊娠中の人は使わないでください。</b></li>
+            <li data-t><b>電極は腰から下だけに着けてください。胸、首、頭に着けたり、胸をはさんで着けたりすると、命にかかわります。</b></li>
+            <li data-t>傷や炎症のある皮膚、金属のアクセサリーの近く、水まわりでは使わないでください。やけどを防ぐため、電極は全面を密着させてください。</li>
+            <li data-t>飲酒時、眠いとき、体を拘束しているとき、1人で止められないときは使わないでください。</li>
+            <li data-t>解放すると、自動化、パターン、HTTP API、許可した共有相手の操作でも電気が出ます。</li>
+            <li data-t>通信が切れても、機種によっては出力が続きます。止まらないときは、すぐに本体の電源を切ってください。</li>
+          </ul>
+          <p>理解したうえで使う場合は、下のボタンを5秒間押し続けてください。接続するたびに必要です。</p>
+          <div class="row"><button class="btn" id="e-no">やめる</button><button class="btn hold" id="e-hold"><i></i><span>長押しで解放</span></button></div>
+        </div>
+        <div class="group" id="y-parts"></div>
+        <p class="hint" id="y-mains" hidden>大きい強さスライダー、パターン、リズムは、振動をまとめて動かします。</p>
+        <p class="hint" id="y-wave" hidden>まず各チャンネルの強さを0から少しずつ上げ、大きい強さスライダーやパターンで出力します。どちらかが0なら出力されません。強さは急に上がらないように、徐々に変わります。</p>
+        <p class="hint" id="y-stroke" hidden>大きい強さスライダー、パターン、リズムは、往復（機種によっては吸引）の速さを変えます。体に着ける前に、いちばん弱い強さで動きを確かめてください。</p>
+        <p class="hint" id="y-guess" hidden>この機種の情報がないため、機能は推測です。動かない機能や足りない機能は、下で追加して試してください。</p>
+        <details><summary>機能を手動で追加</summary>
+          <p class="hint">玩具が対応していない機能は、追加しても動きません。追加した機能は機種ごとに記憶します。</p>
+          <div class="group" id="y-more"></div>
+        </details>
+      </div>
+    </section>
+    <section class="pane" id="p-auto" role="tabpanel" hidden>
+      <p class="hint">ブロックを並べて、時間やセンサーに合わせて複数の機器を動かせます。プログラムが終わると、動かした機器も止まります。</p>
+      <div class="keys" id="a-keys"></div>
+      <div class="warn" id="a-error" role="alert" hidden></div>
+      <div class="row"><button class="btn main" id="a-edit">プログラムを作る・直す</button></div>
+      <h2>機器</h2>
+      <div class="group"><ul class="list units" id="a-units"></ul></div>
+      <p class="warn" id="a-message" role="alert" hidden></p>
+      <div class="row"><button class="btn" id="a-scan">機器を追加</button></div>
+      <div class="group" id="a-found-box" hidden><ul class="list" id="a-found"></ul></div>
+      <p class="hint">「玩具」タブの機器は「メイン」として使えます。ほかの玩具やセンサーは、ここで追加します。</p>
+    </section>
+    <section class="pane" id="p-set" role="tabpanel" hidden>
+      <p class="status">HTTP APIの割り当て</p>
+      <p class="hint">ほかのアプリやMinecraftからの呼び出しで、何を動かすかを選びます。</p>
+      <div class="group">
+        <label class="field">強さの呼び出し<select data-route="level"></select></label>
+        <label class="field">リズムの呼び出し<select data-route="mode"></select></label>
+        <label class="field">パターンの呼び出し<select data-route="pattern"></select></label>
+      </div>
+      <p class="hint">自動化を選ぶと、呼ばれるたびに1回実行します。実行中に呼ばれても、二重には動きません。強さやリズムの番号は、変数「API」で条件に使えます。</p>
+      <p class="hint">選んだ機器や自動化が使えないときは、何も動きません。停止の呼び出しは、いつも全部を止めます。</p>
+      <p class="status" style="margin-top:22px">VRChat（SPS）との連携</p>
+      <p class="hint">アバターのSPSに入ったり触れたりすると、選んだ機器が動きます。VRChatのアクションメニューで「Options」→「OSC」→「Enabled」をオンにしてください。</p>
+      <div class="group"><label class="field">VRChatと連携する<input type="checkbox" id="v-on"></label></div>
+      <div id="v-more" hidden>
+        <p class="hint" id="v-state" role="status"></p>
+        <p class="warn" id="v-error" role="alert" hidden></p>
+        <div class="group">
+          <label class="field">手などで触れたときも動かす<input type="checkbox" id="v-touch"></label>
+          <label class="field">自分のアバターどうしの接触でも動かす<input type="checkbox" id="v-self"></label>
+          <label class="field">受信方法<select id="v-plain"><option value="0">自動（OSCQuery）</option><option value="1">ポート9001</option></select></label>
+        </div>
+        <div id="v-rules"></div>
+        <p class="hint">「深さ」は深いほど強く、「動き」は速く動くほど強くなります。ブロックの自動化では、センサー「VRChat」として使えます。</p>
+        <p class="warn">同じワールドの人の動きで、あなたの機器が動きます。停止を押すと、再開するまで動きません。VRChatが終了したときや通信が15秒ないときも止まります。</p>
+      </div>
+      <p class="status" style="margin-top:22px">デベロッパーモード</p>
+      <div id="d-off">
+        <p class="hint">体や玩具を守るための自動停止などの値を、自由に変えられるようにします。</p>
+        <div class="row"><button class="btn" id="d-open">デベロッパーモードを使う…</button></div>
+        <div class="warn" id="d-ask" role="alertdialog" aria-labelledby="d-title" hidden>
+          <b id="d-title">危険です。先に読んでください</b>
+          <ul>
+            <li data-t>自動停止は、けがを防ぐためのものです。長くしたり切ったりすると、<b>圧迫によるうっ血や内出血、やけど、器具の破裂</b>につながることがあります。</li>
+            <li>空気でふくらむ機種は、止めるまでふくらみ続けることがあります。</li>
+            <li>相手の通信が切れても、変えた時間だけ動き続けます。</li>
+            <li>停止ロックの時間を延ばすと、そのあいだ自分で止める方法は玩具本体の電源だけです。</li>
+            <li>値はこのPCに保存され、次に起動したときも有効です。終了すると、すべて初期値に戻ります。</li>
+            <li data-t><b>痛み、しびれ、冷たさ、熱さを感じたら、すぐに止めて外してください。</b></li>
+          </ul>
+          <p>理解したうえで使う場合は、下のボタンを5秒間押し続けてください。</p>
+          <div class="row"><button class="btn" id="d-no">やめる</button><button class="btn hold" id="d-hold"><i></i><span>長押しで解放</span></button></div>
+        </div>
+      </div>
+      <div id="d-on" hidden>
+        <p class="warn">保護の値を変えられる状態です。体に異常を感じたら、すぐに止めてください。</p>
+        <div class="group" id="d-rules"></div>
+        <p class="hint">色の付いた項目は、初期値から変えてあります。HTTP APIや共有相手からは変えられません。</p>
+        <div class="row"><button class="btn" id="d-reset">初期値に戻す</button><button class="btn main" id="d-end">モードを終了</button></div>
+      </div>
+      <button id="slop" title="Click here if you don't trust the code.">Yes,it's AI Slop</button>
+    </section>
+    <div class="lang"><button id="about">動作チェック・免責</button><button id="settings">設定</button><label><span aria-hidden="true">🌐</span><select id="lang" aria-label="言語"></select></label></div>
   </aside>
+</div>
+<div class="editor" id="editor" hidden>
+  <header class="glass">
+    <button class="btn" id="g-close">閉じる</button>
+    <select id="g-pick" aria-label="プログラム"></select>
+    <button class="btn" id="g-new">新しく作る</button>
+    <span class="grow"></span>
+    <button class="btn main" id="g-run">実行</button>
+    <button class="stop" id="g-stop">停止<kbd>Esc</kbd></button>
+  </header>
+  <nav class="glass palette" id="g-palette" aria-label="ブロック"></nav>
+  <section class="glass canvas">
+    <div class="props" id="g-props">
+      <label>名前 <input type="text" id="g-name" maxlength="40" autocomplete="off" spellcheck="false"></label>
+      <span class="dots-row" id="g-colors" role="radiogroup" aria-label="ボタンの色"></span>
+      <label><input type="checkbox" id="g-button"> ボタンとして表示</label>
+      <label><input type="checkbox" id="g-hold"> 押している間だけ動かす</label>
+      <span class="grow"></span>
+      <button class="btn" id="g-undo" disabled>元に戻す</button>
+      <button class="btn" id="g-copy">複製</button>
+      <button class="btn" id="g-delete">削除</button>
+    </div>
+    <p class="warn" id="g-error" role="alert" hidden></p>
+    <div class="script" id="g-script"></div>
+  </section>
 </div>
 <script type="module" src="app.js"></script>

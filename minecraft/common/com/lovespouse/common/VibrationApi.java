@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * Talks to LoveSpouse's local HTTP API from one background thread, so the game never waits for it.
+ * Talks to HapticDeck's local HTTP API from one background thread, so the game never waits for it.
  * Only the newest request is kept while one is running: hits must not pile up and play late.
  */
 public final class VibrationApi {
@@ -47,8 +47,8 @@ public final class VibrationApi {
         worker.execute(() -> {
             String problem = get(command, TIMEOUT_MS);
             // One line when it breaks and one when it recovers, instead of one per hit.
-            if (problem != null && !failing) log.accept("LoveSpouse did not accept the command: " + problem);
-            if (problem == null && failing) log.accept("LoveSpouse is reachable again.");
+            if (problem != null && !failing) log.accept("HapticDeck did not accept the command: " + problem);
+            if (problem == null && failing) log.accept("HapticDeck is reachable again.");
             failing = problem != null;
         });
     }

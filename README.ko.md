@@ -1,12 +1,15 @@
-# LoveSpouse Controller
+# HapticDeck
 
 [English](README.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **한국어** | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![화면](docs/screenshot-ko.png)
 
-Love Spouse 계열 Bluetooth 장난감을 Windows에서 조작하는 앱입니다.
+Love Spouse, Lovense, Joyhub, DG-Lab 등의 기기와 센서를 Windows에서 한꺼번에 조작하는 앱입니다. 이전 이름은 ‘LoveSpouse Controller’입니다.
 
-- **파일 하나**: 약 1MB의 exe 하나뿐입니다. 추가 설치가 필요 없습니다(Windows 10 / 11)
+- **파일 하나**: 약 1.4MB의 exe 하나뿐입니다. 추가 설치가 필요 없습니다(Windows 10 / 11)
+- **다른 제조사**: Joyhub, Lovense, Svakom, We-Vibe, Satisfyer, Kiiroo, The Handy 등을 연결해서 사용할 수 있습니다. 남성용 왕복 기기도 지원합니다. 화면은 모델의 기능에 맞게 바뀝니다([자세히](#다른-제조사-기기))
+- **자동화**: 블록으로 여러 기기와 센서를 조합하고 원하는 버튼을 만들 수 있습니다([자세히](#자동화))
+- **VRChat(SPS)**: 아바타의 접촉에 맞춰 기기가 움직입니다([자세히](#vrchatsps))
 - **세기 0–10**: 공식 앱과 같은 단계입니다
 - **내장 리듬 1–9**: 심장 박동, 웨이브, 도약, 휘감기, 클라이맥스, 파도, 댄스, 너울, 차차(순서는 공식 앱의 다이얼과 같음)
 - **`.vibepattern`**: 직접 만든 패턴을 재생합니다
@@ -17,7 +20,7 @@ Love Spouse 계열 Bluetooth 장난감을 Windows에서 조작하는 앱입니�
 ## 사용 방법
 
 1. PC의 Bluetooth를 켭니다
-2. [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)의 3.0.3 이상에서 `LSVC-release-V3.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
+2. [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)의 3.1.0 이상에서 `HapticDeck.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
 3. 슬라이더, 리듬, 패턴 중 하나를 선택합니다
 
 Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다. Windows 설정에서 ‘투명 효과’를 끄면 비치지 않습니다.
@@ -25,6 +28,8 @@ Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다.
 `Esc` 키나 ‘정지’ 버튼으로 바로 멈춥니다(정지 잠금 중 제외). 숫자 키 `1`–`9`는 세기 변경, `0`은 정지입니다.
 
 × 버튼으로 창을 닫아도 시스템 트레이에 남아 계속 작동합니다(진동, 공유 URL, API 모두 유지). 트레이 아이콘을 클릭하면 창이 돌아오고, 오른쪽 클릭으로 ‘정지’와 ‘종료’를 선택할 수 있습니다. 종료하면 진동도 멈춥니다.
+
+이전 이름의 버전에서 업데이트할 때: 이전 exe를 종료하고 `HapticDeck.exe`를 엽니다. 설정, 자동화, 추가한 기기는 그대로 유지됩니다.
 
 ## 면책 사항
 
@@ -52,6 +57,9 @@ Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다.
 - 시간이 끝나거나 ‘공유 종료’를 누르면 URL을 사용할 수 없게 됩니다
 - 상대의 세기 상한과 내장 리듬 허용은 공유 중에도 바꿀 수 있습니다
 - 내장 리듬에는 세기 상한이 적용되지 않으므로 처음에는 허용되지 않습니다
+- “추가한 기기와 자동화 실행도 허용”을 켜면 상대도 브라우저에서 추가한 기기 조작, 자동화 버튼 실행, 센서 값 확인을 할 수 있습니다. 상대가 시작한 자동화에도 상대의 세기 상한과 허용 범위가 적용되고, 상대의 통신이 끊기면 멈춥니다(내장 리듬에 상한이 적용되지 않는 점은 같습니다)
+- “자동화 편집과 API 연결 변경도 허용”까지 켜면 상대도 블록을 편집할 수 있습니다. **상대가 만든 자동화는 공유가 끝나도 이 PC에 남습니다.** 나나 API가 실행할 때는 상대의 세기 상한이 적용되지 않습니다
+- 기기 추가와 연결, 전기 자극 등의 해제는 이 PC의 창에서만 할 수 있습니다. 정지 잠금 중에는 추가한 기기와 자동화를 쓸 수 없습니다
 
 ### 정지 잠금
 
@@ -89,8 +97,16 @@ M2-10s
 | `/API/mode/3` | 내장 리듬 3을 정지할 때까지 |
 | `/API/pattern/WAVE` | 패턴 재생(확장자를 뺀 파일 이름) |
 | `/API/stop` | 정지(`/API/0-50ms`도 가능) |
+| `/API/parts` | 연결된 기기의 기능 목록 |
+| `/API/part/c2/10` | 기능 `c2`를 10으로 설정(이름과 최댓값은 `/API/parts`에서 확인) |
+| `/API/devices` | 기기 목록 |
+| `/API/device/이름/5-1000ms` | 기기를 지정해 움직임. `main`, `all`, 목록의 이름이나 `id`. `M3-10s`, `mode/3`, `pattern/WAVE`, `part/c2/10`, `stop`도 같은 방식 |
+| `/API/programs` | 자동화 목록 |
+| `/API/run/이름`, `/API/end/이름` | 자동화 실행, 종료 |
 
 시간은 최대 10분입니다. 브라우저에서 연 웹 페이지의 호출은 거부합니다.
+
+기기를 지정하지 않은 호출이 어디로 갈지는 ‘설정’의 ‘HTTP API 연결 대상’에서 세기, 리듬, 패턴별로 고를 수 있습니다. 메인, 추가한 기기, 모든 기기, 자동화 중 하나이며 처음에는 이전과 같이 메인입니다. 자동화를 고르면 호출할 때마다 한 번 실행하고 시간 지정은 쓰지 않습니다. 세기 0 호출은 대상을 멈춥니다. 대상을 쓸 수 없으면 `409`를 반환하고 아무것도 움직이지 않습니다. `--headless`에서는 연결 대상과 자동화를 쓸 수 없고 메인만 움직입니다.
 
 이전 버전의 ‘세기 0’은 실제로는 가장 약한 진동을 보냈습니다. 이제는 정말로 정지하고 세기 1–9도 공식 앱과 같아졌으므로 **이전보다 한 단계 약하게** 느껴집니다.
 
@@ -105,12 +121,93 @@ M2-10s
 | `--channel 1` | 리듬으로 작동할 부분. 1 = 기능 1, 2 = 기능 2, 0 = 전체. **장난감에 따라 0과 2는 전기 자극이 나옵니다** |
 | `--lang en` | 표시 언어: `ko`, `en`, `ja`, `zh`, `es`, `tl` |
 | `--parent PID` | `--headless`와 함께 쓰면 해당 프로세스가 끝날 때 정지하고 종료 |
+| `--toy NAME` | 이름에 이 글자가 들어 있는 다른 제조사 기기를 찾아 연결 |
+| `--toy-extras` | `--toy`와 함께 쓰면 진동 이외의 기능도 사용 |
 | `--dry-run` | 전송하지 않고 로그에만 기록 |
 | `--verbose` | 자세한 로그 |
 
 ## Minecraft
 
 피해를 입으면 진동하는 모드(Fabric / NeoForge / Forge)와 서버용 플러그인(Spigot / Paper)이 있습니다. 설치 방법과 지원 버전은 [Minecraft 안내](minecraft/README.ko.md)를 참고하세요.
+
+## 다른 제조사 기기
+
+시작할 때는 지금처럼 Love Spouse용입니다. “기기” 탭에서 “찾기”를 누르고 찾은 기기를 선택하면 연결됩니다. 먼저 공식 앱과의 연결을 끊으세요.
+
+| 종류 | 제조사와 모델 |
+| --- | --- |
+| 주로 진동 | Joyhub, Lovense, Svakom(자매 브랜드 포함), We-Vibe, Satisfyer, Magic Motion, DG-Lab Opossum(진동 2계통)·Leoprage Wand, OhMiBod, MysteryVibe, Kiiroo Pearl 등 |
+| 남성용·왕복 기기 | Kiiroo KEON / Onyx 2 / Onyx+ / Titan / PowerBlow, Fleshlight Launch, The Handy, LOOB, Vorze A10 Piston SA / Cyclone SA, OSR2 / SR6(ESP32), Melody |
+| 전기 자극기 | DG-Lab Coyote 2.0·3.0, ElectraStim Linx(본체의 일련번호 필요) |
+
+- 왕복 기기에서는 세기가 왕복 속도가 됩니다. 움직이는 범위는 스트로크 시작·끝과 위치로 정합니다. **착용하기 전에 가장 약한 세기로 움직임을 확인하세요**
+- PowerBlow는 흡입과 해제를 반복합니다. 정지하면 공기를 다시 넣습니다
+- **전기 자극은 경고를 읽고 버튼을 5초간 길게 누를 때까지 나오지 않습니다.** 연결할 때마다 필요합니다. 화면에서만 해제할 수 있고 `--headless`, API, 공유 상대는 할 수 없습니다. 해제한 뒤 채널 세기를 0에서 올리고 세기 슬라이더나 패턴으로 출력합니다. Linx는 통신이 끊겨도 출력이 계속될 수 있으니 본체 전원을 끄세요
+- 지원하지 않음: Wi-Fi나 제조사 서버로만 움직이는 기기, Enjox, Kiiroo 1세대 모델
+- 세기, 패턴, 리듬, 공유 URL, HTTP API는 진동에 그대로 쓸 수 있습니다
+- 리듬은 Love Spouse를 흉내 낸 것입니다. **모델에 따라 다르게 움직일 수 있습니다**
+- 흡입, 조임, 피스톤, 회전, 가열, 조명 등은 “진동 이외의 기능 사용”을 켜야 쓸 수 있습니다. 진동이 없는 모델은 켤 때까지 움직이지 않습니다
+- 공유 상대가 이 기능을 쓰려면 “공유” 탭의 허용도 필요합니다. 정지 잠금 중에는 진동만 작동합니다
+- 목록에 없는 모델은 진동만 있다고 추측해 연결합니다. 나머지는 “기능 직접 추가”로 시험할 수 있습니다
+- 연결이 끊기면 정지로 처리하고 약 1분 동안 다시 연결합니다. 연결되어도 저절로 움직이지 않습니다. **끊긴 기기가 스스로 멈추는지는 모델에 따라 다르므로, 멈추지 않으면 기기 전원을 끄세요**
+- **아직 실제 기기에서 확인하지 않았습니다**
+
+### 지원하는 공식 앱
+
+다음 앱에서 쓰는 기기를 조작할 수 있습니다. 모델에 따라 일부 기능을 쓸 수 없을 수 있습니다. 공식 앱을 실행하거나 계정에 연결하지는 않습니다.
+
+| 앱 이름 | 기기 |
+| --- | --- |
+| Love Spouse | Love Spouse |
+| Joyhub | Joyhub |
+| Lovense Remote | Lovense |
+| DG-LAB | DG-Lab Coyote / Opossum / Pawprints / Civet |
+| SVAKOM | Svakom |
+| We-Vibe | We-Vibe |
+| Magic Motion | Magic Motion |
+| Haptics Connect | Kiiroo |
+| FeelConnect 3.0 | Kiiroo |
+| OhMiBod Remote 2.0 | OhMiBod |
+| MV Health | MysteryVibe |
+| Loob Connect | LOOB |
+| Satisfyer Connect | Satisfyer |
+
+지원하지 않음: Enjox Remote. 확인하지 않음: SatisfiMe, VibeMate
+
+## 자동화
+
+![블록 편집 화면](docs/editor-ko.png)
+
+“자동화” 탭에서 여러 기기와 센서를 연결하고 블록으로 만든 프로그램으로 움직일 수 있습니다.
+
+- **기기**: “기기” 탭의 기기가 “메인”입니다. “기기 추가”로 기기와 센서를 10대까지 더할 수 있습니다. Love Spouse 기기는 메인으로만 쓸 수 있습니다. 추가한 기기는 다시 시작해도 목록에 남으며 “연결”을 누르면 연결됩니다
+- **센서**: DG-Lab Pawprints 1.0 / 1.1(버튼, 움직임, 기울기), Civet(압력), Opossum의 버튼과 기울기
+- **Pawprints 2.0과 열쇠 상자(Key Box)**: 연결, 배터리, “무언가 수신함” 반응만 지원합니다. 통신 내용을 알 수 없어 **잠그거나 열 수 없습니다**
+- **블록**: 세기, 기능, 리듬, 패턴, 기다리기, 반복, 센서가 반응할 때까지 기다리기·반복, 만약, 두 가지 동시에, 변수, 다른 프로그램 실행. 조건에는 센서, 변수, 경과 시간, 시각, 확률을 쓸 수 있습니다
+- **버튼**: 프로그램마다 이름과 색을 정한 버튼을 만들 수 있고, 누르는 동안만 실행하게 할 수도 있습니다
+- 프로그램이 끝나거나, 정지(`Esc`)를 누르거나, 쓰는 기기의 연결이 끊기면 그 프로그램이 움직인 기기를 모두 멈춥니다. **연결이 끊긴 기기에는 정지가 전달되지 않습니다.** 멈추지 않으면 기기 전원을 끄세요
+- 진동 이외 기능의 확인과 전기 자극의 5초 길게 누르기는 기기마다 필요합니다. 프로그램으로는 해제할 수 없고 전기 채널의 세기도 바꿀 수 없습니다
+
+## VRChat(SPS)
+
+VRChat 아바타의 SPS(VRCFury)에 들어오거나 닿는 움직임에 맞춰 기기를 움직일 수 있습니다.
+
+1. VRChat 액션 메뉴에서 Options → OSC → Enabled를 켭니다
+2. ‘설정’에서 ‘VRChat와 연동’을 켭니다
+3. 기기마다 반응할 부위(소켓, 플러그, 터치, 개별 부위), 반응 방식, 세기 범위를 고릅니다
+
+- **반응 방식**: ‘깊이’는 깊을수록, ‘움직임’은 빠를수록 세집니다. 위치를 지정할 수 있는 기종은 ‘깊이에 맞춘 위치’도 고를 수 있습니다
+- **자동화**: 블록의 센서 ‘VRChat’에서 깊이, 접촉 세기, 움직임 속도, 부위별 값을 쓸 수 있습니다
+- **정지**: 정지를 누르면 ‘VRChat 재개’를 누를 때까지 움직이지 않습니다. 아바타 변경, VRChat 종료, 15초 동안 통신이 없을 때도 멈춥니다
+- **주의**: 같은 월드에 있는 사람의 움직임으로 기기가 움직입니다. 세기 상한은 여기서도 적용됩니다
+- **통신**: 이 PC 안에서만 수신합니다. 자동(OSCQuery)은 다른 OSC 앱과 함께 쓸 수 있습니다. VRChat이 찾을 수 있도록 로컬 네트워크에 ‘OSCApp-번호’라는 이름을 알립니다. 찾지 못하면 ‘포트 9001’을 시도하세요
+- 신구 SPS 파라미터(`OGB/…`, `VFH/Zone/…`)를 지원합니다. TPS만 있는 아바타(`TPS_Internal/…`)와 `--headless`에서는 쓸 수 없습니다
+
+## 개발자 모드
+
+오른쪽 아래 “설정”에서 보호 값(자동 정지까지의 초, 상대 통신이 끊긴 뒤 정지까지의 초, 정지 잠금과 공유 URL의 최대 시간 등)을 바꿀 수 있습니다. 설명을 읽고 버튼을 5초 동안 누르고 있으면 사용할 수 있습니다.
+
+**자동 정지를 늘리거나 끄면 울혈, 내출혈, 화상, 기구 파열 등으로 이어질 수 있습니다.** 값은 다시 실행해도 유효합니다(`--headless`도 동일). 모드를 끝내면 모두 기본값으로 돌아갑니다. HTTP API나 공유 상대는 바꿀 수 없습니다.
 
 ## 기능이 두 개인 장난감
 
@@ -123,7 +220,7 @@ M2-10s
 .NET SDK 8 이상이 필요합니다.
 
 ```powershell
-.\build.ps1             # dist\LSVC-release-V3.exe 생성
+.\build.ps1             # dist\HapticDeck.exe 생성
 .\build.ps1 -Test       # 테스트 후 생성
 .\minecraft\build.ps1   # Minecraft용 jar 생성 (JDK 17 이상)
 ```
@@ -133,9 +230,24 @@ M2-10s
 | `Protocol.cs` | 장난감에 보낼 데이터 생성 |
 | `Engine.cs` | 현재 동작을 정하고 전송. 항상 최신 명령만 보냄 |
 | `Bluetooth.cs` | Bluetooth 전송 |
+| `Toys.cs` | Joyhub·Lovense 모델과 명령(모델 표: `toys/joyhub.txt`) |
+| `TableToys.cs` | 다른 제조사의 모델과 명령, 왕복 동작(표: `toys/others.txt`, `svakom.txt`, `satisfyer.txt`) |
+| `Shock.cs` | 전기 자극기 |
+| `DgLab.cs` | DG-Lab 진동 기기 |
+| `Sensors.cs` | 센서와 열쇠 상자 |
+| `ToyHub.cs` | 기기 찾기, 연결, 재연결 |
+| `ToyDriver.cs` | 연결된 기기로 전송 |
+| `Rack.cs` | 프로그램용으로 추가한 기기 |
+| `Automation.cs` | 블록 프로그램 저장과 실행 |
+| `ApiRoutes.cs` | HTTP API 연결 대상 |
+| `Sps.cs` | SPS 값으로 깊이 등을 계산 |
+| `VrchatLink.cs` | VRChat 통신과 기기 연결 |
+| `Safety.cs` | 보호 값과 개발자 모드 |
+| `Gatt.cs` | Bluetooth 연결 |
 | `Pattern.cs` | 패턴 읽기 |
 | `LocalApi.cs` | HTTP API |
 | `Remote.cs` / `Tunnel.cs` | 공유 URL |
 | `Backdrop.cs` | 창 투명 효과 |
 | `MainForm.cs` / `web/` | 화면(HTML / CSS / JavaScript) |
+| `web/auto.js` | 자동화 탭과 블록 편집 화면 |
 | `web/i18n.json` | 번역. 일본어 문장을 키로 한 영·중·한·서·타갈로그어 표 |

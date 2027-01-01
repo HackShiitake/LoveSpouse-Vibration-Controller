@@ -34,12 +34,12 @@ final class Config {
             "length of one vibration (seconds, 0.05-60)", "每次振动的时长（秒，0.05-60）", "한 번의 길이(초, 0.05-60)", "duración de cada vibración (segundos, 0.05-60)", "tagal ng isang vibration (segundo, 0.05-60)"},
         {"cooldownMs", "250", "次に反応するまでの間隔（ミリ秒）",
             "pause before the next reaction (milliseconds)", "两次反应的最小间隔（毫秒）", "다음 반응까지의 간격(밀리초)", "pausa hasta la siguiente reacción (milisegundos)", "pagitan bago ang susunod na reaksyon (millisecond)"},
-        {"url", "http://127.0.0.1:4545/API/", "LoveSpouseのAPI",
-            "LoveSpouse API", "LoveSpouse 的 API", "LoveSpouse의 API", "API de LoveSpouse", "API ng LoveSpouse"},
-        {"autoStart", "true", "LoveSpouseが起動していなければ、画面なしで自動起動する",
-            "start LoveSpouse without a window when it is not running", "LoveSpouse 未运行时，在后台自动启动", "LoveSpouse가 실행 중이 아니면 창 없이 자동 실행", "iniciar LoveSpouse sin ventana si no está abierto", "buksan ang LoveSpouse nang walang window kapag hindi ito tumatakbo"},
-        {"transmitterPath", "", "LoveSpouse.exeの場所。空欄なら同梱のものを使う。区切りは / で書く",
-            "path of LoveSpouse.exe; empty = use the bundled one. Write / as the separator", "LoveSpouse.exe 的位置。留空则使用内置版本。路径分隔符请写 /", "LoveSpouse.exe의 위치. 비워 두면 포함된 것을 사용. 구분자는 /로 작성", "ruta de LoveSpouse.exe; vacío = usar el incluido. Escribe / como separador", "lokasyon ng LoveSpouse.exe; blangko = gamitin ang kasama. Gamitin ang / na pang-hiwalay"},
+        {"url", "http://127.0.0.1:4545/API/", "HapticDeckのAPI",
+            "HapticDeck API", "HapticDeck 的 API", "HapticDeck의 API", "API de HapticDeck", "API ng HapticDeck"},
+        {"autoStart", "true", "HapticDeckが起動していなければ、画面なしで自動起動する",
+            "start HapticDeck without a window when it is not running", "HapticDeck 未运行时，在后台自动启动", "HapticDeck가 실행 중이 아니면 창 없이 자동 실행", "iniciar HapticDeck sin ventana si no está abierto", "buksan ang HapticDeck nang walang window kapag hindi ito tumatakbo"},
+        {"transmitterPath", "", "HapticDeck.exeの場所。空欄なら同梱のものを使う。区切りは / で書く",
+            "path of HapticDeck.exe; empty = use the bundled one. Write / as the separator", "HapticDeck.exe 的位置。留空则使用内置版本。路径分隔符请写 /", "HapticDeck.exe의 위치. 비워 두면 포함된 것을 사용. 구분자는 /로 작성", "ruta de HapticDeck.exe; vacío = usar el incluido. Escribe / como separador", "lokasyon ng HapticDeck.exe; blangko = gamitin ang kasama. Gamitin ang / na pang-hiwalay"},
     };
 
     private final File file;

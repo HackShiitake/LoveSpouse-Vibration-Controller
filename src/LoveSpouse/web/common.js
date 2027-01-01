@@ -114,14 +114,64 @@ export class Level {
   paint() { const v = +this.input.value; this.input.style.setProperty('--fill', `calc(19px + (100% - 38px) * ${v / 10})`); }
 }
 
+/** How hard the single functions of a connected toy work, 0-10. */
+export const partsLevel = (parts = []) => Math.ceil(10 * Math.max(0, ...parts.filter(p => !p.setting && !p.action).map(p => p.value / p.max)));
+
+/** One control per function of a connected toy. Which ones exist comes from the app. */
+export class Parts {
+  constructor(box, onChange) { this.box = box; this.onChange = onChange; this.rows = new Map(); this.shape = ''; }
+  /** @returns whether there is anything to show */
+  show(parts, usable = () => true) {
+    // With a single main function the big slider already is its control.
+    const list = parts.filter(p => !p.main || parts.filter(x => x.main).length > 1);
+    const shape = JSON.stringify(list.map(p => [p.id, p.label, p.no, p.max, p.auto]));
+    if (shape !== this.shape) { this.shape = shape; this.rows.clear(); this.box.replaceChildren(...list.map(p => this.make(p))); }
+    for (const p of list) {
+      const r = this.rows.get(p.id);
+      r.input.disabled = !usable(p);
+      if (!r.held && performance.now() > r.quiet) r.set(p.value);
+    }
+    return list.length > 0;
+  }
+  make(p) {
+    const press = p.action || p.auto > 0 && p.auto <= 1000 && p.max === 1;
+    const row = document.createElement(press ? 'div' : 'label'), name = document.createElement('span'), r = { held: false, quiet: 0, set() { } };
+    row.className = 'field part';
+    name.textContent = t(p.label) + (p.no ? ' ' + p.no : '');
+    const send = v => { r.quiet = performance.now() + 500; this.onChange(p.id, v); };
+    if (press) {
+      r.input = document.createElement('button');
+      r.input.className = 'btn'; r.input.textContent = t('実行'); r.input.onclick = () => send(1);
+    } else {
+      r.input = document.createElement('input');
+      if (p.max === 1) {
+        r.input.type = 'checkbox'; r.input.onchange = () => send(+r.input.checked);
+        r.set = v => { r.input.checked = v > 0; };
+      } else {
+        const out = document.createElement('output');
+        r.input.type = 'range'; r.input.min = 0; r.input.max = p.max;
+        r.input.style.setProperty('--max', p.max);
+        r.set = v => { r.input.value = v; out.textContent = v; r.input.style.setProperty('--fill', `calc(13px + (100% - 26px) * ${v / p.max})`); };
+        r.input.oninput = () => { r.set(+r.input.value); send(+r.input.value); };
+        r.input.onpointerdown = () => { r.held = true; };
+        for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => { r.held = false; });
+        name.append(out); row.classList.add('wide');
+      }
+    }
+    row.append(name, r.input);
+    this.rows.set(p.id, r);
+    return row;
+  }
+}
+
 /** Shows the current output in the big number, the scope and the highlighted buttons. */
 export function showNow(s, patterns, scope, text) {
-  const n = $('num'), on = s.kind !== 'off';
-  n.textContent = s.kind === 'mode' ? 'R' + s.value : s.value;
+  const n = $('num'), on = s.kind !== 'off', alone = on ? 0 : partsLevel(s.parts);
+  n.textContent = s.kind === 'mode' ? 'R' + s.value : alone || s.value;
   const p = s.pattern && patterns.find(x => x.key === s.pattern);
-  $('what').firstChild.data = p ? p.name : s.kind === 'mode' ? RHYTHMS[s.value - 1] : on ? t('強さ {n}', { n: s.value }) : t('停止中');
+  $('what').firstChild.data = p ? p.name : s.kind === 'mode' ? RHYTHMS[s.value - 1] : on ? t('強さ {n}', { n: s.value }) : alone ? t('機能を個別に操作中') : t('停止中');
   $('who').textContent = text;
-  scope.set(s.kind === 'mode' ? -s.value : s.value);
+  scope.set(s.kind === 'mode' ? -s.value : alone || s.value);
   document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', s.kind === 'mode' && !s.pattern && +b.dataset.mode === s.value));
   document.querySelectorAll('[data-key]').forEach(b => b.classList.toggle('on', b.dataset.key === s.pattern));
 }

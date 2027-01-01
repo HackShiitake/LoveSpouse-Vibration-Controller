@@ -1,7 +1,7 @@
 name: DamageCurl
 version: '@VERSION@'
 main: com.lovespouse.damagecurl.DamageCurlPlugin
-description: Your LoveSpouse toy vibrates when you take damage.
+description: Your toy vibrates when you take damage.
 api-version: '1.13'
 folia-supported: true
 commands:

@@ -12,7 +12,7 @@ namespace LoveSpouse
 {
     public static class Program
     {
-        public const string Version = "3.0.3";
+        public const string Version = "3.1.0";
 
         [STAThread]
         static int Main(string[] args)
@@ -28,9 +28,9 @@ namespace LoveSpouse
         [MethodImpl(MethodImplOptions.NoInlining)]
         static int Run(string[] args)
         {
-            string host = "127.0.0.1", patternDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pattern");
+            string toy = null, host = "127.0.0.1", patternDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "pattern");
             int port = 4545, channel = 1, parent = 0;
-            bool headless = false, dryRun = false;
+            bool headless = false, dryRun = false, extras = false;
             for (int i = 0; i < args.Length; i++)
             {
                 string next = i + 1 < args.Length ? args[i + 1] : null;
@@ -44,9 +44,11 @@ namespace LoveSpouse
                     case "--parent" when int.TryParse(next, out int pid): parent = pid; i++; break;
                     case "--lang" when Set(next, save: false): i++; break;
                     case "--channel" when int.TryParse(next, out int c) && c >= 0 && c <= 2: channel = c; i++; break;
+                    case "--toy" when next != null: toy = next; i++; break;
+                    case "--toy-extras": extras = true; break;
                     case "--pattern-dir" when next != null: patternDir = Path.GetFullPath(next); i++; break;
                     default: return Fail(headless, T("使えないオプションです: {option}", "option", args[i]) +
-                        "\n\n--headless  --port N  --host ADDRESS  --pattern-dir FOLDER  --channel 0|1|2  --lang ja|en|zh|ko|es|tl  --dry-run  --verbose");
+                        "\n\n--headless  --port N  --host ADDRESS  --pattern-dir FOLDER  --channel 0|1|2  --lang ja|en|zh|ko|es|tl  --toy NAME  --toy-extras  --dry-run  --verbose");
                 }
             }
 
@@ -54,24 +56,28 @@ namespace LoveSpouse
             try { if (!headless) patterns.EnsureFolder(); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Log.Warn(e.Message); }
             patterns.Load();
-            return headless ? RunHeadless(patterns, host, port, channel, dryRun, parent) : RunWindow(patterns, host, port, channel, dryRun);
+            Safety.Load(Path.Combine(Assets.DataDir, "safety.json"));
+            return headless ? RunHeadless(patterns, host, port, channel, dryRun, parent, toy, extras) : RunWindow(patterns, host, port, channel, dryRun, toy, extras);
         }
 
         /// <param name="parent">Process to follow: when the game that started us is gone, stop and quit.</param>
-        static int RunHeadless(PatternStore patterns, string host, int port, int channel, bool dryRun, int parent)
+        static int RunHeadless(PatternStore patterns, string host, int port, int channel, bool dryRun, int parent, string toy, bool extras)
         {
-            using (var engine = new Engine(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver()))
+            var driver = new SwitchDriver(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver());
+            using (var engine = new Engine(driver))
+            using (var toys = Toys(engine, driver, dryRun))
             {
                 engine.SetChannel(channel);
                 LocalApi api;
-                try { api = new LocalApi(engine, patterns, host, port); }
+                try { api = new LocalApi(engine, patterns, host, port) { Toys = toys }; }
                 catch (HttpListenerException e) { return Fail(true, ApiError(e, host, port)); }
                 using (api)
                 using (var quit = new ManualResetEvent(false))
                 {
                     Console.CancelKeyPress += (s, e) => { e.Cancel = true; quit.Set(); };
                     if (!dryRun && BluetoothDriver.PrepareRadio().GetAwaiter().GetResult() is string problem) Log.Warn(problem);
-                    Console.WriteLine($"LoveSpouse {Version} ready on http://127.0.0.1:{port}/API/");
+                    if (toy != null) toys.ConnectByName(toy, extras);
+                    Console.WriteLine($"HapticDeck {Version} ready on http://127.0.0.1:{port}/API/");
                     if (parent != 0)
                     {
                         try
@@ -89,8 +95,9 @@ namespace LoveSpouse
             return 0;
         }
 
-        static int RunWindow(PatternStore patterns, string host, int port, int channel, bool dryRun)
+        static int RunWindow(PatternStore patterns, string host, int port, int channel, bool dryRun, string toy, bool extras)
         {
+            // Still the old name, so that an older version and this one never drive the same toy at once.
             using (new Mutex(true, "LoveSpouseController.Window", out bool first))
             {
                 if (!first) return ShowRunning() ? 0 : Fail(false, T("すでに起動しています。"));
@@ -98,15 +105,21 @@ namespace LoveSpouse
                 Application.SetCompatibleTextRenderingDefault(false);
                 LoadNative();
 
-                using (var engine = new Engine(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver()))
-                using (var share = new RemoteShare(engine, patterns))
+                var driver = new SwitchDriver(dryRun ? (IDriver)new DryRunDriver() : new BluetoothDriver());
+                using (var engine = new Engine(driver))
+                using (var toys = Toys(engine, driver, dryRun))
+                using (var rack = new Rack(toys, dryRun ? (IRadio)new SimulatedRadio() : new GattRadio(), dryRun ? null : Path.Combine(Assets.DataDir, "devices.json"), dryRun ? null : Path.Combine(Assets.DataDir, "toys.json")))
+                using (var auto = new Automation(engine, toys, rack, patterns, dryRun ? null : Path.Combine(Assets.DataDir, "programs.json")))
+                using (var vrchat = auto.Vrchat = new VrchatLink(engine, toys, rack, dryRun ? null : Path.Combine(Assets.DataDir, "vrchat.json"), announce: !dryRun))
+                using (var share = new RemoteShare(engine, patterns) { Toys = toys, Rack = rack, Auto = auto })
                 {
+                    var routes = share.Routes = new ApiRoutes(dryRun ? null : Path.Combine(Assets.DataDir, "api.json"));
                     engine.SetChannel(channel);
                     LocalApi api = null;
                     string notice = null;
-                    try { api = new LocalApi(engine, patterns, host, port, share.Pause, () => share.Locked || !Consent.Given); }
+                    try { api = new LocalApi(engine, patterns, host, port, () => { vrchat.Pause(); auto.StopAll(); rack.StopAll(); share.Pause(); }, () => share.Locked || !Consent.Given) { Toys = toys, Rack = rack, Auto = auto, Routes = routes }; }
                     catch (HttpListenerException e) { notice = ApiError(e, host, port); }
-                    using (var form = new MainForm(engine, patterns, share, notice))
+                    using (var form = new MainForm(engine, patterns, share, toys, rack, auto, routes, vrchat, notice))
                     using (var show = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEvent))
                     {
                         var wait = ThreadPool.RegisterWaitForSingleObject(show, (s, timedOut) =>
@@ -114,6 +127,7 @@ namespace LoveSpouse
                             try { form.BeginInvoke((Action)form.Reveal); } catch (InvalidOperationException) { } // starting or closing
                         }, null, -1, false);
                         if (!dryRun) form.Shown += async (s, e) => form.SetNotice(await BluetoothDriver.PrepareRadio());
+                        if (toy != null && Consent.Given) toys.ConnectByName(toy, extras);
                         Application.Run(form);
                         wait.Unregister(null);
                     }
@@ -122,6 +136,9 @@ namespace LoveSpouse
             }
             return 0;
         }
+
+        static ToyHub Toys(Engine engine, SwitchDriver driver, bool dryRun) =>
+            new ToyHub(engine, driver, dryRun ? (IRadio)new SimulatedRadio() : new GattRadio(), dryRun ? null : Path.Combine(Assets.DataDir, "toys.json"));
 
         const string ShowEvent = "LoveSpouseController.Show";
         [DllImport("user32.dll")] static extern bool AllowSetForegroundWindow(int processId);
@@ -167,7 +184,7 @@ namespace LoveSpouse
         static int Fail(bool headless, string message)
         {
             if (headless) Console.Error.WriteLine(message);
-            else MessageBox.Show(message, "LoveSpouse Controller", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else MessageBox.Show(message, "HapticDeck", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return 1;
         }
     }

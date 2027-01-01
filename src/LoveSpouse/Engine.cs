@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 
 namespace LoveSpouse
@@ -17,6 +18,8 @@ namespace LoveSpouse
         public Output Output;
         public string Source, PatternKey, Error;
         public int Limit, Channel;
+        /// <summary>Who set single functions of a connected toy that are on now.</summary>
+        public string[] PartSources;
         public bool Loop;
     }
 
@@ -34,7 +37,7 @@ namespace LoveSpouse
         readonly object _gate = new object();
         readonly IDriver _driver;
         /// <summary>false for --dry-run</summary>
-        public bool Transmits => _driver is BluetoothDriver;
+        public bool Transmits => _driver is BluetoothDriver || _driver is SwitchDriver s && s.Real;
         readonly Thread _thread;
         readonly Stopwatch _clock = Stopwatch.StartNew();
 
@@ -44,6 +47,10 @@ namespace LoveSpouse
         Output? _pulse; long _pulseUntil;
         int _limit = Protocol.MaxLevel, _channel = 1; // function 2 can be electric, so it is opt-in
         bool _resend, _closing;
+
+        // Single functions of a connected toy, on top of the target. Love Spouse toys have none.
+        struct Part { public int Value, Max, Cap; public bool Free, Keep; public string Source; }
+        readonly Dictionary<string, Part> _parts = new Dictionary<string, Part>();
 
         // Radio
         readonly LinkedList<Tx> _plan = new LinkedList<Tx>();
@@ -71,14 +78,55 @@ namespace LoveSpouse
                         Output = Resolve(_clock.ElapsedMilliseconds, out _),
                         Source = _source, PatternKey = _pattern?.Key, Error = _error,
                         Limit = _limit, Channel = _channel, Loop = _loop,
+                        PartSources = _parts.Values.Where(p => p.Value > 0 && !p.Keep).Select(p => p.Source).Distinct().ToArray(),
                     };
             }
         }
 
-        public void Stop() => Update(() => { Reset(); _resend = true; });
+        /// <summary>Raised when everything was stopped on purpose, so that programs end as well.</summary>
+        public event Action Stopped;
+
+        public void Stop() { Halt(); Stopped?.Invoke(); }
+
+        /// <summary>A stop that is part of a program, which goes on.</summary>
+        public void Halt() => Update(() => { Reset(); _resend = true; RestParts(null); });
 
         /// <summary>Stops only if <paramref name="source"/> is what is playing.</summary>
-        public void StopIf(string source) => Update(() => { if (_source == source) { Reset(); _resend = true; } });
+        public void StopIf(string source) => Update(() => { if (_source == source) { Reset(); _resend = true; } RestParts(source); });
+
+        /// <summary>Strengths of single functions with every limit applied.</summary>
+        public Dictionary<string, int> Parts
+        {
+            get
+            {
+                lock (_gate)
+                    return _parts.ToDictionary(p => p.Key, p => p.Value.Free ? p.Value.Value
+                        : Math.Min(p.Value.Value, Math.Max(1, p.Value.Max * Math.Min(p.Value.Cap, _limit) / Protocol.MaxLevel)));
+            }
+        }
+
+        public void SetPart(Func f, int value, string source, int cap = Protocol.MaxLevel) => Update(() =>
+            _parts[f.Id] = new Part { Value = value, Max = f.Max, Cap = cap, Free = f.Free, Keep = f.Setting, Source = source });
+        public void DropPart(string id) => Update(() => _parts.Remove(id));
+        public void ClearParts() => Update(() => _parts.Clear());
+
+        /// <summary>Stops moving functions, all or those of one source. Settings such as a light stay.</summary>
+        void RestParts(string source)
+        {
+            foreach (var id in _parts.Where(p => !p.Value.Keep && (source == null || p.Value.Source == source)).Select(p => p.Key).ToArray()) _parts.Remove(id);
+        }
+
+        /// <summary>Waits until a stop has been sent completely.</summary>
+        public bool WaitIdle(int ms)
+        {
+            long until = _clock.ElapsedMilliseconds + ms;
+            while (_clock.ElapsedMilliseconds < until)
+            {
+                lock (_gate) if (!_resend && !_onAir && _plan.Count == 0 && _sent.Kind == OutputKind.Off && _clock.ElapsedMilliseconds - _lastTx > 30) return true;
+                Thread.Sleep(20);
+            }
+            return false;
+        }
 
         public void SetLevel(int level, string source, int cap = Protocol.MaxLevel) => Update(() =>
         {
@@ -109,7 +157,11 @@ namespace LoveSpouse
         }
 
         /// <summary>Changes the cap of what <paramref name="source"/> is already playing.</summary>
-        public void SetCap(string source, int cap) => Update(() => { if (_source == source) _cap = cap; });
+        public void SetCap(string source, int cap) => Update(() =>
+        {
+            if (_source == source) _cap = cap;
+            foreach (var p in _parts.Where(p => p.Value.Source == source).ToArray()) { var part = p.Value; part.Cap = cap; _parts[p.Key] = part; }
+        });
 
         public void SetLimit(int limit) => Update(() => _limit = Math.Max(1, Math.Min(Protocol.MaxLevel, limit)));
         public void SetLoop(bool loop) => Update(() => _loop = loop);
@@ -249,7 +301,7 @@ namespace LoveSpouse
             lock (_gate)
             {
                 if (_closing) return;
-                Reset(); _resend = true; _closing = true;
+                Reset(); _resend = true; _closing = true; RestParts(null);
                 Monitor.PulseAll(_gate);
             }
             _thread.Join(3500);

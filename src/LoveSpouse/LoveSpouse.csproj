@@ -6,9 +6,9 @@
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <PlatformTarget>x64</PlatformTarget>
-    <AssemblyName>LoveSpouse</AssemblyName>
+    <AssemblyName>HapticDeck</AssemblyName>
     <RootNamespace>LoveSpouse</RootNamespace>
-    <Version>3.0.3</Version>
+    <Version>3.1.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
@@ -25,6 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="web\*" LogicalName="web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="toys\*.txt" LogicalName="toys/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\pattern\*.vibepattern" LogicalName="pattern/%(Filename)%(Extension)" />
   </ItemGroup>
   <!-- Pack every dependency into the exe so one file is all you ship. -->

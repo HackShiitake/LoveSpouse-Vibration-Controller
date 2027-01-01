@@ -6,7 +6,7 @@ license = "@LICENSE@"
 modId = "damagebuzz"
 version = "@VERSION@"
 displayName = "DamageBuzz"
-description = "Your LoveSpouse toy vibrates when you take damage."
+description = "Your toy vibrates when you take damage."
 logoFile = "icon.png"
 
 [[dependencies.damagebuzz]]

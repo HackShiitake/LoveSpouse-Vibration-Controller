@@ -2,7 +2,7 @@
 # Run ..\build.ps1 first to bundle the app in the mods. -Test runs the tests before packaging.
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
-$version = '3.0.3'
+$version = '3.1.0'
 $license = 'Unlicense'
 $root = $PSScriptRoot
 $out = Join-Path $root 'build'
@@ -69,7 +69,7 @@ if ($Test) {
 Copy-Resources "$root\damagecurl\resources" "$out\plugin"
 Build-Jar "DamageCurl-$version" "$out\plugin"
 
-$exe = Join-Path (Split-Path $root) 'dist\LSVC-release-V3.exe'
+$exe = Join-Path (Split-Path $root) 'dist\HapticDeck.exe'
 foreach ($loader in 'fabric', 'neoforge', 'forge', 'forge-1.12.2') {
     $from = "$root\damagebuzz\$loader"; $to = "$out\$loader"
     New-Item -ItemType Directory -Force "$out\gen" | Out-Null
@@ -80,6 +80,6 @@ foreach ($loader in 'fabric', 'neoforge', 'forge', 'forge-1.12.2') {
     Copy-Item "$out\core\*" $to -Recurse -Force
     Copy-Resources "$from\resources" $to
     Copy-Item "$root\damagebuzz\icon.png" $to
-    if (Test-Path $exe) { Copy-Item $exe "$to\LoveSpouse.exe" } else { Write-Warning "The app is not bundled in $loader" }
+    if (Test-Path $exe) { Copy-Item $exe "$to\HapticDeck.exe" } else { Write-Warning "The app is not bundled in $loader" }
     Build-Jar "DamageBuzz-$version-$loader" $to
 }

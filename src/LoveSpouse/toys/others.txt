@@ -1,0 +1,223 @@
+# Connected toys of other makers.
+#
+# @id|brand|links|sent on connecting|sent before a stroke|repeat every ms|stroke|functions|commands
+#   links: service:port0,port1[:battery characteristic@byte][:r = wait for a reply], alternatives separated by a space
+#   functions: id:top, or id:@list for uneven steps. A stroke also gets its two ends and a position.
+#   commands, separated by ";" and sent when one of their functions changed: [port>]bytes[/bytes when all of them are 0]
+#     hex byte, id = its value, id?on or id?on:off, id+n = value+n, id~n = at least n, sel any max nib st all all4 = several motors at once
+# name;name*|title|id[|functions|commands]
+#
+# The public Buttplug device table is one of the sources.
+
+# ---- Kiiroo, and toys built on its boards
+@k2|Kiiroo|88f80580-0000-01e6-aace-0002a5d5c51b:88f80581-0000-01e6-aace-0002a5d5c51b,88f80583-0000-01e6-aace-0002a5d5c51b f60402a6-0293-4bdb-9f20-6758133f7090:02962ac9-e86f-4094-989d-231d69995fc2,c7b7a04b-2cc4-40ff-8b10-5d531d1161db||1>00||launch|stroke|
+@k2v|Kiiroo|88f82580-0000-01e6-aace-0002a5d5c51b:88f82581-0000-01e6-aace-0002a5d5c51b|||||v1:100 v2:100 v3:100|v1 v2 v3
+@k21|Kiiroo|1900:1902,1901:1901@5 a0d70001-4c16-4ba7-977a-d394920e13a3:a0d70002-4c16-4ba7-977a-d394920e13a3|||||v:100|01 v
+@keon|Kiiroo|1900:1902,1901:1901@5||03 00 64 19;03 00 64 00||keon|stroke|
+@onyx|Kiiroo|1900:1902,1901:1901@5||03 00 64 19;03 00 64 00||onyx|stroke|
+@keon2|Kiiroo|1400:1801 1900:1800||||keon|stroke|
+@kshot|Kiiroo|1400:1801:2A19:r|||||v1:100 v2:100|01 00 00 v1 v2 00
+@kwand|Kiiroo|1400:1401,1402|||||v:255|00 00 64 v?FF v v
+@kspot|Kiiroo|1400:1401|||||v:100|00 FF 00 00 00 v
+@kspot2|Kiiroo|1400:1801::r|||||v:100|01 v v 03 E8 FF
+@kblow|Kiiroo|1400:1401,1402||||blow|stroke|
+Launch|Fleshlight Launch|k2
+Onyx2|Onyx 2|k2
+Pearl2|Pearl 2|k2v|v1:100|v1 00 00
+Fuse|OhMiBod Fuse|k2v|v1:100|v1 v1 00
+Virtual Rabbit|PornHub Virtual Rabbit|k2v|v1:100 v2:100|v1 v2 00
+Virtual Blowbot|PornHub Virtual Blowbot|k2v
+Titan|Titan|k2v
+Pearl2.1|Pearl 2.1|k21
+Pearl2+;Pearl 2+|Pearl 2+|k21
+Pearl3;Pearl 3|Pearl 3|k21
+Cliona|Cliona|k21
+Titan1.1|Titan 1.1|k21t
+@k21t|Kiiroo|1900:1902,1901:1901@5||||keon|v:100 stroke|01 v
+Pulse Interactive|Hot Octopuss Pulse Solo|k21|v:9|02 02 v
+Fuse1.1|OhMiBod Fuse 1.1|k21|v:100|01 v 00
+Onyx2.1|Onyx 2.1|onyx
+Onyx+|Onyx+|onyx
+Realm1.1;We-Vibe Rocketman;Rey|Onyx+ Realm|onyx
+KEON;Keon R2|Keon|keon
+KEON WIFI;KEON2;Wild Life Limited Edition|Keon 2|keon2
+PowerShot*|PowerShot|kshot
+PowerBlow*|PowerBlow|kblow
+ProWand|ProWand|kwand
+Luxus|Luxus|kwand
+Julio|Julio|kwand|v:255 o:5|00 00 64 v?FF v v;1>o
+SPOT W1|Spot|kspot
+SPOT W2|Spot 2|kspot2
+
+# ---- Strokers and onaholes
+@loob|Loob|b75c49d2-04a3-4071-a0b5-35853eb08307:ba5c49d2-04a3-4071-a0b5-35853eb08307||00 01 01 F4||loob|stroke|
+LOOB|LOOB|loob
+@handy|Handy|1775244d-6b43-439b-877c-060f2d9bed07:1775ff55-6b43-439b-877c-060f2d9bed07 77834d26-40f7-11ee-be56-0242ac120002:77835032-40f7-11ee-be56-0242ac120002||||handy|stroke|
+The Handy;OHD_*|The Handy|handy
+@tcode|TCode|00004000-0000-1000-8000-0000101a2b3c:00002000-0001-1000-8000-0000101a2b3c||||tcode|stroke|
+OSR-ESP32|OSR2 / SR6 (ESP32)|tcode
+@melody|Melody|2001:0001||||tcode|stroke|
+Melody;MEL-*|Melody|melody
+@vorze|Vorze|40ee1111-63ec-4b7f-8ce7-712efd55b90e:40ee2222-63ec-4b7f-8ce7-712efd55b90e|||||r:100 turn|01 01 r^turn
+CycSA|A10 Cyclone SA|vorze
+@piston|Vorze|40ee1111-63ec-4b7f-8ce7-712efd55b90e:40ee2222-63ec-4b7f-8ce7-712efd55b90e||||piston|stroke|
+VorzePiston|A10 Piston SA|piston
+
+# ---- OhMiBod
+@omb|OhMiBod|a0d70001-4c16-4ba7-977a-d394920e13a3:a0d70002-4c16-4ba7-977a-d394920e13a3 1900:1902|||||v:100|01 v
+OhMiBod Sly|Sly|omb|v:@S|01 v
+OhMiBod 4.0;OhMiBod ESCA|Esca 2|omb
+OhMiBod LUMEN|Lumen|omb
+OhMiBod NEX2|NEX 2|omb
+OhMiBod NEX3|NEX 3|omb
+OhMiBod Foxy|Foxy|omb
+OhMiBod Chill Panty Vibe|Chill|omb
+OhMiBod Sphinx|Sphinx|omb
+OhMiBod*|OhMiBod|omb
+
+# ---- We-Vibe
+@wv4|WeVibe|f000bb03-0451-4000-b000-000000000000:f000c000-0451-4000-b000-000000000000::r|||||v1:15|0F 03 00 nib 00 03 00 00/0F 00 00 00 00 00 00 00
+@wv8|WeVibe|f000bb03-0451-4000-b000-000000000000:f000c000-0451-4000-b000-000000000000::r|||||v1:@A|0F 03 00 v1 v1 03 00 00/0F 00 00 00 00 00 00 00
+@wv8d|WeVibe|f000bb03-0451-4000-b000-000000000000:f000c000-0451-4000-b000-000000000000::r|||||v1:@C v2:@C|0F 03 00 v1 v2 st 00 00/0F 00 00 00 00 00 00 00
+@wv8e|WeVibe|f000bb03-0451-4000-b000-000000000000:f000c000-0451-4000-b000-000000000000::r|||||v1:@C v2:@C|0F 03 00 v2~03 v1~03 st 00 00/0F 00 00 00 00 00 00 00
+@wv16|WeVibe|f000bb03-0451-4000-b000-000000000000:f000c000-0451-4000-b000-000000000000::r|||||v1:@C v2:@C v3:@C|E0 v2 v1 v3 00 00 00 00 00 v2?03:AA v1?03:AA v3?03:AA 00 00 00 00
+Bloom|Bloom|wv4|v1:@A
+Ditto|Ditto|wv4|v1:@A
+Jive|Jive|wv4|v1:@A
+Pivot|Pivot|wv4|v1:@A
+Rave|Rave|wv4|v1:@A
+Verge|Verge|wv4|v1:@A
+Wish|Wish|wv4
+Cougar;4 Plus;4_Plus;4plus|4 Plus|wv4|v1:15 v2:15
+classic|Classic|wv4|v1:15 v2:15
+Gala|Gala|wv4|v1:15 v2:15
+Nova|Nova|wv4|v1:15 v2:15
+Sync|Sync|wv4|v1:@A v2:@A
+Jive 2;Jive2;Jive_2|Jive 2|wv8
+Jive Lite;JiveLite;Jive_Lite|Jive Lite|wv8
+Moxie|Moxie|wv8
+Melt|Melt|wv8|v1:@B
+Melt 2;Melt2;Melt_2|Melt 2|wv8|v1:@B
+Wand|Wand|wv8|v1:@B
+Wand 2;Wand2;Wand_2|Wand 2|wv8|v1:@W
+Bond;Nelson|Bond|wv8|v1:@C
+Vector|Vector|wv8e|v1:@A v2:@A
+Nova 2;Nova2;Nova_2|Nova 2|wv8e
+Rave 2;Rave2;Rave_2|Rave 2|wv8d
+Chorus;skeena|Chorus|wv8d
+Sync 2;Sync2;Sync_2|Sync 2|wv8d
+Sync Go;SyncGo;Sync_Go|Sync Go|wv8d
+Sync Lite;SyncLite;Sync_Lite|Sync Lite|wv8|v1:@C
+Sync O;SyncO;Sync_O|Sync O|wv8|v1:@C
+Chorus Pro;ChorusPro;Chorus_Pro|Chorus Pro|wv16
+Shared Touch;SharedTouch;Shared_Touch;Harmony|Shared Touch|wv16|v1:@C|E0 v1 v1 v1 00 00 00 00 00 v1?03:AA v1?03:AA v1?03:AA 00 00 00 00
+
+# ---- Magic Motion
+@mm1|MagicMotion|78667579-7b48-43db-b8c5-7928a6b0a335:78667579-a914-49a4-8333-aa3c0cd8fedc|||||v:100|0B FF 04 0A 32 32 00 04 08 v 64 00
+@mm2|MagicMotion|78667579-7b48-43db-b8c5-7928a6b0a335:78667579-a914-49a4-8333-aa3c0cd8fedc|||||v1:100 v2:100|10 FF 04 0A 32 0A 00 04 08 v1 64 00 04 08 v2 64 01
+@mm3|MagicMotion|78667579-7b48-43db-b8c5-7928a6b0a335:78667579-a914-49a4-8333-aa3c0cd8fedc|||||v:77|0B FF 04 0A 46 46 00 04 08 v 64 00
+@mm4|MagicMotion|78667579-7b48-43db-b8c5-7928a6b0a335:78667579-a914-49a4-8333-aa3c0cd8fedc::r|||||v1:100 v2:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v2 64 01
+Smart Mini Vibe*|Smart Mini Vibe|mm1
+Smart Bean;Smart Bean3|Smart Bean|mm1
+Flamingo;Flamingo T|Flamingo|mm1
+Flamingo Max|Flamingo Max|mm1
+Magic Bean|Kegel|mm1
+Magic Cell|Dante / Candy / Rise|mm1
+Magic Wand|Wand|mm1
+Magic Fugu;Fugu;Fugu2|Fugu|mm1
+Gballs2;GBalls3|Gballs|mm1
+FM-LILAC-101|Lilac|mm1
+CBT002|Caleo|mm1
+Xone|Xone|mm1|t:100|0B FF 04 0A 32 32 00 04 08 t 64 00
+Lipstick|Awaken|mm2|v1:100
+Sword|Equinox|mm2|v1:100
+Curve|Solstice|mm2|v1:100
+funwand|Zenith|mm2|v1:100
+Eidolon|Eidolon|mm2
+Solstice X|Solstice X|mm2
+CBT001|Jive|mm2|v1:100 t:100|10 FF 04 0A 32 0A 00 04 08 v1 64 00 04 08 t 64 01
+Krush|LoveLife Krush|mm3
+funone|Bunny|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+Magic Sundi|Sundae|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+Kegel Coach|Kegel Coach|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+Magic Lotos|Lotos|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+nyx|Nyx|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+funkegel|Crystal|mm4|v1:100|10 FF 04 0A 32 32 00 04 08 v1 64 00 04 08 v1 64 01
+umi|Umi|mm4
+bobi2|Bobi|mm4
+
+# ---- MysteryVibe. These stop by themselves unless the strengths are repeated.
+@mv1|MysteryVibe|f0006900-110c-478b-b74b-6f403b364a9c:f0006903-110c-478b-b74b-6f403b364a9c,f0006901-110c-478b-b74b-6f403b364a9c|1>43 02 00||93||v1:56 v2:56 v3:56 v4:56 v5:56 v6:56|all
+@mv2|MysteryVibe|f0006900-110c-478b-b74b-6f403b364a9c:f0006903-110c-478b-b74b-6f403b364a9c,f0006901-110c-478b-b74b-6f403b364a9c|1>03 02 40||93||v1:56 v2:56 v3:56|all
+MV Crescendo|Crescendo|mv1
+MV Tenuto|Tenuto|mv1
+MV Poco|Poco|mv1|v1:56 v2:56
+6907 MV1|Tenuto Mini|mv2
+6908 MV1|Crescendo 2|mv2|v1:56 v2:56 v3:56 v4:56 v5:56 v6:56
+6909 MV1;6909 MV2|Tenuto 2|mv2|v1:56 v2:56 v3:56 v4:56
+6914 MV1|Legato|mv2|v1:56 v2:56 v3:56 v4:56
+6915 MV1|Molto|mv2|v1:56
+
+# ---- Satisfyer: the models are in satisfyer.txt
+@sf|Satisfyer|51361500-c5e7-47c7-8a6e-47ebc99d80e8:51361502-c5e7-47c7-8a6e-47ebc99d80e8,51361501-c5e7-47c7-8a6e-47ebc99d80e8|1>01||500||v1:100|all4
+
+# ---- Svakom and sister brands by name. Newer ones say their product number: svakom.txt
+@sv2|Svakom|FFE0:FFE1|||||v:10|55 03 00 00 v?01 v 00
+@sv|Svakom|FFE0:FFE1|||2000||v:10|55 03 03 00 v?01 v
+Aogu SUV;Aogu SCB|Ella|sv|v:19|55 04 03 00 v?01 v
+Emma NEO|Emma Neo|sv|v:19|55 04 03 00 v?01 v
+Phoenix NEO|Phoenix Neo|sv|v:19|55 04 03 00 v?01 v
+Viviana|Viviana|sv
+Ella NEO|Ella Neo|sv
+Edeny;117|Edeny|sv
+116|Phoenix Neo|sv
+118|Vanesia|sv
+S38A|Tammy Pro|sv
+Vick NEO|Vick Neo|sv
+STG05A|Aravinda|sv
+QH-SJ007A|Winni 2|sv
+Cici 2|Cici 2|sv
+Emma Neo 2|Emma Neo 2|sv
+Phoenix Neo 2|Phoenix Neo 2|sv
+Hannes NEO|Hannes Neo|sv
+FK008A|Fantasy Cup Theodore|sv|v:10 r:1|55 03 03 00 v?01 v;55 08 00 00 r r?FF
+QH-SX007E|Alberta|sv|v1:10 v2:1|55 03 03 00 v1?01 v1;55 09 00 00 v2?01 v2
+B2CM6|Barzillai|sv|v1:10 v2:10|55 03 sel 00 any?01 max 00
+ERICA|Erica|sv|v1:10 v2:10|55 03 sel 00 any?01 max 00
+Cici+ 2|Cici+ 2|sv|v1:10 v2:10|55 03 sel 00 any?01 max 00
+VV468A|Clara|sv|v:10|55 03 00 00 v?01 v 00
+Chika|Chika|sv|v1:10 v2:10|55 03 sel 00 any?01 max
+Mora Neo|Mora Neo|sv|v1:10 v2:10 t:3|55 03 sel 00 any?01 max;55 09 00 00 t 00
+Trysta Neo|Trysta Neo|sv|v1:10 v2:10 t:3|55 03 sel 00 any?01 max;55 09 00 00 t 00
+Mini Emma Neo|Mini Emma Neo|sv|v:10|55 03 00 00 v?01 v
+CocoPro|Coco Pro|sv|v:10|55 03 00 00 v?01 v 00
+Echo 2|Echo 2|sv|v:10|55 03 00 00 v?01 v 00
+VA617A-3|Naughty Clock Vibrator|sv|v:10|55 03 00 00 v?01 v 00
+VA617A-4|Naughty Clock Sucker|sv|s:10|55 03 00 00 s?01 s 00
+Vick Neo 2|Vick Neo 2|sv|v1:10 v2:10|55 03 sel 00 any?01 max 00
+Iker Neo|Iker Neo|sv|v1:10 v2:10 o:5|55 03 sel 00 any?01 max 00;55 07 00 00 o?01 o 00
+Klitty;ST462A|Klitty|sv|v:10 s:3 k:10|55 03 00 00 v?01 v 00;55 09 00 00 s 00 00;55 14 00 00 k?01 k 00
+Iker|Iker|sv|v:10 o:5|55 03 03 00 v?01 v & 55 07 00 00 o 00
+Alex NEO;S63E Alex NEO|Alex Neo|sv|t:3|12 01 03 00 t 00/12 01 03 00 FF 00
+Alex NEO 2;S63E Alex NEO 2|Alex Neo 2|sv|t:255|55 04 00 00 00 t AA
+Ava Neo|Ava Neo|sv|v:10 t:5|55 03 00 00 v?01 v;55 08 00 00 t FF
+DG239A|Fantasy Cup Barnard|sv|v:3 t:3|55 03 00 00 v v?01;55 08 00 00 t t?FF
+DJ333A|Barney|sv|v1:10 v2:10|55 03 sel 00 any?03 max 00
+ZhiAi|Zemalia Dice for Love|sv|v:255|55 04 00 00 01 v AA
+DT250A;XCM-175-BT|DT250A|sv|v1:3 v2:3 s:2|55 03 00 00 v1 v1?01;55 08 00 00 v2 v2?01;55 09 00 00 s 00
+SL278B|Fatima Pro|sv|v:10 s:10 t:7 heat|55 03 00 00 v?01 v;55 09 00 00 s?01 s;55 08 00 00 t t?FF;55 05 heat?01 heat?37 02 00 00
+Jordan|Jordan|sv|v:10 t:255|55 04 00 00 00 t AA & 55 03 00 00 v?01 v 00/55 08 00 00 00 00 00 & 55 03 00 00 00 00 00
+SWK-SX013A;HX013H;Pulse Lite Neo|Pulse Lite Neo|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+Pulse Union|Pulse Union|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+Pulse Galaxie|Pulse Galaxie|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+SX033APP;SX033A|Mimiki|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+BX288A|Kyukyu|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+QH-SX045A-B|Coleur Dor VX045A|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+SWK-SX067-B|Agatha|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+QH-HX029A-B|Coleur Dor HX029A|sv|s:9|55 03 03 00 s?01 s+1/55 03 03 00 00 00
+VX357A-BLE-V1.0;VX236A-BLE-V1.0|Magic Suitcase|sv|v1:10 v2:1|55 03 00 00 v1?01 v1;55 09 00 00 v2 00
+SX218A|Tara X|sv|v1:3 v2:3|55 03 00 00 v1 v1?02/55 03 00 00 01 01;55 09 00 00 v2 00
+@sam|Svakom|AE00:AE01|||2000||v:10 s:1|12 01 03 00 v?04 v;12 06 01 s
+Sam Neo|Sam Neo|sam
+@sam2|Svakom|FFE0:FFE1::r|||2000||v:10 s:5|55 03 00 00 v?05 v 00;55 09 00 00 s?01 s 00
+Sam Neo 2;Sam Neo 2 Pro|Sam Neo 2|sam2

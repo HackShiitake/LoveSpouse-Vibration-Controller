@@ -23,11 +23,11 @@ namespace LoveSpouse
 
     public static class Json
     {
-        public static string Write(object value) => new JavaScriptSerializer { MaxJsonLength = 8 << 20 }.Serialize(value);
+        public static string Write(object value) => new JavaScriptSerializer { MaxJsonLength = 32 << 20 }.Serialize(value);
 
-        public static Dictionary<string, object> Read(string text)
+        public static Dictionary<string, object> Read(string text, int longest = 2 << 20)
         {
-            try { return new JavaScriptSerializer().DeserializeObject(text) as Dictionary<string, object> ?? new Dictionary<string, object>(); }
+            try { return new JavaScriptSerializer { MaxJsonLength = longest }.DeserializeObject(text) as Dictionary<string, object> ?? new Dictionary<string, object>(); }
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException) { return new Dictionary<string, object>(); }
         }
 
@@ -93,6 +93,7 @@ namespace LoveSpouse
             name.EndsWith(".js") ? "text/javascript; charset=utf-8" :
             name.EndsWith(".json") ? "application/json; charset=utf-8" : "application/octet-stream";
 
+        /// <summary>Named before the app was called HapticDeck. Kept, so that everybody keeps their settings and programs.</summary>
         public static readonly string DataDir =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LoveSpouseController");
     }

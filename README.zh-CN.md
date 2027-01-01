@@ -1,12 +1,15 @@
-# LoveSpouse Controller
+# HapticDeck
 
 [English](README.md) | [日本語](README.ja.md) | **简体中文** | [한국어](README.ko.md) | [Español](README.es.md) | [Tagalog](README.tl.md)
 
 ![界面截图](docs/screenshot-zh.png)
 
-在 Windows 上控制 Love Spouse 类蓝牙玩具的应用。
+在 Windows 上统一控制 Love Spouse、Lovense、Joyhub、DG-Lab 等玩具和传感器的应用。原名“LoveSpouse Controller”。
 
-- **单个文件**：只有一个约 1 MB 的 exe，无需安装其他软件（Windows 10 / 11）
+- **单个文件**：只有一个约 1.4 MB 的 exe，无需安装其他软件（Windows 10 / 11）
+- **其他品牌**：可连接使用Joyhub、Lovense、Svakom、We-Vibe、Satisfyer、Kiiroo、The Handy等，也支持飞机杯类往复设备。界面会随型号的功能变化（[详情](#其他品牌的玩具)）
+- **自动化**：用积木组合多个玩具和传感器，还能制作自己的按钮（[详情](#自动化)）
+- **VRChat（SPS）**：设备随虚拟形象的接触而动（[详情](#vrchatsps)）
 - **强度 0–10**：与官方应用的档位相同
 - **内置节奏 1–9**：心跳、波动、跳跃、缠绕、高潮、海浪、舞动、涌动、恰恰（顺序与官方应用的转盘一致）
 - **`.vibepattern`**：播放自己编写的模式
@@ -17,7 +20,7 @@
 ## 使用方法
 
 1. 打开电脑的蓝牙
-2. 从 [Releases](https://github.com/HackShiitake/LoveSpouse-Vibration-Controller/releases)（3.0.3 或更高版本）下载 `LSVC-release-V3.exe`，或[自行构建](#开发)，然后打开
+2. 从 [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)（3.1.0 或更高版本）下载 `HapticDeck.exe`，或[自行构建](#开发)，然后打开
 3. 使用滑块、节奏或模式
 
 在 Windows 11（22H2 及以后）中，窗口会透出模糊的桌面。如果在 Windows 设置中关闭了“透明效果”，则不会透明。
@@ -25,6 +28,8 @@
 按 `Esc` 键或“停止”按钮会立即停止（停止锁定期间除外）。数字键 `1`–`9` 调节强度，`0` 停止。
 
 点击 × 关闭窗口后，应用会留在系统托盘中继续运行（振动、共享链接和 API 均保持不变）。点击托盘图标可恢复窗口，右键点击可选择“停止”或“退出”。退出后振动也会停止。
+
+从旧名称的版本更新：关闭旧的 exe，打开 `HapticDeck.exe`。设置、自动化和已添加的设备会保留。
 
 ## 免责声明
 
@@ -52,6 +57,9 @@
 - 时间到或点击“结束共享”后，链接失效
 - 共享期间也可以更改对方的强度上限和内置节奏的许可
 - 强度上限对内置节奏无效，因此默认不允许对方使用
+- 开启“也允许操作添加的设备和运行自动化”后，对方也能在浏览器中操作添加的设备、运行自动化按钮并查看传感器数值。对方启动的自动化同样受其强度上限和许可限制，对方断线时会停止（上限对内置节奏无效这一点相同）
+- 再开启“也允许编辑自动化和分配API”后，对方还可以编辑积木。**对方制作的自动化在共享结束后仍会留在这台电脑上。** 由您或API运行时，对方的强度上限不起作用
+- 添加和连接设备、解锁电刺激等功能，只能在这台电脑的窗口中进行。停止锁定期间不能使用添加的设备和自动化
 
 ### 停止锁定
 
@@ -89,8 +97,16 @@ M2-10s
 | `/API/mode/3` | 内置节奏 3，直到停止 |
 | `/API/pattern/WAVE` | 播放模式（不带扩展名的文件名） |
 | `/API/stop` | 停止（也可用 `/API/0-50ms`） |
+| `/API/parts` | 列出已连接玩具的功能 |
+| `/API/part/c2/10` | 将功能 `c2` 设为 10（名称和最大值见 `/API/parts`） |
+| `/API/devices` | 设备列表 |
+| `/API/device/名称/5-1000ms` | 指定设备：`main`、`all`，或列表中的名称或 `id`。`M3-10s`、`mode/3`、`pattern/WAVE`、`part/c2/10`、`stop` 用法相同 |
+| `/API/programs` | 自动化列表 |
+| `/API/run/名称`、`/API/end/名称` | 运行、结束自动化 |
 
 时长上限为 10 分钟。来自浏览器网页的调用会被拒绝。
+
+未指定设备的调用送往何处，可在“设置”的“HTTP API的分配”中按强度、节奏、模式分别选择：主设备、添加的设备、所有设备或自动化。初始为主设备，与以前相同。选择自动化时，每次调用运行一次，不使用时长。强度为 0 的调用会停止目标。目标不可用时返回 `409`，什么都不会动。`--headless` 下没有分配和自动化，只驱动主设备。
 
 旧版本的“强度 0”实际上会发送最弱的振动。现在会真正停止，强度 1–9 也与官方应用一致，因此感觉会**比以前弱一档**。
 
@@ -105,12 +121,93 @@ M2-10s
 | `--channel 1` | 节奏的作用部位。1 = 功能 1，2 = 功能 2，0 = 全部。**在某些玩具上 0 和 2 会产生电刺激** |
 | `--lang en` | 显示语言：`zh`、`en`、`ja`、`ko`、`es`、`tl` |
 | `--parent PID` | 与 `--headless` 一起使用时，该进程结束后停止并退出 |
+| `--toy NAME` | 搜索并连接名称包含该文字的其他品牌玩具 |
+| `--toy-extras` | 与 `--toy` 一起使用：也启用振动以外的功能 |
 | `--dry-run` | 不发送，仅写入日志 |
 | `--verbose` | 输出详细日志 |
 
 ## Minecraft
 
 提供受到伤害时振动的 Mod（Fabric / NeoForge / Forge）和服务器插件（Spigot / Paper）。安装方法和支持的版本请参阅 [Minecraft 说明](minecraft/README.zh-CN.md)。
+
+## 其他品牌的玩具
+
+启动时仍为 Love Spouse 模式。在“玩具”标签页点击“搜索”，选择找到的玩具即可连接。请先断开与官方应用的连接。
+
+| 种类 | 品牌与型号 |
+| --- | --- |
+| 以振动为主 | Joyhub、Lovense、Svakom（含姊妹品牌）、We-Vibe、Satisfyer、Magic Motion、DG-Lab Opossum（两路振动）和 Leoprage Wand、OhMiBod、MysteryVibe、Kiiroo Pearl 等 |
+| 飞机杯与往复设备 | Kiiroo KEON / Onyx 2 / Onyx+ / Titan / PowerBlow、Fleshlight Launch、The Handy、LOOB、Vorze A10 Piston SA / Cyclone SA、OSR2 / SR6（ESP32）、Melody |
+| 电刺激设备 | DG-Lab Coyote 2.0、3.0、ElectraStim Linx（需要设备上的序列号） |
+
+- 往复设备的强度即往复速度。用行程下端、上端和位置设定活动范围。**佩戴前，请先用最弱的强度确认动作**
+- PowerBlow 会反复吮吸和释放，停止时会放回空气
+- **在阅读警告并按住按钮5秒之前，电刺激不会输出。** 每次连接都需要。只能在窗口中解锁，`--headless`、API 和共享对象都不能解锁。解锁后，从0调高通道强度，再用强度滑块或模式输出。Linx 在通信中断后可能继续输出，请关闭设备电源
+- 不支持：只能通过 Wi-Fi 或厂商服务器控制的玩具、Enjox，以及 Kiiroo 第一代型号
+- 强度、模式、节奏、共享链接和 HTTP API 均可用于振动
+- 节奏是对 Love Spouse 的模仿，**不同型号的动作可能不同**
+- 吮吸、夹紧、抽插、旋转、加热、灯光等需要开启“使用振动以外的功能”。没有振动的型号在开启前不会动作
+- 共享对象要使用这些功能，还需在“共享”标签页中允许。停止锁定期间只有振动可用
+- 未知型号会按仅有振动来推测连接，其余功能可用“手动添加功能”尝试
+- 连接断开视为停止。应用会尝试重新连接约 1 分钟，且不会自行开始动作。**断开后玩具是否自动停止取决于型号，若未停止请关闭玩具电源**
+- **尚未在实机上验证**
+
+### 支持的官方应用
+
+可以控制配合以下应用使用的玩具。部分型号可能缺少某些功能。本应用不会运行官方应用，也不会连接其账号。
+
+| 应用名称 | 玩具 |
+| --- | --- |
+| Love Spouse | Love Spouse |
+| Joyhub | Joyhub |
+| Lovense Remote | Lovense |
+| DG-LAB | DG-Lab Coyote / Opossum / Pawprints / Civet |
+| SVAKOM | Svakom |
+| We-Vibe | We-Vibe |
+| Magic Motion | Magic Motion |
+| Haptics Connect | Kiiroo |
+| FeelConnect 3.0 | Kiiroo |
+| OhMiBod Remote 2.0 | OhMiBod |
+| MV Health | MysteryVibe |
+| Loob Connect | LOOB |
+| Satisfyer Connect | Satisfyer |
+
+不支持：Enjox Remote。未确认：SatisfiMe、VibeMate
+
+## 自动化
+
+![积木编辑界面](docs/editor-zh.png)
+
+在“自动化”标签页可以连接多个玩具和传感器，并用积木拼成的程序来控制。
+
+- **设备**：“玩具”标签页的设备是“主设备”。用“添加设备”最多可再加10台玩具或传感器。Love Spouse玩具只能作为主设备。添加的设备重启后仍在列表中，按“连接”即可连接
+- **传感器**：DG-Lab Pawprints 1.0 / 1.1（按钮、动作、倾斜）、Civet（压力）、Opossum的按钮和倾斜
+- **Pawprints 2.0和钥匙盒（Key Box）**：只支持连接、电量和“收到信息”的反应。由于通信内容未知，**无法开锁或上锁**
+- **积木**：强度、功能、节奏、模式、等待、重复、等待或重复到传感器有反应、如果、同时执行两组、变量、运行其他程序。条件可用传感器、变量、经过时间、时刻和概率
+- **按钮**：每个程序都可以成为有自己名称和颜色的按钮，也可以设为仅在按住时运行
+- 程序结束、按下停止（`Esc`）或所用设备断开时，该程序驱动的设备都会停止。**断开连接的设备收不到停止指令。** 如果不停，请关闭设备电源
+- 振动以外功能的确认和电刺激的5秒长按，每台设备都需要。程序不能解锁，也不能改变电刺激通道的强度
+
+## VRChat（SPS）
+
+有东西进入或触碰您VRChat虚拟形象的SPS（VRCFury）时，设备会随之动作。
+
+1. 在VRChat的动作菜单中开启 Options → OSC → Enabled
+2. 在“设置”中开启“与VRChat联动”
+3. 为每台设备选择反应部位（插口、插头、触摸区或单个部位）、反应方式和强度范围
+
+- **反应方式**：“深度”越深越强，“动作”越快越强。可指定位置的机型还可选择“随深度移动位置”
+- **自动化**：积木中的传感器“VRChat”提供深度、触碰程度、动作速度和各部位的数值
+- **停止**：按下停止后，按“恢复VRChat”之前不会动。更换虚拟形象、VRChat关闭或15秒没有通信时也会停止
+- **注意**：同一世界中其他人的动作会让您的设备动起来。强度上限在这里同样有效
+- **通信**：只在这台电脑内部接收。自动（OSCQuery）可与其他OSC应用同时使用。为了让VRChat找到本应用，会在局域网中公布名称“OSCApp-编号”。找不到时请尝试“端口9001”
+- 支持新旧SPS参数（`OGB/…`、`VFH/Zone/…`）。仅有TPS的虚拟形象（`TPS_Internal/…`）和 `--headless` 不支持
+
+## 开发者模式
+
+通过右下角的“设置”，可以更改保护数值（功能自动停止的秒数、对方断线后到停止的秒数、停止锁定和共享链接的最长时间等）。阅读说明并按住按钮 5 秒即可启用。
+
+**延长或关闭自动停止可能导致淤血、皮下出血、烫伤或器具破裂。** 数值在重新启动后仍然有效（`--headless` 也一样）。结束该模式后全部恢复默认值。HTTP API 和共享对象无法更改。
 
 ## 有两个功能的玩具
 
@@ -123,7 +220,7 @@ M2-10s
 需要 .NET SDK 8 或更高版本。
 
 ```powershell
-.\build.ps1             # 生成 dist\LSVC-release-V3.exe
+.\build.ps1             # 生成 dist\HapticDeck.exe
 .\build.ps1 -Test       # 先运行测试再生成
 .\minecraft\build.ps1   # 生成 Minecraft 用的 jar（JDK 17 或更高版本）
 ```
@@ -133,9 +230,24 @@ M2-10s
 | `Protocol.cs` | 生成发送给玩具的数据 |
 | `Engine.cs` | 决定当前动作并发送，始终只发送最新的指令 |
 | `Bluetooth.cs` | 蓝牙发送 |
+| `Toys.cs` | Joyhub 和 Lovense 的型号与指令（型号表：`toys/joyhub.txt`） |
+| `TableToys.cs` | 其他品牌的型号与指令，以及往复动作（型号表：`toys/others.txt`、`svakom.txt`、`satisfyer.txt`） |
+| `Shock.cs` | 电刺激设备 |
+| `DgLab.cs` | DG-Lab 振动设备 |
+| `Sensors.cs` | 传感器和钥匙盒 |
+| `ToyHub.cs` | 搜索、连接和重新连接玩具 |
+| `ToyDriver.cs` | 向已连接的玩具发送 |
+| `Rack.cs` | 为程序添加的设备 |
+| `Automation.cs` | 保存和运行积木程序 |
+| `ApiRoutes.cs` | HTTP API 的分配 |
+| `Sps.cs` | 由SPS数值计算深度等 |
+| `VrchatLink.cs` | 与VRChat通信并驱动设备 |
+| `Safety.cs` | 保护数值和开发者模式 |
+| `Gatt.cs` | 蓝牙连接 |
 | `Pattern.cs` | 读取模式 |
 | `LocalApi.cs` | HTTP API |
 | `Remote.cs` / `Tunnel.cs` | 共享链接 |
 | `Backdrop.cs` | 窗口透明 |
 | `MainForm.cs` / `web/` | 界面（HTML / CSS / JavaScript） |
+| `web/auto.js` | 自动化标签页和积木编辑器 |
 | `web/i18n.json` | 翻译。以日文原文为键的英、中、韩、西、他加禄语对照表 |

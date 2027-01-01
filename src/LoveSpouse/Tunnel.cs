@@ -129,7 +129,7 @@ namespace LoveSpouse
             {
                 using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) })
                 {
-                    http.DefaultRequestHeaders.UserAgent.ParseAdd("LoveSpouseController/3");
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("HapticDeck/3");
                     var release = Json.Read(http.GetStringAsync(Release).GetAwaiter().GetResult());
                     var asset = ((object[])release["assets"]).Cast<Dictionary<string, object>>().First(a => a.Str("name") == Asset);
                     string digest = asset.Str("digest"), link = asset.Str("browser_download_url");

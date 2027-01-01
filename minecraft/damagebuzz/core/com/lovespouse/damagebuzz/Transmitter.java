@@ -11,7 +11,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.util.Arrays;
 
-/** Starts LoveSpouse without a window when it is not already open, and takes it down with the game. */
+/** Starts HapticDeck without a window when it is not already open, and takes it down with the game. */
 final class Transmitter {
     private Transmitter() {
     }
@@ -24,7 +24,7 @@ final class Transmitter {
 
         File exe = executable(config, new File(folder, "damagebuzz"));
         if (exe == null) {
-            DamageBuzz.log("LoveSpouse.exe was not found. Open it yourself or set transmitterPath.");
+            DamageBuzz.log("HapticDeck.exe was not found. Open it yourself or set transmitterPath.");
             return;
         }
         // The game's process id lets the transmitter stop and quit even if the game crashes.
@@ -46,8 +46,8 @@ final class Transmitter {
             File chosen = new File(path);
             return chosen.isFile() ? chosen.getAbsoluteFile() : null;
         }
-        File exe = new File(target, "LoveSpouse.exe").getAbsoluteFile();
-        try (InputStream in = Transmitter.class.getResourceAsStream("/LoveSpouse.exe")) {
+        File exe = new File(target, "HapticDeck.exe").getAbsoluteFile();
+        try (InputStream in = Transmitter.class.getResourceAsStream("/HapticDeck.exe")) {
             if (in == null) return exe.isFile() ? exe : null;
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buffer = new byte[1 << 16];
