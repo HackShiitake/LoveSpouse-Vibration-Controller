@@ -12,7 +12,7 @@ namespace LoveSpouse
 {
     public static class Program
     {
-        public const string Version = "3.1.1";
+        public const string Version = "3.1.2";
 
         [STAThread]
         static int Main(string[] args)
@@ -57,7 +57,9 @@ namespace LoveSpouse
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Log.Warn(e.Message); }
             patterns.Load();
             Safety.Load(Path.Combine(Assets.DataDir, "safety.json"));
-            return headless ? RunHeadless(patterns, host, port, channel, dryRun, parent, toy, extras) : RunWindow(patterns, host, port, channel, dryRun, toy, extras);
+            // Nobody has read the disclaimer on this PC yet, for example when a game mod starts us: show it first. The API refuses until then.
+            if (headless && !dryRun && !Consent.Given) { Log.Warn("The disclaimer has not been accepted yet: opening the window"); headless = false; }
+            return headless ? RunHeadless(patterns, host, port, channel, dryRun, parent, toy, extras) : RunWindow(patterns, host, port, channel, dryRun, parent, toy, extras);
         }
 
         /// <param name="parent">Process to follow: when the game that started us is gone, stop and quit.</param>
@@ -78,24 +80,27 @@ namespace LoveSpouse
                     if (!dryRun && BluetoothDriver.PrepareRadio().GetAwaiter().GetResult() is string problem) Log.Warn(problem);
                     if (toy != null) toys.ConnectByName(toy, extras);
                     Console.WriteLine($"HapticDeck {Version} ready on http://127.0.0.1:{port}/API/");
-                    if (parent != 0)
-                    {
-                        try
-                        {
-                            var game = System.Diagnostics.Process.GetProcessById(parent);
-                            game.EnableRaisingEvents = true;
-                            game.Exited += (s, e) => { try { quit.Set(); } catch (ObjectDisposedException) { } };
-                            if (game.HasExited) quit.Set();
-                        }
-                        catch (ArgumentException) { quit.Set(); }
-                    }
+                    Follow(parent, () => { try { quit.Set(); } catch (ObjectDisposedException) { } });
                     quit.WaitOne();
                 }
             }
             return 0;
         }
 
-        static int RunWindow(PatternStore patterns, string host, int port, int channel, bool dryRun, string toy, bool extras)
+        static void Follow(int parent, Action gone)
+        {
+            if (parent == 0) return;
+            try
+            {
+                var game = System.Diagnostics.Process.GetProcessById(parent);
+                game.EnableRaisingEvents = true;
+                game.Exited += (s, e) => gone();
+                if (game.HasExited) gone();
+            }
+            catch (ArgumentException) { gone(); }
+        }
+
+        static int RunWindow(PatternStore patterns, string host, int port, int channel, bool dryRun, int parent, string toy, bool extras)
         {
             // Still the old name, so that an older version and this one never drive the same toy at once.
             using (new Mutex(true, "LoveSpouseController.Window", out bool first))
@@ -127,6 +132,10 @@ namespace LoveSpouse
                             try { form.BeginInvoke((Action)form.Reveal); } catch (InvalidOperationException) { } // starting or closing
                         }, null, -1, false);
                         if (!dryRun) form.Shown += async (s, e) => form.SetNotice(await BluetoothDriver.PrepareRadio());
+                        form.Shown += (s, e) => Follow(parent, () =>
+                        {
+                            try { form.BeginInvoke((Action)Application.Exit); } catch (InvalidOperationException) { } // closing already
+                        });
                         if (toy != null && Consent.Given) toys.ConnectByName(toy, extras);
                         Application.Run(form);
                         wait.Unregister(null);

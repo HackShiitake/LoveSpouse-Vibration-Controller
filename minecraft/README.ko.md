@@ -19,12 +19,14 @@ jar는 [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controlle
 
 | 파일 | 지원 버전 | 실제로 실행해 확인한 버전 |
 | --- | --- | --- |
-| `DamageBuzz-3.1.1-fabric.jar` | 1.14 이상 | 26.1.2 |
-| `DamageBuzz-3.1.1-neoforge.jar` | 1.20.5 이상 | 1.21.1, 26.3 |
-| `DamageBuzz-3.1.1-forge.jar` | 1.16.5 이상 | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.1.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.1.2-fabric.jar` | 1.14 이상 | 26.1.2 |
+| `DamageBuzz-3.1.2-neoforge.jar` | 1.20.5 이상 | 1.21.1, 26.3 |
+| `DamageBuzz-3.1.2-forge.jar` | 1.16.5 이상 | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.1.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 HapticDeck가 실행 중이 아니면 창 없이 자동으로 실행되고 게임과 함께 종료됩니다(Windows만). 먼저 HapticDeck 창을 열어 두면 그쪽을 사용합니다.
+
+처음 사용할 때는 HapticDeck 창이 열리고 면책 사항이 표시됩니다. 동의할 때까지 장난감은 움직이지 않습니다(만 18세 이상만).
 
 설정은 `config/damagebuzz.properties`입니다. 처음 실행할 때 설명과 함께 만들어지며, 게임 중에 수정해도 반영됩니다. 1.12.2 구버전의 설정을 이어받습니다. 설명은 PC의 언어(한·영·일·중·서·타갈로그어)로 작성됩니다.
 

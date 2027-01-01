@@ -114,7 +114,7 @@ Sa mga lumang bersyon, ang “lakas 0” ay nagpapadala pala ng pinakamahinang v
 
 | Option | Kahulugan |
 | --- | --- |
-| `--headless` | API lang ang patakbuhin, walang window |
+| `--headless` | API lang ang patakbuhin, walang window. Kung wala pang tumanggap sa disclaimer sa PC na ito, bubukas muna ang window at walang gagalaw hangga’t hindi ito tinatanggap |
 | `--port 4545` | Port ng API |
 | `--host 0.0.0.0` | Tumanggap din ng tawag sa API mula sa ibang PC. Walang authentication, kaya gamitin lang sa network na pinagkakatiwalaan mo |
 | `--pattern-dir FOLDER` | Lokasyon ng mga pattern |

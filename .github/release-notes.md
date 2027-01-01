@@ -2,7 +2,12 @@
 
 **HapticDeck** is the new name of LoveSpouse Controller. Close the old version and open `HDVC-release-V3.exe`: settings and patterns carry over.
 
-**3.1.1** adds the license notices of the included software (Microsoft WebView2 SDK, Buttplug) to the app, the mods and the repository. Nothing else has changed.
+**New in 3.1.2**
+- **Minecraft mod**: on a PC where nobody has accepted the disclaimer yet, the window now opens first and nothing moves until it is accepted. If you have accepted it before, nothing changes
+- **Share link** and **VRChat**: a warning to confirm before they are turned on
+- The guest page says it is for adults aged 18 or over
+
+**3.1.1** added the license notices of the included software (Microsoft WebView2 SDK, Buttplug) to the app, the mods and the repository.
 
 **New in 3.1**
 - **More toys and sensors**: Joyhub, Lovense, DG-Lab, Svakom, We-Vibe, Satisfyer, Kiiroo, Magic Motion, OhMiBod, MysteryVibe, The Handy, LOOB, Vorze and others, including strokers. The window adapts to the model
@@ -18,11 +23,11 @@ Love Spouse toys work as before.
 | File | For |
 | --- | --- |
 | `HDVC-release-V3.exe` | The app (about 1.4 MB, Windows 10 / 11). Just open it |
-| `DamageBuzz-3.1.1-fabric.jar` | Fabric 1.14 and later |
-| `DamageBuzz-3.1.1-neoforge.jar` | NeoForge 1.20.5 and later |
-| `DamageBuzz-3.1.1-forge.jar` | Forge 1.16.5 and later |
-| `DamageBuzz-3.1.1-forge-1.12.2.jar` | Forge 1.12.2 |
-| `DamageCurl-3.1.1.jar` | Server plugin, Spigot / Paper 1.8.8 and later |
+| `DamageBuzz-3.1.2-fabric.jar` | Fabric 1.14 and later |
+| `DamageBuzz-3.1.2-neoforge.jar` | NeoForge 1.20.5 and later |
+| `DamageBuzz-3.1.2-forge.jar` | Forge 1.16.5 and later |
+| `DamageBuzz-3.1.2-forge-1.12.2.jar` | Forge 1.12.2 |
+| `DamageCurl-3.1.2.jar` | Server plugin, Spigot / Paper 1.8.8 and later |
 
 **Not tested yet:** real toys, real VRChat, and taking real damage in a Minecraft world. Start with a low strength, and check how a stroker moves before putting it on. The 3.1 mods passed automated tests but were not launched in the game again.
 
@@ -34,7 +39,12 @@ Unofficial software for adults aged 18 or over. The exe is not code-signed, so W
 
 LoveSpouse Controllerは、**HapticDeck**に名前が変わりました。前の版を終了して`HDVC-release-V3.exe`を開くと、設定とパターンはそのまま引き継がれます。
 
-**3.1.1**では、同梱しているソフトウェア（Microsoft WebView2 SDK、Buttplug）のライセンス表示を、アプリ、Mod、リポジトリに追加しました。ほかの変更はありません。
+**3.1.2の変更点**
+- **Minecraft Mod**：免責事項にまだ同意していないPCでは、先に画面が開き、同意するまで玩具が動かないようにしました。同意済みなら今までどおりです
+- **共有URL**と**VRChat**：使い始める前に、注意と確認を表示します
+- 共有相手の画面に、18歳以上向けと表示します
+
+**3.1.1**では、同梱しているソフトウェア（Microsoft WebView2 SDK、Buttplug）のライセンス表示を、アプリ、Mod、リポジトリに追加しました。
 
 **3.1の変更点**
 - **対応する玩具とセンサーを追加**：Joyhub、Lovense、DG-Lab、Svakom、We-Vibe、Satisfyer、Kiiroo、Magic Motion、OhMiBod、MysteryVibe、The Handy、LOOB、Vorzeなど。オナホール・往復する機種も含みます。画面は機種に合わせて変わります

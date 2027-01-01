@@ -19,12 +19,14 @@ Mag-install ng isang jar lang, ang para sa loader mo. Walang ibang mod na kailan
 
 | File | Mga bersyon | Talagang nasubukang buksan sa |
 | --- | --- | --- |
-| `DamageBuzz-3.1.1-fabric.jar` | 1.14 pataas | 26.1.2 |
-| `DamageBuzz-3.1.1-neoforge.jar` | 1.20.5 pataas | 1.21.1, 26.3 |
-| `DamageBuzz-3.1.1-forge.jar` | 1.16.5 pataas | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.1.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.1.2-fabric.jar` | 1.14 pataas | 26.1.2 |
+| `DamageBuzz-3.1.2-neoforge.jar` | 1.20.5 pataas | 1.21.1, 26.3 |
+| `DamageBuzz-3.1.2-forge.jar` | 1.16.5 pataas | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.1.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 Kung hindi tumatakbo ang HapticDeck, bubuksan ito nang walang window at magsasara kasabay ng laro (Windows lang). Kung mas gusto mong gamitin ang window, buksan muna ang HapticDeck.
+
+Sa unang gamit, bubukas ang window ng HapticDeck na may disclaimer. Walang gagalaw hangga’t hindi mo ito tinatanggap (18 taong gulang pataas lang).
 
 Nasa `config/damagebuzz.properties` ang mga setting, na ginagawa kasama ng mga paliwanag sa unang pagbukas. Nagkakabisa ang mga pagbabago kahit bukas ang laro. Kinukuha rin ang mga setting ng lumang mod para sa 1.12.2. Nakasulat ang mga paliwanag sa wika ng PC mo (Tagalog, Ingles, Hapon, Tsino, Koreano o Espanyol).
 

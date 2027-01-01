@@ -19,12 +19,14 @@ Instala un solo jar, el de tu cargador. No hacen falta otros mods, ni siquiera F
 
 | Archivo | Versiones | Probado al iniciar en |
 | --- | --- | --- |
-| `DamageBuzz-3.1.1-fabric.jar` | 1.14 y posteriores | 26.1.2 |
-| `DamageBuzz-3.1.1-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
-| `DamageBuzz-3.1.1-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.1.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.1.2-fabric.jar` | 1.14 y posteriores | 26.1.2 |
+| `DamageBuzz-3.1.2-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
+| `DamageBuzz-3.1.2-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.1.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 Si HapticDeck no está abierto, se inicia sin ventana y se cierra con el juego (solo Windows). Si abres antes la ventana de HapticDeck, se usará esa.
+
+La primera vez se abre la ventana de HapticDeck con el aviso legal. Nada se mueve hasta que lo aceptes (solo mayores de 18 años).
 
 Los ajustes están en `config/damagebuzz.properties`, que se crea con explicaciones al iniciar por primera vez. Los cambios se aplican con el juego abierto. Se conservan los ajustes del antiguo mod para 1.12.2. Las explicaciones se escriben en el idioma del PC (español, inglés, japonés, chino, coreano o tagalo).
 

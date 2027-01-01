@@ -114,7 +114,7 @@ In older versions “strength 0” actually sent the weakest vibration. It now r
 
 | Option | Meaning |
 | --- | --- |
-| `--headless` | Run only the API, without a window |
+| `--headless` | Run only the API, without a window. If nobody has accepted the disclaimer on this PC yet, the window opens first and nothing moves until it is accepted |
 | `--port 4545` | API port |
 | `--host 0.0.0.0` | Also accept API calls from other PCs. There is no authentication, so use it only on a network you trust |
 | `--pattern-dir FOLDER` | Where the patterns are |

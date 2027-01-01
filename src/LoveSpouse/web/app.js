@@ -48,10 +48,14 @@ $('yes2').onclick = () => { $('ask2').hidden = true; send('channel', { v: wanted
 
 $('use-pass').onchange = e => { $('pass-row').hidden = !e.target.checked; if (e.target.checked) $('pass').focus(); };
 $('pass').oninput = () => $('pass').setCustomValidity('');
-$('share').onclick = () => {
+const askShare = open => { $('s-ask').hidden = !open; $('share-row').hidden = open; };
+$('s-no').onclick = () => askShare(false);
+$('share').onclick = $('s-yes').onclick = e => {
   const password = $('use-pass').checked ? $('pass').value : null;
   if (password !== null && password.length < 4) { $('pass').setCustomValidity(t('4文字以上にしてください')); $('pass').reportValidity(); return; }
-  send('share', { minutes: +$('minutes').value, cap: +$('cap').value, modes: $('modes').checked, parts: $('parts-ok').checked, auto: $('auto-ok').checked, edit: $('auto-ok').checked && $('edit-ok').checked, guests: +$('guests').value, password });
+  if (e.currentTarget === $('share')) { askShare(true); $('s-ask').scrollIntoView({ block: 'nearest' }); $('s-no').focus({ preventScroll: true }); return; } // a yes first
+  askShare(false);
+  send('share', { agreed: true, minutes: +$('minutes').value, cap: +$('cap').value, modes: $('modes').checked, parts: $('parts-ok').checked, auto: $('auto-ok').checked, edit: $('auto-ok').checked && $('edit-ok').checked, guests: +$('guests').value, password });
 };
 const askLock = open => { $('lock-ask').hidden = !open; $('lock-ok').checked = false; $('lock-go').disabled = true; };
 $('lock-open').onclick = () => { askLock(true); $('lock-ask').scrollIntoView({ block: 'nearest' }); };
@@ -212,7 +216,12 @@ $('y-level').oninput = e => { sliding = performance.now() + 500; slide(+e.target
 function slide(v) { $('y-level').value = v; $('y-level-n').textContent = v; $('y-level').style.setProperty('--fill', `calc(13px + (100% - 26px) * ${v / 10})`); }
 
 for (const id of ['touch', 'self']) $('v-' + id).onchange = e => send('vrchat', { v: { [id]: e.target.checked } });
-$('v-on').onchange = e => send('vrchat', { v: { enabled: e.target.checked } });
+$('v-on').onchange = e => {
+  if (!e.target.checked) { $('v-ask').hidden = true; send('vrchat', { v: { enabled: false } }); return; }
+  e.target.checked = false; $('v-ask').hidden = false; $('v-ask').scrollIntoView({ block: 'nearest' }); $('v-no').focus({ preventScroll: true }); // a yes first
+};
+$('v-no').onclick = () => { $('v-ask').hidden = true; };
+$('v-yes').onclick = () => { $('v-ask').hidden = true; send('vrchat', { agreed: true, v: { enabled: true } }); };
 $('v-plain').onchange = e => send('vrchat', { v: { plain: e.target.value === '1' } });
 $('v-resume').onclick = () => send('vrchatresume');
 const ZONES = { socket: t('ソケット'), plug: t('プラグ'), touch: t('タッチ') };

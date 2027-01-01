@@ -199,7 +199,7 @@ namespace LoveSpouse
                     try { Directory.CreateDirectory(_patterns.Folder); Process.Start("explorer.exe", "\"" + _patterns.Folder + "\""); }
                     catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is System.ComponentModel.Win32Exception) { SetNotice(e.Message); }
                     break;
-                case "share": _share.Start(q.Int("minutes", 30), q.Int("cap", 7), q.Bool("modes"), q.Str("password"), q.Int("guests", 1), q.Bool("parts"), q.Bool("auto"), q.Bool("edit")); break;
+                case "share": if (q.Bool("agreed")) _share.Start(q.Int("minutes", 30), q.Int("cap", 7), q.Bool("modes"), q.Str("password"), q.Int("guests", 1), q.Bool("parts"), q.Bool("auto"), q.Bool("edit")); break;
                 case "lock": if (q.Bool("agreed")) _share.Lock(q.Int("minutes", 5)); break;
                 case "rules": _share.Change(q.Int("cap", 1), q.Bool("modes"), q.Bool("parts"), q.Bool("auto"), q.Bool("edit")); break;
                 case "slop":
@@ -228,7 +228,7 @@ namespace LoveSpouse
                 case "route": _routes.Set(q.Str("id"), q.Str("v")); break;
                 case "start": _auto.Start(q.Str("v") ?? ""); break;
                 case "end": _auto.Stop(q.Str("v") ?? ""); break;
-                case "vrchat": if (q.TryGetValue("v", out var wish) && wish is Dictionary<string, object> switches) System.Threading.Tasks.Task.Run(() => _vrchat.Set(switches)); break;
+                case "vrchat": if (q.TryGetValue("v", out var wish) && wish is Dictionary<string, object> switches && (!switches.Bool("enabled") || q.Bool("agreed"))) System.Threading.Tasks.Task.Run(() => _vrchat.Set(switches)); break;
                 case "vrchatrule": if (q.TryGetValue("v", out var rule) && rule is Dictionary<string, object> r) _vrchat.Set(q.Str("id"), r); break;
                 case "vrchatresume": _vrchat.Resume(); break;
                 case "unshare": _share.Close(); break;

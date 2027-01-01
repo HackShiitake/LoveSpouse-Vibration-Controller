@@ -19,12 +19,14 @@
 
 | 文件 | 支持版本 | 已实际启动确认的版本 |
 | --- | --- | --- |
-| `DamageBuzz-3.1.1-fabric.jar` | 1.14 及以后 | 26.1.2 |
-| `DamageBuzz-3.1.1-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
-| `DamageBuzz-3.1.1-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.1.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.1.2-fabric.jar` | 1.14 及以后 | 26.1.2 |
+| `DamageBuzz-3.1.2-neoforge.jar` | 1.20.5 及以后 | 1.21.1, 26.3 |
+| `DamageBuzz-3.1.2-forge.jar` | 1.16.5 及以后 | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.1.2-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 如果 HapticDeck 未运行，会在后台自动启动，并随游戏一起结束（仅限 Windows）。如果先打开 HapticDeck 窗口，则会使用该窗口。
+
+首次使用时，会打开 HapticDeck 窗口并显示免责声明。同意之前玩具不会动作（仅限年满18岁）。
 
 设置文件是 `config/damagebuzz.properties`，首次启动时会连同说明一起生成，游戏运行时修改也会生效。会继承 1.12.2 旧版的设置。 说明使用电脑的语言（中、英、日、韩、西、他加禄语）。
 

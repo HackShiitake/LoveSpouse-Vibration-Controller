@@ -90,7 +90,11 @@
         <p class="warn" id="edit-warn" hidden>相手が作った自動化は、共有を終えてもこのPCに残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
         <p class="hint">リズムには強さの上限が効きません。複数人のときは、最後の操作が優先されます。</p>
         <p class="warn" id="s-error" role="alert" hidden></p>
-        <div class="row"><button class="btn main" id="share">URLを作る</button></div>
+        <div class="row" id="share-row"><button class="btn main" id="share">URLを作る</button></div>
+        <div class="warn" id="s-ask" role="alert" hidden>
+          <span>URLを知っている人は、誰でもあなたの機器を動かせます。18歳以上で、信頼できる相手にだけ送ってください。SNSや掲示板には載せないでください。</span>
+          <div class="row"><button class="btn" id="s-no">やめる</button><button class="btn main" id="s-yes">確認したので作る</button></div>
+        </div>
         <p class="hint" style="margin-top:14px">「自分では停止できなくする」は、URLを作って相手が接続すると使えます。</p>
         <p class="hint" id="s-dl" style="margin-top:8px">初回だけ、Cloudflareの中継ソフト（約55MB）をダウンロードします。</p>
       </div>
@@ -205,6 +209,10 @@
       <p class="status" style="margin-top:22px">VRChat（SPS）との連携</p>
       <p class="hint">アバターのSPSに入ったり触れたりすると、選んだ機器が動きます。VRChatのアクションメニューで「Options」→「OSC」→「Enabled」をオンにしてください。</p>
       <div class="group"><label class="field">VRChatと連携する<input type="checkbox" id="v-on"></label></div>
+      <div class="warn" id="v-ask" role="alert" hidden>
+        <span>同じワールドにいる人の動きで、知らない人でも、あなたの機器が動きます。この設定は、次に起動したときもオンのままです。</span>
+        <div class="row"><button class="btn" id="v-no">やめる</button><button class="btn main" id="v-yes">確認したので使う</button></div>
+      </div>
       <div id="v-more" hidden>
         <p class="hint" id="v-state" role="status"></p>
         <p class="warn" id="v-error" role="alert" hidden></p>

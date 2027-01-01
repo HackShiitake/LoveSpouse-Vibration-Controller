@@ -114,7 +114,7 @@ En versiones anteriores, la «intensidad 0» enviaba en realidad la vibración m
 
 | Opción | Significado |
 | --- | --- |
-| `--headless` | Solo la API, sin ventana |
+| `--headless` | Solo la API, sin ventana. Si en este PC aún no se ha aceptado el aviso legal, primero se abre la ventana y nada se mueve hasta aceptarlo |
 | `--port 4545` | Puerto de la API |
 | `--host 0.0.0.0` | Acepta también llamadas de otros equipos. No hay autenticación: úsalo solo en una red de confianza |
 | `--pattern-dir FOLDER` | Carpeta de los patrones |

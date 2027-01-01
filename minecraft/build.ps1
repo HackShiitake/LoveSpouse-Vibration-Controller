@@ -2,7 +2,7 @@
 # Run ..\build.ps1 first to bundle the app in the mods. -Test runs the tests before packaging.
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
-$version = '3.1.1'
+$version = '3.1.2'
 $license = 'Unlicense'
 $root = $PSScriptRoot
 $out = Join-Path $root 'build'
