@@ -251,3 +251,7 @@ Needs the .NET SDK 8 or later.
 | `MainForm.cs` / `web/` | The window (HTML / CSS / JavaScript) |
 | `web/auto.js` | The Auto tab and the block editor |
 | `web/i18n.json` | Translations, keyed by the Japanese text: English, Chinese, Korean, Spanish, Tagalog |
+
+## License
+
+HapticDeck is in the public domain ([Unlicense](LICENSE)). It includes parts of the Microsoft WebView2 SDK and device data from [Buttplug](https://github.com/buttplugio/buttplug), which keep their own licenses: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). The app shows them under “PC check & disclaimer”.

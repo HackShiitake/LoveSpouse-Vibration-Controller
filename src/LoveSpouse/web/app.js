@@ -188,6 +188,7 @@ function showCheck(items) {
     : items.every(x => x.state === 'ok') ? t('このPCで使えます。玩具が反応するかどうかは、実際に動かして確かめてください。') : '';
 }
 $('recheck').onclick = check;
+$('licenses').ontoggle = async () => { const box = $('licenses').lastChild; box.textContent ||= await (await fetch('licenses.txt')).text(); };
 $('about').onclick = () => { checked = false; hello(true); };
 $('hello-close').onclick = () => hello(false);
 $('agree-ok').onchange = e => { $('agree').disabled = !e.target.checked; };

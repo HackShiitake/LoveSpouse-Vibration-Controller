@@ -251,3 +251,7 @@ M2-10s
 | `MainForm.cs` / `web/` | 界面（HTML / CSS / JavaScript） |
 | `web/auto.js` | 自动化标签页和积木编辑器 |
 | `web/i18n.json` | 翻译。以日文原文为键的英、中、韩、西、他加禄语对照表 |
+
+## 许可证
+
+HapticDeck 属于公有领域（[Unlicense](LICENSE)）。其中包含 Microsoft WebView2 SDK 的组件和 [Buttplug](https://github.com/buttplugio/buttplug) 的部分设备数据，它们适用各自的许可证（[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)）。在应用中可从“电脑检测与免责”查看。

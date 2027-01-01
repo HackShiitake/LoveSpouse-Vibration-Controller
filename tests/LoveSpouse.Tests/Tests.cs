@@ -440,6 +440,18 @@ public class LanguageTests
     }
 }
 
+public class LicenseTests
+{
+    [Fact]
+    public void TheExeCarriesTheNoticesOfWhatItIncludes()
+    {
+        string s = System.Text.Encoding.UTF8.GetString(Assets.Read("web/licenses.txt"));
+        Assert.Contains("Copyright (C) Microsoft Corporation", s);
+        Assert.Contains("Nonpolynomial Labs", s);
+        Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(s, "POSSIBILITY OF SUCH DAMAGE").Count);
+    }
+}
+
 public class SystemCheckTests
 {
     static SystemCheck Good() => new SystemCheck { Build = 22631, Windows = "Windows 11 23H2", Cpu = "x", MemoryGb = 16, Adapter = true, LowEnergy = true, RadioOn = true, SendError = "" };

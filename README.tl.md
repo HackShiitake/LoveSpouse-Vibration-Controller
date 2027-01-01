@@ -251,3 +251,7 @@ Kailangan ang .NET SDK 8 pataas.
 | `MainForm.cs` / `web/` | Ang window (HTML / CSS / JavaScript) |
 | `web/auto.js` | Ang tab na Auto at ang block editor |
 | `web/i18n.json` | Mga salin, na ang tekstong Hapon ang key: Ingles, Tsino, Koreano, Espanyol, Tagalog |
+
+## Lisensya
+
+Nasa public domain ang HapticDeck ([Unlicense](LICENSE)). May kasama itong mga bahagi ng Microsoft WebView2 SDK at datos ng device mula sa [Buttplug](https://github.com/buttplugio/buttplug), na may sariling lisensya: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Makikita ang mga ito sa app sa “Pagsusuri at disclaimer”.

@@ -180,6 +180,9 @@ html:not([data-ready]) body { visibility: hidden; }
 .gate .lang { justify-content: center; padding: 16px 0 0; }
 .lang label { display: flex; align-items: center; gap: 6px; }
 .lang button:last-of-type { margin-right: auto; }
+.licenses { margin-top: 16px; font-size: 12px; color: var(--soft); }
+.licenses summary { cursor: pointer; }
+.licenses pre { margin-top: 8px; max-height: 260px; overflow: auto; padding: 10px 12px; border-radius: 14px; background: var(--field); color: var(--text); font: 11px/1.5 Consolas, monospace; white-space: pre-wrap; user-select: text; }
 #slop { display: block; margin: 20px auto 0; padding: 4px 2px; font-size: 11px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
 .lang button { padding: 4px 2px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .hello { height: 100%; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); padding: 18px; }

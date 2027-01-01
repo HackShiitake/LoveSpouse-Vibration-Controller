@@ -2,7 +2,7 @@
 # Run ..\build.ps1 first to bundle the app in the mods. -Test runs the tests before packaging.
 param([switch]$Test)
 $ErrorActionPreference = 'Stop'
-$version = '3.1.0'
+$version = '3.1.1'
 $license = 'Unlicense'
 $root = $PSScriptRoot
 $out = Join-Path $root 'build'
@@ -80,6 +80,8 @@ foreach ($loader in 'fabric', 'neoforge', 'forge', 'forge-1.12.2') {
     Copy-Item "$out\core\*" $to -Recurse -Force
     Copy-Resources "$from\resources" $to
     Copy-Item "$root\damagebuzz\icon.png" $to
+    New-Item -ItemType Directory -Force "$to\META-INF" | Out-Null
+    Copy-Item (Join-Path (Split-Path $root) 'LICENSE'), (Join-Path (Split-Path $root) 'THIRD-PARTY-NOTICES.txt') "$to\META-INF"
     if (Test-Path $exe) { Copy-Item $exe "$to\HapticDeck.exe" } else { Write-Warning "The app is not bundled in $loader" }
     Build-Jar "DamageBuzz-$version-$loader" $to
 }

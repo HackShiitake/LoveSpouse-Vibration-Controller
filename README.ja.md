@@ -251,3 +251,7 @@ VRChatで、アバターのSPS（VRCFury）に入ったり触れたりした動�
 | `MainForm.cs` / `web/` | 画面（HTML / CSS / JavaScript） |
 | `web/auto.js` | 自動化タブとブロックの編集画面 |
 | `web/i18n.json` | 翻訳。日本語の文をキーにした、英・中・韓・西・タガログ語の表 |
+
+## ライセンス
+
+HapticDeckはパブリックドメインです（[Unlicense](LICENSE)）。Microsoft WebView2 SDKの部品と、[Buttplug](https://github.com/buttplugio/buttplug)の機種データの一部を含みます。これらにはそれぞれのライセンスが適用されます（[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)）。アプリでは「動作チェック・免責」から読めます。

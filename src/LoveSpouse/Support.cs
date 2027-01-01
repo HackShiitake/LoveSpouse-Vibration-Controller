@@ -91,6 +91,7 @@ namespace LoveSpouse
             name.EndsWith(".html") ? "text/html; charset=utf-8" :
             name.EndsWith(".css") ? "text/css; charset=utf-8" :
             name.EndsWith(".js") ? "text/javascript; charset=utf-8" :
+            name.EndsWith(".txt") ? "text/plain; charset=utf-8" :
             name.EndsWith(".json") ? "application/json; charset=utf-8" : "application/octet-stream";
 
         /// <summary>Named before the app was called HapticDeck. Kept, so that everybody keeps their settings and programs.</summary>
