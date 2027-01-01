@@ -20,7 +20,7 @@ Love Spouse、Lovense、Joyhub、DG-Labなどの玩具やセンサーを、Windo
 ## 使い方
 
 1. PCのBluetoothをオンにします
-2. [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)の3.1.0以降から`HapticDeck.exe`を入手するか、[自分でビルド](#開発)して、開きます
+2. [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)の3.1.0以降から`HDVC-release-V3.exe`を入手するか、[自分でビルド](#開発)して、開きます
 3. スライダー、リズム、パターンのどれかを選びます
 
 Windows 11（22H2以降）では、デスクトップがぼかされて窓越しに透けます。Windowsの設定で「透明効果」をオフにしていると透けません。
@@ -29,7 +29,7 @@ Windows 11（22H2以降）では、デスクトップがぼかされて窓越し
 
 ×ボタンで閉じても、タスクトレイに残って動き続けます（振動、共有URL、APIもそのまま）。トレイのアイコンをクリックすると画面が戻り、右クリックから「停止」と「終了」が選べます。終了すると振動も止まります。
 
-旧名の版から更新するとき：前のexeを終了し、`HapticDeck.exe`を開きます。設定、自動化、追加した機器はそのまま引き継がれます。
+旧名の版から更新するとき：前のexeを終了し、`HDVC-release-V3.exe`を開きます。設定、自動化、追加した機器はそのまま引き継がれます。
 
 ## 免責事項
 
@@ -220,7 +220,7 @@ VRChatで、アバターのSPS（VRCFury）に入ったり触れたりした動�
 .NET SDK 8以降が必要です。
 
 ```powershell
-.\build.ps1         # dist\HapticDeck.exe を作る
+.\build.ps1         # dist\HDVC-release-V3.exe を作る
 .\build.ps1 -Test   # テストしてから作る
 .\minecraft\build.ps1   # Minecraft用のjarを作る（JDK 17以降）
 ```

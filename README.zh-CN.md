@@ -20,7 +20,7 @@
 ## 使用方法
 
 1. 打开电脑的蓝牙
-2. 从 [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)（3.1.0 或更高版本）下载 `HapticDeck.exe`，或[自行构建](#开发)，然后打开
+2. 从 [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)（3.1.0 或更高版本）下载 `HDVC-release-V3.exe`，或[自行构建](#开发)，然后打开
 3. 使用滑块、节奏或模式
 
 在 Windows 11（22H2 及以后）中，窗口会透出模糊的桌面。如果在 Windows 设置中关闭了“透明效果”，则不会透明。
@@ -29,7 +29,7 @@
 
 点击 × 关闭窗口后，应用会留在系统托盘中继续运行（振动、共享链接和 API 均保持不变）。点击托盘图标可恢复窗口，右键点击可选择“停止”或“退出”。退出后振动也会停止。
 
-从旧名称的版本更新：关闭旧的 exe，打开 `HapticDeck.exe`。设置、自动化和已添加的设备会保留。
+从旧名称的版本更新：关闭旧的 exe，打开 `HDVC-release-V3.exe`。设置、自动化和已添加的设备会保留。
 
 ## 免责声明
 
@@ -220,7 +220,7 @@ M2-10s
 需要 .NET SDK 8 或更高版本。
 
 ```powershell
-.\build.ps1             # 生成 dist\HapticDeck.exe
+.\build.ps1             # 生成 dist\HDVC-release-V3.exe
 .\build.ps1 -Test       # 先运行测试再生成
 .\minecraft\build.ps1   # 生成 Minecraft 用的 jar（JDK 17 或更高版本）
 ```

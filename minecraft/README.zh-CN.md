@@ -52,7 +52,7 @@
 只需要 JDK 17 或更高版本，不需要 Gradle。
 
 ```powershell
-..\build.ps1        # 先生成 HapticDeck.exe（会内置到 Mod 中）
+..\build.ps1        # 先生成 HDVC-release-V3.exe（会内置到 Mod 中）
 .\build.ps1 -Test   # 在 dist\minecraft 生成 jar
 ```
 

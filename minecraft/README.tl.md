@@ -52,7 +52,7 @@ Kung magkaibang PC ang server at ang HapticDeck, buksan ang HapticDeck gamit ang
 JDK 17 pataas lang ang kailangan, walang Gradle.
 
 ```powershell
-..\build.ps1        # gawin muna ang HapticDeck.exe (kasama ito sa mga mod)
+..\build.ps1        # gawin muna ang HDVC-release-V3.exe (kasama ito sa mga mod)
 .\build.ps1 -Test   # inilalagay ang mga jar sa dist\minecraft
 ```
 

@@ -20,7 +20,7 @@ Controla juntos, desde Windows, juguetes y sensores de Love Spouse, Lovense, Joy
 ## Primeros pasos
 
 1. Activa el Bluetooth del PC
-2. Descarga `HapticDeck.exe` de [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 o posterior) o [compílalo](#desarrollo), y ábrelo
+2. Descarga `HDVC-release-V3.exe` de [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 o posterior) o [compílalo](#desarrollo), y ábrelo
 3. Usa el control deslizante, un ritmo o un patrón
 
 En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la ventana, salvo que los «Efectos de transparencia» estén desactivados en Windows.
@@ -29,7 +29,7 @@ En Windows 11 (22H2 o posterior) el escritorio se ve difuminado a través de la 
 
 Al cerrar la ventana, la app sigue en marcha en la bandeja del sistema, con la vibración, el enlace y la API activos. Haz clic en el icono para recuperar la ventana, o clic derecho para Parar y Salir. Al salir, el juguete se detiene.
 
-Para actualizar desde el nombre anterior: cierra el exe antiguo y abre `HapticDeck.exe`. Se conservan los ajustes, los programas y los dispositivos añadidos.
+Para actualizar desde el nombre anterior: cierra el exe antiguo y abre `HDVC-release-V3.exe`. Se conservan los ajustes, los programas y los dispositivos añadidos.
 
 ## Aviso legal
 
@@ -220,7 +220,7 @@ En «Ajustes», abajo a la derecha, puedes cambiar los valores de protección: c
 Hace falta el SDK de .NET 8 o posterior.
 
 ```powershell
-.\build.ps1             # crea dist\HapticDeck.exe
+.\build.ps1             # crea dist\HDVC-release-V3.exe
 .\build.ps1 -Test       # ejecuta antes las pruebas
 .\minecraft\build.ps1   # crea los jar de Minecraft (JDK 17 o posterior)
 ```

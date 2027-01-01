@@ -20,7 +20,7 @@ Control toys and sensors from Love Spouse, Lovense, Joyhub, DG-Lab and others to
 ## Getting started
 
 1. Turn on Bluetooth on your PC
-2. Get `HapticDeck.exe` from [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 or later) or [build it](#development), then open it
+2. Get `HDVC-release-V3.exe` from [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 or later) or [build it](#development), then open it
 3. Use the slider, a rhythm or a pattern
 
 On Windows 11 (22H2 or later) the blurred desktop shows through the window, unless “Transparency effects” is off in Windows settings.
@@ -29,7 +29,7 @@ On Windows 11 (22H2 or later) the blurred desktop shows through the window, unle
 
 Closing the window keeps the app running in the system tray, including the vibration, the share link and the API. Click the tray icon to bring the window back, or right-click it for Stop and Exit. Exiting stops the toy.
 
-Updating from the old name: close the old exe and open `HapticDeck.exe`. Settings, programs and added devices carry over.
+Updating from the old name: close the old exe and open `HDVC-release-V3.exe`. Settings, programs and added devices carry over.
 
 ## Disclaimer
 
@@ -220,7 +220,7 @@ Devices can follow what enters or touches the SPS (VRCFury) of your VRChat avata
 Needs the .NET SDK 8 or later.
 
 ```powershell
-.\build.ps1             # builds dist\HapticDeck.exe
+.\build.ps1             # builds dist\HDVC-release-V3.exe
 .\build.ps1 -Test       # runs the tests first
 .\minecraft\build.ps1   # builds the Minecraft jars (JDK 17 or later)
 ```

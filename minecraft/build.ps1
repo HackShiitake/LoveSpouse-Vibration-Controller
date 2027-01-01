@@ -69,7 +69,7 @@ if ($Test) {
 Copy-Resources "$root\damagecurl\resources" "$out\plugin"
 Build-Jar "DamageCurl-$version" "$out\plugin"
 
-$exe = Join-Path (Split-Path $root) 'dist\HapticDeck.exe'
+$exe = Join-Path (Split-Path $root) 'dist\HDVC-release-V3.exe'
 foreach ($loader in 'fabric', 'neoforge', 'forge', 'forge-1.12.2') {
     $from = "$root\damagebuzz\$loader"; $to = "$out\$loader"
     New-Item -ItemType Directory -Force "$out\gen" | Out-Null

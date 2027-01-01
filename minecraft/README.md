@@ -52,7 +52,7 @@ If the server and HapticDeck run on different PCs, start HapticDeck with `--host
 Only a JDK 17 or later is needed, no Gradle.
 
 ```powershell
-..\build.ps1        # build HapticDeck.exe first (it is bundled in the mods)
+..\build.ps1        # build HDVC-release-V3.exe first (it is bundled in the mods)
 .\build.ps1 -Test   # writes the jars to dist\minecraft
 ```
 

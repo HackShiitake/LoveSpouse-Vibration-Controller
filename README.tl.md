@@ -20,7 +20,7 @@ Sabay-sabay na kontrolin mula sa Windows ang mga laruan at sensor ng Love Spouse
 ## Pagsisimula
 
 1. I-on ang Bluetooth ng PC
-2. Kunin ang `HapticDeck.exe` sa [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 pataas) o [i-build ito](#development), pagkatapos ay buksan
+2. Kunin ang `HDVC-release-V3.exe` sa [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases) (3.1.0 pataas) o [i-build ito](#development), pagkatapos ay buksan
 3. Gamitin ang slider, isang ritmo o isang pattern
 
 Sa Windows 11 (22H2 pataas), makikita ang malabong desktop sa likod ng window, maliban kung naka-off ang “Transparency effects” sa settings ng Windows.
@@ -29,7 +29,7 @@ Agad na humihinto sa `Esc` o sa button na “Ihinto” (maliban kapag naka-lock 
 
 Kapag isinara ang window, patuloy na tatakbo ang app sa system tray, pati ang vibration, share link at API. I-click ang icon sa tray para ibalik ang window, o i-right-click para sa “Ihinto” at “Lumabas”. Hihinto ang laruan kapag lumabas.
 
-Kung galing sa lumang pangalan: isara ang lumang exe at buksan ang `HapticDeck.exe`. Mananatili ang mga setting, program at idinagdag na device.
+Kung galing sa lumang pangalan: isara ang lumang exe at buksan ang `HDVC-release-V3.exe`. Mananatili ang mga setting, program at idinagdag na device.
 
 ## Disclaimer
 
@@ -220,7 +220,7 @@ Sa “Function” sa tab na “Ritmo” pinipili kung ano ang pinapagana ng mga 
 Kailangan ang .NET SDK 8 pataas.
 
 ```powershell
-.\build.ps1             # ginagawa ang dist\HapticDeck.exe
+.\build.ps1             # ginagawa ang dist\HDVC-release-V3.exe
 .\build.ps1 -Test       # pinapatakbo muna ang mga test
 .\minecraft\build.ps1   # ginagawa ang mga jar para sa Minecraft (JDK 17 pataas)
 ```

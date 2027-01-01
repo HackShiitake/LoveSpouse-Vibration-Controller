@@ -52,7 +52,7 @@ jar 하나로 Spigot / Paper / Folia 1.8.8 이상을 지원합니다.
 JDK 17 이상만 있으면 됩니다. Gradle은 필요 없습니다.
 
 ```powershell
-..\build.ps1        # 먼저 HapticDeck.exe 생성 (모드에 포함됨)
+..\build.ps1        # 먼저 HDVC-release-V3.exe 생성 (모드에 포함됨)
 .\build.ps1 -Test   # dist\minecraft에 jar 생성
 ```
 

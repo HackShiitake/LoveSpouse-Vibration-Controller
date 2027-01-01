@@ -20,7 +20,7 @@ Love Spouse, Lovense, Joyhub, DG-Lab 등의 기기와 센서를 Windows에서 �
 ## 사용 방법
 
 1. PC의 Bluetooth를 켭니다
-2. [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)의 3.1.0 이상에서 `HapticDeck.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
+2. [Releases](https://github.com/HackShiitake/HapticDeck-Vibration-Controller/releases)의 3.1.0 이상에서 `HDVC-release-V3.exe`를 받거나 [직접 빌드](#개발)하여 실행합니다
 3. 슬라이더, 리듬, 패턴 중 하나를 선택합니다
 
 Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다. Windows 설정에서 ‘투명 효과’를 끄면 비치지 않습니다.
@@ -29,7 +29,7 @@ Windows 11(22H2 이상)에서는 흐려진 바탕 화면이 창에 비칩니다.
 
 × 버튼으로 창을 닫아도 시스템 트레이에 남아 계속 작동합니다(진동, 공유 URL, API 모두 유지). 트레이 아이콘을 클릭하면 창이 돌아오고, 오른쪽 클릭으로 ‘정지’와 ‘종료’를 선택할 수 있습니다. 종료하면 진동도 멈춥니다.
 
-이전 이름의 버전에서 업데이트할 때: 이전 exe를 종료하고 `HapticDeck.exe`를 엽니다. 설정, 자동화, 추가한 기기는 그대로 유지됩니다.
+이전 이름의 버전에서 업데이트할 때: 이전 exe를 종료하고 `HDVC-release-V3.exe`를 엽니다. 설정, 자동화, 추가한 기기는 그대로 유지됩니다.
 
 ## 면책 사항
 
@@ -220,7 +220,7 @@ VRChat 아바타의 SPS(VRCFury)에 들어오거나 닿는 움직임에 맞춰 �
 .NET SDK 8 이상이 필요합니다.
 
 ```powershell
-.\build.ps1             # dist\HapticDeck.exe 생성
+.\build.ps1             # dist\HDVC-release-V3.exe 생성
 .\build.ps1 -Test       # 테스트 후 생성
 .\minecraft\build.ps1   # Minecraft용 jar 생성 (JDK 17 이상)
 ```

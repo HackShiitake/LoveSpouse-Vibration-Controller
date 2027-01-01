@@ -52,7 +52,7 @@ Spigot / Paper / Folia の 1.8.8 以降に、1つのjarで対応します。
 JDK 17以降だけで作れます。Gradleはいりません。
 
 ```powershell
-..\build.ps1        # 先にHapticDeck.exeを作る（Modに同梱される）
+..\build.ps1        # 先にHDVC-release-V3.exeを作る（Modに同梱される）
 .\build.ps1 -Test   # dist\minecraft にjarを作る
 ```
 
