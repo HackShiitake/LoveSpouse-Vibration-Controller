@@ -7,6 +7,6 @@
   "license": "@LICENSE@",
   "icon": "icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["com.lovespouse.damagebuzz.fabric.FabricEntry"] },
+  "entrypoints": { "client": ["com.hapticdeck.damagebuzz.fabric.FabricEntry"] },
   "depends": { "minecraft": ">=1.14" }
 }

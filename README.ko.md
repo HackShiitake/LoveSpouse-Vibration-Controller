@@ -225,7 +225,7 @@ VRChat 아바타의 SPS(VRCFury)에 들어오거나 닿는 움직임에 맞춰 �
 .\minecraft\build.ps1   # Minecraft용 jar 생성 (JDK 17 이상)
 ```
 
-| 파일(`src/LoveSpouse/`) | 역할 |
+| 파일(`src/HapticDeck/`) | 역할 |
 | --- | --- |
 | `Protocol.cs` | 장난감에 보낼 데이터 생성 |
 | `Engine.cs` | 현재 동작을 정하고 전송. 항상 최신 명령만 보냄 |

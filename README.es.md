@@ -225,7 +225,7 @@ Hace falta el SDK de .NET 8 o posterior.
 .\minecraft\build.ps1   # crea los jar de Minecraft (JDK 17 o posterior)
 ```
 
-| Archivo (`src/LoveSpouse/`) | Función |
+| Archivo (`src/HapticDeck/`) | Función |
 | --- | --- |
 | `Protocol.cs` | Prepara los datos que se envían al juguete |
 | `Engine.cs` | Decide qué se ejecuta y lo envía. Solo se envía la orden más reciente |

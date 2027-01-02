@@ -225,7 +225,7 @@ Kailangan ang .NET SDK 8 pataas.
 .\minecraft\build.ps1   # ginagawa ang mga jar para sa Minecraft (JDK 17 pataas)
 ```
 
-| File (`src/LoveSpouse/`) | Gamit |
+| File (`src/HapticDeck/`) | Gamit |
 | --- | --- |
 | `Protocol.cs` | Bumubuo ng data na ipinapadala sa laruan |
 | `Engine.cs` | Nagpapasya kung ano ang tatakbo at ipinapadala ito. Ang pinakabagong utos lang ang ipinapadala |

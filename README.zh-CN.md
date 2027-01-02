@@ -225,7 +225,7 @@ M2-10s
 .\minecraft\build.ps1   # 生成 Minecraft 用的 jar（JDK 17 或更高版本）
 ```
 
-| 文件（`src/LoveSpouse/`） | 作用 |
+| 文件（`src/HapticDeck/`） | 作用 |
 | --- | --- |
 | `Protocol.cs` | 生成发送给玩具的数据 |
 | `Engine.cs` | 决定当前动作并发送，始终只发送最新的指令 |

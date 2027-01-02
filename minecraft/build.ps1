@@ -55,7 +55,7 @@ Build-Classes "$out\plugin" $api (Get-Sources "$root\common" "$root\damagecurl\s
 Build-Classes "$out\core" $out (Get-Sources "$root\common" "$root\damagebuzz\core")
 if ($Test) {
     Build-Classes "$out\tests" "$out\core;$out\plugin;$api" (Get-Sources "$root\tests")
-    Invoke-Tool java -cp "$out\tests;$out\core" com.lovespouse.damagebuzz.ModTest
+    Invoke-Tool java -cp "$out\tests;$out\core" com.hapticdeck.damagebuzz.ModTest
     $central = 'https://repo1.maven.org/maven2'
     $libs = @(
         $api
@@ -63,7 +63,7 @@ if ($Test) {
         Get-Dependency "$central/commons-lang/commons-lang/2.6/commons-lang-2.6.jar" '50F11B09F877C294D56F24463F47D28F929CF5044F648661C0F0CFBAE9A2F49C'
         Get-Dependency "$central/com/google/guava/guava/17.0/guava-17.0.jar" '8C36A80EA613D0B6B8040A17CF837C5BBE3677BC1B06A058A6C174FDB787EBBC'
     ) -join ';'
-    Invoke-Tool java -cp "$out\tests;$out\plugin;$libs" com.lovespouse.damagecurl.PluginTest
+    Invoke-Tool java -cp "$out\tests;$out\plugin;$libs" com.hapticdeck.damagecurl.PluginTest
 }
 
 Copy-Resources "$root\damagecurl\resources" "$out\plugin"

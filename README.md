@@ -225,7 +225,7 @@ Needs the .NET SDK 8 or later.
 .\minecraft\build.ps1   # builds the Minecraft jars (JDK 17 or later)
 ```
 
-| File (`src/LoveSpouse/`) | Role |
+| File (`src/HapticDeck/`) | Role |
 | --- | --- |
 | `Protocol.cs` | Builds the data sent to the toy |
 | `Engine.cs` | Decides what runs now and sends it. Only the newest command is sent |

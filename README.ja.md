@@ -225,7 +225,7 @@ VRChatで、アバターのSPS（VRCFury）に入ったり触れたりした動�
 .\minecraft\build.ps1   # Minecraft用のjarを作る（JDK 17以降）
 ```
 
-| ファイル（`src/LoveSpouse/`） | 役割 |
+| ファイル（`src/HapticDeck/`） | 役割 |
 | --- | --- |
 | `Protocol.cs` | 玩具に送るデータの組み立て |
 | `Engine.cs` | 今どう動かすかを決め、送信する。常に最新の指示だけを送る |
