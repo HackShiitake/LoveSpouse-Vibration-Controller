@@ -151,7 +151,7 @@ namespace HapticDeck
         {
             // Injected before app.js so the page's chrome.webview bridge exists on Android too.
             const string Shim =
-                "<script>(function(){var ls=[];window.chrome=window.chrome||{};window.chrome.webview={" +
+                "<script>(function(){var ls=[];try{document.documentElement.classList.add('android');}catch(e){}window.chrome=window.chrome||{};window.chrome.webview={" +
                 "postMessage:function(o){try{AndroidBridge.post(typeof o==='string'?o:JSON.stringify(o));}catch(e){}}," +
                 "addEventListener:function(t,f){if(t==='message')ls.push(f);}," +
                 "removeEventListener:function(t,f){if(t==='message'){var i=ls.indexOf(f);if(i>=0)ls.splice(i,1);}}," +

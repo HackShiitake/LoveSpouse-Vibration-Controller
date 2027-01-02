@@ -11,6 +11,7 @@ const parts = new Parts($('y-parts'), (id, v) => own('part', { id, v }));
 let which = 'main', last = null;
 const own = (a, rest) => send(a, { ...rest, d: which });
 
+if (document.documentElement.classList.contains('android')) $('t-pad').hidden = false; // the stroke pad is an Android-only tab
 const pick = tabs($('tabs'));
 for (const id of ['lang', 'lang-first']) languageMenu($(id), v => send('lang', { v }));
 // Press an active rhythm again to stop it.
@@ -22,6 +23,28 @@ $('guests').value = 5;
 
 let locked = false;
 const stop = () => { if (locked) return; level.reset(); send('stop'); };
+
+// Stroke pad (Android only; #pad shows under .android). Finger height sets the level; lift stops.
+{
+  const pad = $('pad');
+  let padOn = false, padLast = -1;
+  const padApply = e => {
+    const r = pad.getBoundingClientRect();
+    const y = Math.min(r.height, Math.max(0, e.clientY - r.top));
+    const x = Math.min(r.width, Math.max(0, e.clientX - r.left));
+    const v = Math.max(0, Math.min(level.cap, Math.round((1 - y / r.height) * 10)));
+    pad.style.setProperty('--px', x / r.width * 100 + '%');
+    pad.style.setProperty('--py', y / r.height * 100 + '%');
+    pad.style.setProperty('--fill', v / 10 * 100 + '%');
+    if (v !== padLast) { padLast = v; level.input.value = v; level.paint(); level.quiet = performance.now() + 500; send('level', { v }); }
+  };
+  pad.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  pad.oncontextmenu = e => e.preventDefault();
+  pad.onpointerdown = e => { if (locked) return; padOn = true; padLast = -1; pad.classList.add('touching'); try { pad.setPointerCapture(e.pointerId); } catch (err) {} padApply(e); };
+  pad.onpointermove = e => { if (padOn) padApply(e); };
+  const padEnd = () => { if (!padOn) return; padOn = false; padLast = -1; pad.classList.remove('touching'); pad.style.setProperty('--fill', '0%'); stop(); };
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) pad.addEventListener(ev, padEnd);
+}
 $('stop').onpointerdown = stop;   // react on press, not on release
 $('stop').onclick = e => { if (e.detail === 0) stop(); }; // keyboard activation
 addEventListener('keydown', e => {
@@ -193,7 +216,7 @@ function showCheck(items) {
     return li;
   }));
   $('check-sum').textContent = items.some(x => x.state === 'bad') ? t('問題が見つかりました。このままでも始められますが、玩具は動かないかもしれません。')
-    : items.every(x => x.state === 'ok') ? t('このPCで使えます。玩具が反応するかどうかは、実際に動かして確かめてください。') : '';
+    : items.every(x => x.state === 'ok') ? t('この端末で使えます。玩具が反応するかどうかは、実際に動かして確かめてください。') : '';
 }
 $('recheck').onclick = check;
 $('licenses').ontoggle = async () => { const box = $('licenses').lastChild; box.textContent ||= await (await fetch('licenses.txt')).text(); };
@@ -348,7 +371,7 @@ function state(s) {
   const r = s.share;
   if (locked !== r.locked > 0) {
     locked = r.locked > 0; $('stop').disabled = locked;
-    document.querySelector('.side').inert = document.querySelector('#level').inert = document.querySelector('.limit').inert = locked;
+    document.querySelector('.side').inert = document.querySelector('#level').inert = document.querySelector('.limit').inert = document.querySelector('#pad').inert = locked;
     document.documentElement.classList.toggle('locked', locked);
     $('stop').lastChild.hidden = locked;
     $('stop').firstChild.textContent = locked ? t('ロック中') : t('停止');

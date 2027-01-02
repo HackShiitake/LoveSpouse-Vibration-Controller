@@ -8,8 +8,8 @@
     <RootNamespace>HapticDeck</RootNamespace>
     <AssemblyName>HapticDeck</AssemblyName>
     <ApplicationId>com.hapticdeck</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>3.1.2</ApplicationDisplayVersion>
+    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationDisplayVersion>3.2.0</ApplicationDisplayVersion>
     <!-- Put the .NET assemblies inside the APK so a hand-installed build runs (no IDE "fast deployment"). -->
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <!-- Reflection reads embedded resources and JSON, so leave the code whole. -->

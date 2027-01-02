@@ -9,7 +9,7 @@
 <div class="hello" id="hello" hidden><div>
   <header><h1>はじめに</h1><label class="lang"><span aria-hidden="true">🌐</span><select id="lang-first" aria-label="言語"></select></label></header>
   <section>
-    <h2>PCの動作チェック</h2>
+    <h2>動作チェック</h2>
     <ul class="checks" id="checks" role="status"><li><span>確認しています…</span></li></ul>
     <p class="hint" id="check-sum"></p>
     <div class="row"><button class="btn" id="recheck">もう一度チェック</button></div>
@@ -17,7 +17,7 @@
   <section>
     <h2>免責事項</h2>
     <ul class="rules">
-      <li data-t>このソフトは無保証です。使ったことで起きたけが、体調不良、玩具やPCの故障、その他の損害について、作者は法律で認められる範囲で一切の責任を負いません。</li>
+      <li data-t>このソフトは無保証です。使ったことで起きたけが、体調不良、玩具や端末の故障、その他の損害について、作者は法律で認められる範囲で一切の責任を負いません。</li>
       <li data-t>玩具メーカーや公式アプリとは関係のない、非公式のソフトです。</li>
       <li data-t>自分の責任で使ってください。共有URLでほかの人に操作してもらう場合も同じです。</li>
       <li data-t><b>痛みや異常を感じたら、すぐに玩具本体の電源を切ってください。</b></li>
@@ -53,6 +53,7 @@
       <button role="tab" aria-controls="p-share" id="t-share">共有</button>
       <button role="tab" aria-controls="p-toy" id="t-toy">玩具</button>
       <button role="tab" aria-controls="p-auto" id="t-auto">自動化</button>
+      <button role="tab" aria-controls="p-pad" id="t-pad" hidden>パッド</button>
       <button role="tab" aria-controls="p-set" id="t-set" hidden>設定</button>
     </div>
     <section class="pane" id="p-mode" role="tabpanel">
@@ -66,6 +67,10 @@
         <span id="ask-what"></span> <span data-t>機能2は、玩具によっては<b>電気刺激</b>です。説明書で確認してから使ってください。</span>
         <div class="row"><button class="btn" id="no2">やめる</button><button class="btn main" id="yes2">確認したので使う</button></div>
       </div>
+    </section>
+    <section class="pane" id="p-pad" role="tabpanel" hidden>
+      <p class="hint">パッドを指でなでて操作します。上ほど強く、指を離すと止まります。</p>
+      <div class="pad" id="pad"><span class="pad-hint">なでて操作（上ほど強い）</span><i class="pad-dot" aria-hidden="true"></i></div>
     </section>
     <section class="pane" id="p-pattern" role="tabpanel" hidden>
       <ul class="list" id="patterns"></ul>
@@ -87,7 +92,7 @@
         <label class="field">パスワードを付ける<input type="checkbox" id="use-pass"></label>
         <label class="field" id="pass-row" hidden>パスワード<input type="text" id="pass" maxlength="64" placeholder="4文字以上" autocomplete="off" spellcheck="false"></label>
         </div>
-        <p class="warn" id="edit-warn" hidden>相手が作った自動化は、共有を終えてもこのPCに残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
+        <p class="warn" id="edit-warn" hidden>相手が作った自動化は、共有を終えてもこの端末に残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
         <p class="hint">リズムには強さの上限が効きません。複数人のときは、最後の操作が優先されます。</p>
         <p class="warn" id="s-error" role="alert" hidden></p>
         <div class="row" id="share-row"><button class="btn main" id="share">URLを作る</button></div>
@@ -114,7 +119,7 @@
         <label class="field">追加した機器と自動化の実行も許可する<input type="checkbox" id="auto-now"></label>
         <label class="field" id="edit-now-row" hidden>自動化の編集とAPIの割り当ても許可する<input type="checkbox" id="edit-now"></label>
         </div>
-        <p class="warn" id="edit-now-warn" hidden>相手が作った自動化は、共有を終えてもこのPCに残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
+        <p class="warn" id="edit-now-warn" hidden>相手が作った自動化は、共有を終えてもこの端末に残ります。それをあなたやAPIが実行するときは、相手の強さの上限は効きません。</p>
         <p class="hint" id="s-rule" style="margin-bottom:12px"></p>
         <span class="link" id="s-url"></span>
         <div class="row"><button class="btn main" id="copy">URLをコピー</button></div>
@@ -237,7 +242,7 @@
             <li>空気でふくらむ機種は、止めるまでふくらみ続けることがあります。</li>
             <li>相手の通信が切れても、変えた時間だけ動き続けます。</li>
             <li>停止ロックの時間を延ばすと、そのあいだ自分で止める方法は玩具本体の電源だけです。</li>
-            <li>値はこのPCに保存され、次に起動したときも有効です。終了すると、すべて初期値に戻ります。</li>
+            <li>値はこの端末に保存され、次に起動したときも有効です。終了すると、すべて初期値に戻ります。</li>
             <li data-t><b>痛み、しびれ、冷たさ、熱さを感じたら、すぐに止めて外してください。</b></li>
           </ul>
           <p>理解したうえで使う場合は、下のボタンを5秒間押し続けてください。</p>
