@@ -2,8 +2,12 @@
 
 **HapticDeck** is the new name of LoveSpouse Controller. Close the old version and open `HDVC-release-V3.exe`: settings and patterns carry over.
 
+**New in 3.2.1**
+- **Android**: the tabs now fit on one row on a phone, and the screen lays out at the right size
+- **Stroke pad** (Android): clearer to read — a guide arrow at rest, and a level line that follows your finger
+
 **New in 3.2**
-- **Android app**: HapticDeck now runs on an Android phone (Android 7 and later). Install `HapticDeck-3.2.0.apk` — sideload it; it is debug-signed and not from a store. Bluetooth, the shared controls, automation and VRChat work as on the PC, and the app has its own icon
+- **Android app**: HapticDeck now runs on an Android phone (Android 7 and later). Install `HapticDeck-3.2.1.apk` — sideload it; it is debug-signed and not from a store. Bluetooth, the shared controls, automation and VRChat work as on the PC, and the app has its own icon
 - **Stroke pad** (Android): a new "Pad" tab you stroke with a finger — higher is stronger, lift your finger to stop
 - **SOHIMI** toys are supported
 - On a phone the wording no longer says "PC"
@@ -29,12 +33,12 @@ Love Spouse toys work as before.
 | File | For |
 | --- | --- |
 | `HDVC-release-V3.exe` | The app (about 1.4 MB, Windows 10 / 11). Just open it |
-| `HapticDeck-3.2.0.apk` | The Android app (Android 7 and later). Sideload it |
-| `DamageBuzz-3.2.0-fabric.jar` | Fabric 1.14 and later |
-| `DamageBuzz-3.2.0-neoforge.jar` | NeoForge 1.20.5 and later |
-| `DamageBuzz-3.2.0-forge.jar` | Forge 1.16.5 and later |
-| `DamageBuzz-3.2.0-forge-1.12.2.jar` | Forge 1.12.2 |
-| `DamageCurl-3.2.0.jar` | Server plugin, Spigot / Paper 1.8.8 and later |
+| `HapticDeck-3.2.1.apk` | The Android app (Android 7 and later). Sideload it |
+| `DamageBuzz-3.2.1-fabric.jar` | Fabric 1.14 and later |
+| `DamageBuzz-3.2.1-neoforge.jar` | NeoForge 1.20.5 and later |
+| `DamageBuzz-3.2.1-forge.jar` | Forge 1.16.5 and later |
+| `DamageBuzz-3.2.1-forge-1.12.2.jar` | Forge 1.12.2 |
+| `DamageCurl-3.2.1.jar` | Server plugin, Spigot / Paper 1.8.8 and later |
 
 **Not tested yet:** real toys, real VRChat, and taking real damage in a Minecraft world. Start with a low strength, and check how a stroker moves before putting it on. The 3.1 mods passed automated tests but were not launched in the game again.
 
@@ -46,8 +50,12 @@ Unofficial software for adults aged 18 or over. The exe is not code-signed, so W
 
 LoveSpouse Controllerは、**HapticDeck**に名前が変わりました。前の版を終了して`HDVC-release-V3.exe`を開くと、設定とパターンはそのまま引き継がれます。
 
+**3.2.1の変更点**
+- **Android**：スマホでタブが1行に収まり、画面の表示サイズが正しくなりました
+- **なでパッド**（Android）：分かりやすく改善（待機時の矢印と、指に追従するレベル線）
+
 **3.2の変更点**
-- **Androidアプリ**：HapticDeckがAndroidスマホ（Android 7以降）でも動くようになりました。`HapticDeck-3.2.0.apk`を入れてください（ストア外のため手動インストール、デバッグ署名です）。Bluetooth、共有操作、自動化、VRChatはPC版と同じように使え、アプリのアイコンも付きました
+- **Androidアプリ**：HapticDeckがAndroidスマホ（Android 7以降）でも動くようになりました。`HapticDeck-3.2.1.apk`を入れてください（ストア外のため手動インストール、デバッグ署名です）。Bluetooth、共有操作、自動化、VRChatはPC版と同じように使え、アプリのアイコンも付きました
 - **なでパッド**（Android）：指でなでて操作する「パッド」タブを追加。上ほど強く、指を離すと止まります
 - **SOHIMI**の玩具に対応しました
 - スマホでは表記が「PC」ではなくなりました

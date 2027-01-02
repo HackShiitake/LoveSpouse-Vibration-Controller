@@ -19,10 +19,10 @@ Instala un solo jar, el de tu cargador. No hacen falta otros mods, ni siquiera F
 
 | Archivo | Versiones | Probado al iniciar en |
 | --- | --- | --- |
-| `DamageBuzz-3.2.0-fabric.jar` | 1.14 y posteriores | 26.1.2 |
-| `DamageBuzz-3.2.0-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
-| `DamageBuzz-3.2.0-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
-| `DamageBuzz-3.2.0-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
+| `DamageBuzz-3.2.1-fabric.jar` | 1.14 y posteriores | 26.1.2 |
+| `DamageBuzz-3.2.1-neoforge.jar` | 1.20.5 y posteriores | 1.21.1, 26.3 |
+| `DamageBuzz-3.2.1-forge.jar` | 1.16.5 y posteriores | 1.16.5, 1.20.1, 26.3 |
+| `DamageBuzz-3.2.1-forge-1.12.2.jar` | 1.12.2 | 1.12.2 |
 
 Si HapticDeck no está abierto, se inicia sin ventana y se cierra con el juego (solo Windows). Si abres antes la ventana de HapticDeck, se usará esa.
 
