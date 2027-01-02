@@ -35,7 +35,7 @@ namespace HapticDeck
         readonly object _gate = new object();
         IDriver _now;
         public SwitchDriver(IDriver loveSpouse) { _home = _now = loveSpouse; }
-        public bool Real => _home is BluetoothDriver;
+        public bool Real => _home is IRealDriver;
         /// <param name="driver">null for Love Spouse</param>
         public void Use(IDriver driver)
         {
@@ -314,7 +314,7 @@ namespace HapticDeck
     public sealed class SimulatedRadio : IRadio
     {
         static readonly string[] Names = { "J-Viball", "J-RoseLin", "J-NewModel", "LVS-B11", "LVS-BA01", "LVS-CE01", "LVS-XX01",
-            "Onyx+", "LOOB", "CycSA", "PowerBlow", "ERICA", "SX765B|SVA2:331", "SD020C|SVA2:20", "Chorus Pro", "MV Poco", "SF Toy|SF:10066", "OhMiBod Foxy", "Eidolon", "47L121000", "Linx 01", "D-LAB ESTIM01", "47L127000", "47L129000", "47L120300", "47L124000", "47L128000" };
+            "Onyx+", "LOOB", "CycSA", "PowerBlow", "ERICA", "SX765B|SVA2:331", "SD020C|SVA2:20", "Chorus Pro", "MV Poco", "SF Toy|SF:10066", "OhMiBod Foxy", "Eidolon", "47L121000", "Linx 01", "D-LAB ESTIM01", "47L127000", "47L129000", "47L120300", "47L124000", "47L128000", "WB-KGL", "XY-2502", "EJX-Viba1" };
 
         public void Scan(Action<Found> found)
         {

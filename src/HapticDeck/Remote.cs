@@ -242,7 +242,7 @@ namespace HapticDeck
                     if (AllowModes && mode >= 1 && mode <= Protocol.ModeCount) engine.SetMode(mode, Source);
                     break;
                 case "part":
-                    if (hub?.Model?.Find(q.Str("id") ?? "") is Func f && MayUse(hub, f)) hub.Set(f.Id, q.Int("v"), Source, Cap);
+                    if (hub?.Full?.Find(q.Str("id") ?? "") is Func f && MayUse(hub, f)) hub.Set(f.Id, q.Int("v"), Source, Cap);
                     break;
                 case "pattern":
                     var p = Usable().FirstOrDefault(x => x.Key == q.Str("v"));

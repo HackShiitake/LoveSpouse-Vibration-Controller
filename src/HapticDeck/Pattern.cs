@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using System.Web.Script.Serialization;
 
 namespace HapticDeck
 {
@@ -78,7 +77,7 @@ namespace HapticDeck
                     first = false;
                     try
                     {
-                        var h = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(line);
+                        var h = Json.Read(line);
                         if (h.TryGetValue("name", out var n) && n is string ns && ns.Length > 0) p.Name = ns;
                         if (h.TryGetValue("author", out var a) && a is string s) p.Author = s;
                     }

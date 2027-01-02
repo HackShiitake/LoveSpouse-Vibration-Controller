@@ -144,6 +144,7 @@ The app still starts in Love Spouse mode. On the Toy tab press “Search” and 
 - PowerBlow repeats suction and release. Stopping lets the air back in
 - **Electric stimulation stays off until you read the warning and hold the button for 5 seconds**, for every connection. It can only be unlocked in the window, not by `--headless`, the API or guests. Then raise the channels from 0; the strength slider and patterns shape the output. The Linx may keep going if the connection drops: turn it off
 - Not supported: toys controlled only over Wi-Fi or the maker’s server, Enjox, and the first-generation Kiiroo models
+- Love Spouse toys can also use heating, voice, intensity steps and electric stimulation or tapping if the model has them (“Toy” tab). Models that need a Bluetooth connection show up when you search. Encrypted models that need an account in the official app are not supported
 - Strength, patterns, rhythms, the share link and the HTTP API all work for vibration
 - Rhythms imitate Love Spouse. **They may feel different depending on the model**
 - Suction, squeezing, thrusting, rotation, heating, lights and so on need “Use functions other than vibration”. A toy without vibration does not move until it is on

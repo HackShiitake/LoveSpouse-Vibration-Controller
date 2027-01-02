@@ -9,7 +9,7 @@ using static HapticDeck.Lang;
 
 namespace HapticDeck
 {
-    public sealed class BluetoothDriver : IDriver
+    public sealed class BluetoothDriver : IRealDriver
     {
         BluetoothLEAdvertisementPublisher _current;
 
@@ -40,7 +40,7 @@ namespace HapticDeck
             Clear();
             var publisher = new BluetoothLEAdvertisementPublisher();
             publisher.Advertisement.ManufacturerData.Add(
-                new BluetoothLEManufacturerData(Protocol.CompanyId, Protocol.Frame(command).AsBuffer()));
+                new BluetoothLEManufacturerData(Protocol.CompanyId, Protocol.Broadcast(command).AsBuffer()));
 
             var error = BluetoothError.Success;
             using (var settled = new ManualResetEventSlim())

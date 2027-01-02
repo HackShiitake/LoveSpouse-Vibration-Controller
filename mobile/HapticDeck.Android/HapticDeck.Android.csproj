@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>HapticDeck</RootNamespace>
+    <AssemblyName>HapticDeck</AssemblyName>
+    <ApplicationId>com.hapticdeck</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>3.1.2</ApplicationDisplayVersion>
+    <!-- Put the .NET assemblies inside the APK so a hand-installed build runs (no IDE "fast deployment"). -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <!-- Reflection reads embedded resources and JSON, so leave the code whole. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <AndroidEnableMultiDex>true</AndroidEnableMultiDex>
+  </PropertyGroup>
+
+  <!-- The platform-agnostic engine, protocols, automation and web server are shared with the Windows app. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\HapticDeck\*.cs"
+             Exclude="..\..\src\HapticDeck\Backdrop.cs;..\..\src\HapticDeck\Bluetooth.cs;..\..\src\HapticDeck\Gatt.cs;..\..\src\HapticDeck\MainForm.cs;..\..\src\HapticDeck\Program.cs;..\..\src\HapticDeck\SystemCheck.cs"
+             LinkBase="Shared" />
+  </ItemGroup>
+
+  <!-- The same web UI, toy tables and patterns, under the same resource names Assets.Read expects. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\src\HapticDeck\web\*" LogicalName="web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="web/licenses.txt" />
+    <EmbeddedResource Include="..\..\src\HapticDeck\toys\*.txt" LogicalName="toys/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\pattern\*.vibepattern" LogicalName="pattern/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

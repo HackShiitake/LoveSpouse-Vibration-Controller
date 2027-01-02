@@ -59,7 +59,7 @@ namespace HapticDeck
             var b = new List<byte>(); Add(b, path);
             if (value is bool t) Add(b, t ? ",T" : ",F");
             else if (value is string s) { Add(b, ",s"); Add(b, s); }
-            else { Add(b, ",f"); b.AddRange(BitConverter.GetBytes(Convert.ToSingle(value)).Reverse()); }
+            else { Add(b, ",f"); var fb = BitConverter.GetBytes(Convert.ToSingle(value)); Array.Reverse(fb); b.AddRange(fb); } // OSC floats are big-endian
             return b.ToArray();
         }
     }

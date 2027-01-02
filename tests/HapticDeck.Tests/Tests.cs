@@ -64,6 +64,41 @@ public class ProtocolTests
         Assert.Equal("D5964C", Tail(Protocol.ChannelStop(1)));
         Assert.Equal("A5113F", Tail(Protocol.ChannelStop(2)));
     }
+
+    // The broadcast the toy actually reacts to: three leading zero bytes, then the frame. These are the exact
+    // manufacturer-data bytes the proven ReleaseV1.1 build transmitted (its level 1 = 0x11, stop = 0x00).
+    [Fact]
+    public void BroadcastCarriesTheV11Lead()
+    {
+        string Hex(byte[] b) => BitConverter.ToString(b).Replace("-", "");
+        Assert.Equal("0000006DB643CE97FE427CE5157D", Hex(Protocol.Broadcast(0)));               // stop
+        Assert.Equal("0000006DB643CE97FE427CF41D7C", Hex(Protocol.Broadcast(Protocol.LevelCode(1)))); // weakest
+        Assert.Equal("0000006DB643CE97FE427CC5175C", Hex(Protocol.Broadcast(Protocol.LevelCode(10)))); // strongest
+        Assert.Equal(Protocol.Frame(0x11), Protocol.Broadcast(0x11).Skip(3));                   // lead, then the frame
+    }
+}
+
+public class SohimiTests
+{
+    static string Hex(byte[] b) => BitConverter.ToString(b).Replace("-", "");
+    static IReadOnlyDictionary<string, int> D(params (string, int)[] kv) => kv.ToDictionary(x => x.Item1, x => x.Item2);
+
+    [Fact]
+    public void SpeaksTheA0Family()
+    {
+        var m = (SohimiModel)ToyModel.For(Brand.Sohimi, "cherlyTouch", new[] { "suck" });
+        var none = D();
+        // Vibration: A0 01 00 00 <level> 80 to move, A0 01 00 00 00 00 to stop.
+        Assert.Equal("A00100000580", Hex(m.Encode(D(("v", 5)), none, false).Single()));
+        Assert.Equal("A00100000A80", Hex(m.Encode(D(("v", 10)), none, false).Single()));
+        Assert.Equal("A00100000000", Hex(m.Encode(D(("v", 0)), D(("v", 5)), false).Single()));
+        // Suction: A0 07 <level> 00 03 00, the same frame stops it with level 0.
+        Assert.Equal("A00705000300", Hex(m.Encode(D(("suck", 5)), none, false).Single(b => b[1] == 0x07)));
+        Assert.Equal("A00700000300", Hex(m.Encode(D(("suck", 0)), D(("suck", 5)), false).Single(b => b[1] == 0x07)));
+        // Battery: last byte of an A0 00 … notify reply.
+        Assert.Equal(77, m.ReadBattery(new byte[] { 0xA0, 0x00, 0x01, 77 }));
+        Assert.Null(m.ReadBattery(new byte[] { 0xA0, 0x03, 0x00, 50 }));
+    }
 }
 
 public class PatternTests

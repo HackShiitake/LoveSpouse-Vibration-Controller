@@ -86,7 +86,7 @@ namespace HapticDeck
         {
             var output = new SwitchDriver(new NoToyDriver());
             var engine = new Engine(output);
-            var unit = new Unit { Id = f.Address.ToString(), Found = f, Engine = engine, Hub = new ToyHub(engine, output, new Quiet(_radio), _toysFile) };
+            var unit = new Unit { Id = f.Address.ToString(), Found = f, Engine = engine, Hub = new ToyHub(engine, output, new Quiet(_radio), _toysFile, home: false) };
             engine.SetLimit(_limit);
             engine.Stopped += () => Stopped?.Invoke(unit.Id);
             engine.Changed += Raise; unit.Hub.Changed += Raise;

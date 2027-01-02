@@ -10,21 +10,6 @@ using Windows.Devices.Radios;
 
 namespace HapticDeck
 {
-    /// <summary>Whether the user has accepted the disclaimer. Raise the number when its meaning changes.</summary>
-    public static class Consent
-    {
-        static string Saved => Path.Combine(Assets.DataDir, "agreed-1");
-        static volatile bool _given = File.Exists(Saved);
-        public static bool Given => _given;
-
-        public static void Give()
-        {
-            _given = true;
-            try { Directory.CreateDirectory(Assets.DataDir); File.WriteAllText(Saved, ""); }
-            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Log.Warn(e.Message); }
-        }
-    }
-
     /// <summary>Checks whether this PC can drive a toy. Texts are i18n keys; the page translates them.</summary>
     public sealed class SystemCheck
     {

@@ -372,7 +372,7 @@ namespace HapticDeck
         void Part(Run run, string id, string function, int v)
         {
             var d = Target(id);
-            var f = d.hub.Model?.Find(function ?? "");
+            var f = d.hub.Full?.Find(function ?? "");
             if (f == null || f.Id == "off") throw new Trouble(T("「{name}」には、選んだ機能がありません", "name", d.name));
             Allow(run.Guest?.MayUse(d.hub, f));
             if (!d.hub.Set(f.Id, v, Source + run.Id, Cap(run))) throw new Trouble(T("「{name}」の「{part}」は、まだ許可されていません。「玩具」タブで確認してください", "name", d.name).Replace("{part}", T(f.Label)));

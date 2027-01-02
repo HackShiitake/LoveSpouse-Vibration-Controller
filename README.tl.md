@@ -144,6 +144,7 @@ Love Spouse mode pa rin ang app sa pagbukas. Sa tab na “Laruan”, pindutin an
 - Paulit-ulit na humihigop at bumibitaw ang PowerBlow. Pinapapasok nito ang hangin kapag itinigil
 - **Nakapatay ang electric stimulation hangga’t hindi mo nababasa ang babala at napipindot nang 5 segundo ang button**, sa bawat koneksyon. Sa window lang ito maa-unlock, hindi sa `--headless`, API o mga bisita. Pagkatapos, itaas ang mga channel mula 0; ang slider ng lakas at mga pattern ang humuhubog sa output. Maaaring tuloy pa rin ang Linx kapag naputol ang koneksyon: patayin ito
 - Hindi suportado: mga laruang sa Wi-Fi o server lang ng gumawa gumagana, Enjox, at unang henerasyon ng Kiiroo
+- Magagamit din sa mga laruang Love Spouse ang pagpapainit, boses, antas ng lakas, at kuryenteng pampasigla o pagtapik kung mayroon nito ang modelo (tab ng laruan). Lalabas sa paghahanap ang mga modelong kailangang ikonekta sa Bluetooth. Hindi suportado ang mga naka-encrypt na modelong nangangailangan ng account sa opisyal na app
 - Gumagana sa vibration ang lakas, mga pattern, mga ritmo, share link at HTTP API
 - Ginagaya ng mga ritmo ang Love Spouse. **Maaaring iba ang galaw depende sa modelo**
 - Kailangan ang “Gamitin ang mga function bukod sa vibration” para sa paghigop, pagpisil, pag-ulos, pag-ikot, pagpapainit, ilaw at iba pa. Hindi gagalaw ang laruang walang vibration hangga’t hindi ito nakabukas

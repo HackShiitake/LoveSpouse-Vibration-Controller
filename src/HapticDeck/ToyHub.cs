@@ -18,6 +18,7 @@ namespace HapticDeck
         const int ReconnectMs = 3000, ScanMs = 30000;
 
         readonly Engine _engine; readonly SwitchDriver _switch; readonly IRadio _radio; readonly string _file;
+        readonly LoveSpouseModel _home;
         readonly object _gate = new object(), _busy = new object(); // _busy: one change of toy at a time
         readonly Dictionary<string, int> _presses = new Dictionary<string, int>();
         readonly Dictionary<ulong, Found> _found = new Dictionary<ulong, Found>();
@@ -29,8 +30,10 @@ namespace HapticDeck
         public event Action Changed;
 
         /// <param name="file">Where functions added by hand are remembered; null to forget them.</param>
-        public ToyHub(Engine engine, SwitchDriver driver, IRadio radio, string file = null)
+        /// <param name="home">Whether Love Spouse toys are in use while nothing is connected.</param>
+        public ToyHub(Engine engine, SwitchDriver driver, IRadio radio, string file = null, bool home = true)
         {
+            if (home) _home = new LoveSpouseModel();
             _engine = engine; _switch = driver; _radio = radio; _file = file;
             _engine.Changed += WakeDriver;
             Safety.Changed += OnSafety;
@@ -50,6 +53,8 @@ namespace HapticDeck
         public bool Usable { get { lock (_gate) return _phase == "ready" || _phase == "off"; } }
 
         public ToyModel Model { get { lock (_gate) return _phase == "ready" ? _driver?.Model : null; } }
+        /// <summary>Like <see cref="Model"/>, but while nothing is connected it describes Love Spouse toys.</summary>
+        public ToyModel Full { get { lock (_gate) return _phase == "off" ? _home : Model; } }
         /// <summary>The user confirmed that functions other than vibration may be used.</summary>
         public bool Extras { get { lock (_gate) return _extras; } }
 
@@ -142,7 +147,7 @@ namespace HapticDeck
                 try { Open(toy, turn); return true; }
                 catch (Exception e)
                 {
-                    lock (_gate) { if (_turn == turn) { _phase = "off"; _toy = null; _message = Reason(e); } }
+                    lock (_gate) { if (_turn == turn) { _phase = "off"; _toy = null; _extras = false; _message = Reason(e); } }
                     _switch.Use(null);
                     Raise();
                     return false;
@@ -226,7 +231,7 @@ namespace HapticDeck
                 _phase = "lost"; toy = _toy; turn = _turn;
             }
             _engine.Stop(); // nothing may start by itself when the toy comes back
-            DropElectric(driver);
+            DropElectric(driver.Model);
             Raise();
             Task.Run(() =>
             {
@@ -249,30 +254,30 @@ namespace HapticDeck
 
         // ---- electric stimulation ----
 
-        void DropElectric(ToyDriver driver) { foreach (var f in driver.Model.Funcs.Where(f => f.Electric)) _engine.DropPart(f.Id); }
+        void DropElectric(ToyModel model) { foreach (var f in model.Funcs.Where(f => f.Electric)) _engine.DropPart(f.Id); }
 
         /// <summary>Both unlocking and locking start from 0. Unlocking waits until whatever was running has really stopped.</summary>
         public void SetElectric(bool on)
         {
-            ToyDriver driver; int mine;
-            lock (_gate) { mine = ++_unlock; driver = _phase == "ready" ? _driver : null; if (!on || driver == null) _electric = false; }
-            if (driver == null || driver.Model.Funcs.All(f => !f.Electric)) return;
-            DropElectric(driver);
+            ToyDriver driver; ToyModel model; int mine;
+            lock (_gate) { mine = ++_unlock; driver = _phase == "ready" ? _driver : null; model = Full; if (!on || model == null) _electric = false; }
+            if (model == null || model.Funcs.All(f => !f.Electric)) return;
+            DropElectric(model);
             if (on)
             {
-                if (driver.Model.Funcs.Any(f => f.Electric && f.Main))
+                if (model.Funcs.Any(f => f.Electric && f.Main))
                 {
                     _engine.Stop();
                     if (!_engine.WaitIdle(4000)) { Log.Warn("electric stimulation stays locked: still busy"); Raise(); return; }
                 }
                 lock (_gate)
                 {
-                    if (_unlock != mine || _driver != driver || _phase != "ready") return; // locked again, or another toy, in the meantime
+                    if (_unlock != mine || _driver != driver || Full == null) return; // locked again, or another toy, in the meantime
                     _electric = true;
                 }
                 Log.Warn("electric stimulation unlocked");
             }
-            driver.Wake();
+            driver?.Wake();
             Raise();
         }
 
@@ -302,10 +307,10 @@ namespace HapticDeck
 
         public void SetExtras(bool on)
         {
-            ToyDriver driver;
-            lock (_gate) { if (_driver == null) { if (!on) _extras = false; return; } _extras = on; driver = _driver; }
-            driver.Wake();
-            if (!on) foreach (var f in driver.Model.Funcs.Where(f => !f.Vibe && !f.Setting && !f.Electric)) _engine.DropPart(f.Id);
+            ToyDriver driver; ToyModel model;
+            lock (_gate) { driver = _driver; model = driver?.Model ?? Full; if (model == null) { if (!on) _extras = false; return; } _extras = on; }
+            driver?.Wake();
+            if (!on) foreach (var f in model.Funcs.Where(f => !f.Vibe && !f.Setting && !f.Electric)) _engine.DropPart(f.Id);
             Raise();
         }
 
@@ -317,7 +322,7 @@ namespace HapticDeck
             lock (_gate)
             {
                 driver = _phase == "ready" ? _driver : null;
-                f = driver?.Model.Find(id);
+                f = Full?.Find(id);
                 if (f == null || (f.Electric ? !_electric : !f.Vibe && !_extras)) return false;
                 if (f.Electric && f.Setting && source != "local") return false; // how strong it can get is for the person wearing it
             }
@@ -394,7 +399,7 @@ namespace HapticDeck
 
         public object[] Describe(Func<Func, bool> allowed)
         {
-            var model = Model;
+            var model = Full;
             if (model == null) return new object[0];
             var parts = _engine.Parts;
             return model.Funcs.Where(allowed).Select(f => (object)new

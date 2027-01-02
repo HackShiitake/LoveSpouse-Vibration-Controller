@@ -11,7 +11,7 @@ const END = {
 };
 let patterns = [], scope, level, live = false, next = null, busy = false, misses = 0, modes, pick, sentAt = 0, seq = 0, parts;
 /** The device the big slider, rhythms and patterns are for. */
-let which = 'main', auto, rev = '', may = false;
+let which = 'main', auto, rev = '', may = false, last = null;
 let jobs = []; // about programs: each one counts, in order
 const moves = new Map(); // newest value of each single function that is still to be sent
 
@@ -109,7 +109,9 @@ function automate(s, q) {
 function move(id, v) { if (next?.a === 'stop') return; seq++; moves.set(id, { id, v, d: which }); pump(); }
 
 function show(s) {
-  if (s.patterns) { patterns = s.patterns; fillPatterns($('patterns'), patterns, v => send('pattern', v)); }
+  last = s;
+  // Press an active pattern again to stop it.
+  if (s.patterns) { patterns = s.patterns; fillPatterns($('patterns'), patterns, v => last && last.pattern === v ? stop() : send('pattern', v)); }
   if (modes !== s.modes) {
     // The host can allow or forbid rhythms at any time.
     if (modes !== undefined && !s.patterns) next ??= { a: 'list' };
@@ -141,7 +143,7 @@ $('join').onclick = async () => {
     if (!scope) {
       scope = new Scope($('scope'));
       level = new Level($('level'), v => send('level', v));
-      fillPads($('pads'), v => send('mode', v));
+      fillPads($('pads'), v => last && last.kind === 'mode' && !last.pattern && last.value === v ? stop() : send('mode', v));
       $('t-mode').hidden = !s.modes;
       parts = new Parts($('parts'), move);
       pick = tabs($('tabs'));

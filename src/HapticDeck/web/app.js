@@ -13,7 +13,8 @@ const own = (a, rest) => send(a, { ...rest, d: which });
 
 const pick = tabs($('tabs'));
 for (const id of ['lang', 'lang-first']) languageMenu($(id), v => send('lang', { v }));
-fillPads($('pads'), v => send('mode', { v }));
+// Press an active rhythm again to stop it.
+fillPads($('pads'), v => last && last.kind === 'mode' && !last.pattern && last.value === v ? stop() : send('mode', { v }));
 for (const id of ['limit', 'cap', 'cap-now']) for (let n = 1; n <= 10; n++) $(id).add(new Option(n, n));
 $('limit').value = 10; $('cap').value = 7;
 for (let n = 1; n <= 10; n++) $('guests').add(new Option(t('{n}人', { n }), n));
@@ -98,7 +99,10 @@ function hold(b, done) {
     timer = setInterval(tick, 50); tick();
   };
   b.onpointerdown = e => { if (e.button === 0) begin(); };
-  for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur', 'contextmenu']) b.addEventListener(e, end);
+  // Android WebView fires its long-press gesture (contextmenu + pointercancel) ~0.5s in, which would abort the hold; suppress it.
+  b.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  b.oncontextmenu = e => { e.preventDefault(); };
+  for (const e of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) b.addEventListener(e, end);
   b.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); begin(); } else end(); };
   b.onkeyup = end;
   addEventListener('blur', end);
@@ -288,8 +292,9 @@ function toy(y, unit) {
     $('y-found').replaceChildren(...y.found.map(f => row(f.name, f.brand, () => send('connect', { v: f.id }))));
     $('y-found').parentElement.hidden = !y.found.length;
   }
-  $('y-on').hidden = !ready;
-  if (!ready) { $('y-ask').hidden = $('e-ask').hidden = true; return; }
+  const home = !other && !unit; // never connected, and never says what it has
+  $('y-on').hidden = !ready && !home; $('y-home').hidden = !home;
+  if (!ready && !home) { $('y-ask').hidden = $('e-ask').hidden = true; return; }
   $('extras').checked = y.extras; $('extras').closest('.group').hidden = y.parts.every(p => p.vibe || p.electric);
   $('y-parts').hidden = !parts.show(y.parts, p => p.electric ? y.electric : p.vibe || y.extras);
   const numbered = !y.serial || y.serial === 'ok';
@@ -391,7 +396,8 @@ chrome.webview.addEventListener('message', ({ data }) => {
   else if (data.type === 'check') showCheck(data.items);
   else if (data.type === 'patterns') {
     patterns = data.list; $('empty').hidden = patterns.length > 0;
-    fillPatterns($('patterns'), patterns, v => send('pattern', { v }));
+    // Press an active pattern again to stop it.
+    fillPatterns($('patterns'), patterns, v => last && last.pattern === v ? stop() : send('pattern', { v }));
   } else if (data.type === 'copied') {
     $('copy').textContent = data.ok ? t('コピーしました') : t('コピーできませんでした。上のURLを選択してください');
     setTimeout(() => { $('copy').textContent = t('URLをコピー'); }, 2000);

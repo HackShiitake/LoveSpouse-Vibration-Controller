@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace HapticDeck
 {
-    public enum Brand { LoveSpouse, Joyhub, Lovense, Kiiroo, Loob, Handy, TCode, Melody, Vorze, OhMiBod, WeVibe, MagicMotion, MysteryVibe, Satisfyer, Svakom, Coyote, Linx, DgLab, Sensor }
+    public enum Brand { LoveSpouse, Joyhub, Lovense, Kiiroo, Loob, Handy, TCode, Melody, Vorze, OhMiBod, WeVibe, MagicMotion, MysteryVibe, Satisfyer, Svakom, Coyote, Linx, DgLab, Sensor, LoveSpouseLink, Sohimi }
 
     /// <summary>One thing a connected toy can do. Values run from 0 to <see cref="Max"/>.</summary>
     public sealed class Func
@@ -109,8 +109,8 @@ namespace HapticDeck
         {
             switch (b)
             {
-                case Brand.LoveSpouse: return "Love Spouse"; case Brand.Loob: return "LOOB"; case Brand.Handy: return "The Handy"; case Brand.TCode: return "T-code";
-                case Brand.WeVibe: return "We-Vibe"; case Brand.MagicMotion: return "Magic Motion"; case Brand.Coyote: case Brand.DgLab: case Brand.Sensor: return "DG-Lab"; case Brand.Linx: return "ElectraStim"; default: return b.ToString();
+                case Brand.LoveSpouse: case Brand.LoveSpouseLink: return "Love Spouse"; case Brand.Loob: return "LOOB"; case Brand.Handy: return "The Handy"; case Brand.TCode: return "T-code";
+                case Brand.WeVibe: return "We-Vibe"; case Brand.MagicMotion: return "Magic Motion"; case Brand.Coyote: case Brand.DgLab: case Brand.Sensor: return "DG-Lab"; case Brand.Linx: return "ElectraStim"; case Brand.Sohimi: return "SOHIMI"; default: return b.ToString();
             }
         }
 
@@ -136,7 +136,7 @@ namespace HapticDeck
         }
 
         public static ToyModel For(Brand brand, string name, IEnumerable<string> added = null) =>
-            brand == Brand.Joyhub ? new JoyhubModel(name, added) : brand == Brand.Lovense ? new LovenseModel(name, added) : brand == Brand.Coyote || brand == Brand.Linx ? new ShockModel(brand, name) : brand == Brand.DgLab ? new DgLabModel(name) : brand == Brand.Sensor ? new SensorModel(name) : (ToyModel)new TableModel(brand, name, added);
+            brand == Brand.Joyhub ? new JoyhubModel(name, added) : brand == Brand.Lovense ? new LovenseModel(name, added) : brand == Brand.Coyote || brand == Brand.Linx ? new ShockModel(brand, name) : brand == Brand.DgLab ? new DgLabModel(name) : brand == Brand.Sensor ? new SensorModel(name) : brand == Brand.Sohimi ? new SohimiModel(name, added) : (ToyModel)new TableModel(brand, name, added);
     }
 
     public sealed class JoyhubModel : ToyModel
@@ -324,9 +324,17 @@ namespace HapticDeck
             Finish(list.TrimStart('=').Split(' ').Select(Make), added);
         }
 
+        static readonly Dictionary<string, string> Odd = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["C15"] = "CA", ["Mission"] = "CA", ["B12"] = "BA", ["Max"] = "B", ["Gush"] = "ED", ["Edge"] = "P", ["Hush"] = "Z", ["Calor"] = "T", ["Nora"] = "A",
+        };
+
         public static string Symbol(string type, out int version)
         {
             version = 0;
+            // Some newer names carry a number, or the product's own name, in place of the model letters.
+            var odd = Regex.Match(type ?? "", "^LVS-(C15|B12|Mission|Max|Gush|Edge|Hush|Calor|Nora)", RegexOptions.IgnoreCase);
+            if (odd.Success && Odd.TryGetValue(odd.Groups[1].Value, out var letters)) return letters;
             var m = Regex.Match(type ?? "", @"^(?:(?:LVS|LOVE)-)?([A-Za-z]{1,8})[:-]?(\d{1,6})?");
             if (!m.Success) return "";
             int.TryParse(m.Groups[2].Value, out version);

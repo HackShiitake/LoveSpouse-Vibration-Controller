@@ -13,6 +13,9 @@ namespace HapticDeck
         void Clear();
     }
 
+    /// <summary>A driver that really transmits (as against --dry-run): the Windows and Android home drivers both do.</summary>
+    public interface IRealDriver : IDriver { }
+
     public sealed class EngineState
     {
         public Output Output;
@@ -30,14 +33,14 @@ namespace HapticDeck
     /// </summary>
     public sealed class Engine : IDisposable
     {
-        const int BurstMs = 1000, StopMs = 1200, ChannelStopMs = 500, MinGapMs = 40, RetryMs = 1000, StopRetries = 10;
+        const int BurstMs = 1000, StopMs = 1200, ChannelStopMs = 500, MinGapMs = 40, RetryMs = 1000, StopRetries = 10, ExtraMs = 600;
 
-        struct Tx { public byte Code; public int Ms; }
+        struct Tx { public byte Code; public int Ms; public string Extra; }
 
         readonly object _gate = new object();
         readonly IDriver _driver;
         /// <summary>false for --dry-run</summary>
-        public bool Transmits => _driver is BluetoothDriver || _driver is SwitchDriver s && s.Real;
+        public bool Transmits => _driver is IRealDriver || _driver is SwitchDriver s && s.Real;
         readonly Thread _thread;
         readonly Stopwatch _clock = Stopwatch.StartNew();
 
@@ -57,6 +60,10 @@ namespace HapticDeck
         Output _sent; int _sentChannel; long _frameEnds, _lastTx = -MinGapMs; bool _onAir; int _failures;
         readonly bool[] _channelUsed = new bool[3];
         string _error;
+        // Functions of Love Spouse toys besides moving: what was said last, and until when that has to stay on air.
+        const int Unsure = int.MinValue;
+        readonly Dictionary<string, int> _said = new Dictionary<string, int>();
+        string _saying; long _sayEnds; int _unsaid;
 
         /// <summary>Raised on arbitrary threads, never while the engine lock is held.</summary>
         public event Action Changed;
@@ -122,7 +129,7 @@ namespace HapticDeck
             long until = _clock.ElapsedMilliseconds + ms;
             while (_clock.ElapsedMilliseconds < until)
             {
-                lock (_gate) if (!_resend && !_onAir && _plan.Count == 0 && _sent.Kind == OutputKind.Off && _clock.ElapsedMilliseconds - _lastTx > 30) return true;
+                lock (_gate) if (!_resend && !_onAir && _plan.Count == 0 && NextExtra(out _) == null && _sent.Kind == OutputKind.Off && _clock.ElapsedMilliseconds - _lastTx > 30) return true;
                 Thread.Sleep(20);
             }
             return false;
@@ -200,14 +207,36 @@ namespace HapticDeck
             return o.Capped(Math.Min(_cap, _limit));
         }
 
+        /// <summary>The next function besides moving that has to be told something, or null.</summary>
+        string NextExtra(out int value)
+        {
+            foreach (var id in LoveSpouseModel.Ids)
+            {
+                bool set = _parts.TryGetValue(id, out var part), told = _said.TryGetValue(id, out int said);
+                value = set ? part.Value : 0;
+                if (set ? !told || said != value : told && said != 0 && !LoveSpouseModel.IsSetting(id)) return id;
+                if (!set && told && LoveSpouseModel.IsSetting(id)) _said.Remove(id); // it stays as it is, and is news when set again
+            }
+            value = 0;
+            return null;
+        }
+
         void BuildPlan(Output target)
         {
             _plan.Clear();
             _failures = 0;
+            // Only a stop cuts in here. What was being said may not have arrived, so it is said again.
+            if (_saying != null && _clock.ElapsedMilliseconds < _sayEnds) _said[_saying] = Unsure;
+            _saying = null; _sayEnds = 0;
             bool leavingChannel = _sent.Kind == OutputKind.Mode && _sentChannel != 0;
             switch (target.Kind)
             {
                 case OutputKind.Off:
+                    if (!_parts.ContainsKey(LoveSpouseModel.Shock) && _said.TryGetValue(LoveSpouseModel.Shock, out int shock) && shock != 0)
+                    {
+                        Add(LoveSpouseModel.Code(LoveSpouseModel.Shock, 0), ChannelStopMs); // before anything else
+                        _said[LoveSpouseModel.Shock] = 0;
+                    }
                     // A split-channel rhythm has its own stop code; send that one first.
                     for (int c = 1; c <= 2; c++)
                         if (_channelUsed[c]) { Add(Protocol.ChannelStop(c), ChannelStopMs); _channelUsed[c] = false; }
@@ -242,6 +271,7 @@ namespace HapticDeck
                         var target = Resolve(now, out long wake);
                         if (_resend || !target.Equals(_sent))
                         {
+                            if (now < _sayEnds && target.Kind != OutputKind.Off) { Monitor.Wait(_gate, (int)(_sayEnds - now)); continue; }
                             long gap = _lastTx + MinGapMs - now;
                             if (gap > 0 && target.Kind != OutputKind.Off) { Monitor.Wait(_gate, (int)gap); continue; }
                             _resend = false;
@@ -251,6 +281,17 @@ namespace HapticDeck
                         if (now >= _frameEnds)
                         {
                             if (_plan.Count > 0) { tx = _plan.First.Value; _plan.RemoveFirst(); break; }
+                        }
+                        // A strength stays on air, so it makes room for a moment. The toy goes on by itself.
+                        if (_plan.Count == 0 && (now >= _frameEnds || _frameEnds == long.MaxValue) && NextExtra(out int value) is string extra)
+                        {
+                            _said[extra] = value; _saying = extra; _sayEnds = now + ExtraMs;
+                            tx = new Tx { Code = LoveSpouseModel.Code(extra, value), Ms = ExtraMs, Extra = extra };
+                            if (_sent.Kind == OutputKind.Level) Add(Protocol.LevelCode(_sent.Value), -1);
+                            break;
+                        }
+                        if (now >= _frameEnds)
+                        {
                             if (_onAir) break;
                             if (_closing) return;
                         }
@@ -283,7 +324,12 @@ namespace HapticDeck
                 _lastTx = now;
                 _onAir = tx.HasValue && error == null;
                 if (!tx.HasValue) error = _error; // clearing says nothing about send health
-                else if (error == null) { _failures = 0; _frameEnds = tx.Value.Ms < 0 ? long.MaxValue : now + tx.Value.Ms; }
+                else if (error == null) { _failures = 0; if (tx.Value.Extra != null) { _unsaid = 0; _sayEnds = now + ExtraMs; } _frameEnds = tx.Value.Ms < 0 ? long.MaxValue : now + tx.Value.Ms; }
+                else if (tx.Value.Extra != null)
+                {
+                    _frameEnds = now + RetryMs; _sayEnds = 0;
+                    if (++_unsaid < StopRetries) _said[tx.Value.Extra] = Unsure; else _unsaid = 0; // until the next change
+                }
                 else
                 {
                     _frameEnds = now + RetryMs;

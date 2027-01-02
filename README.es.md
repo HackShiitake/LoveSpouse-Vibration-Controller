@@ -144,6 +144,7 @@ La app sigue arrancando en modo Love Spouse. En la pestaña «Juguete», pulsa �
 - PowerBlow alterna succión y liberación. Al parar, deja entrar el aire
 - **La electroestimulación sigue apagada hasta que lees el aviso y mantienes pulsado el botón 5 segundos**, en cada conexión. Solo se desbloquea en la ventana, no con `--headless`, la API ni los invitados. Después, sube los canales desde 0; el control de intensidad y los patrones dan forma a la salida. El Linx puede seguir activo si se corta la conexión: apágalo
 - No compatibles: juguetes que solo funcionan por Wi-Fi o el servidor del fabricante, Enjox y la primera generación de Kiiroo
+- Los juguetes Love Spouse también pueden usar calor, voz, niveles de intensidad y estimulación eléctrica o golpeteo si el modelo los tiene (pestaña del juguete). Los modelos que necesitan conexión Bluetooth aparecen al buscar. No son compatibles los modelos cifrados que requieren una cuenta en la aplicación oficial
 - La intensidad, los patrones, los ritmos, el enlace y la API HTTP funcionan con la vibración
 - Los ritmos imitan a Love Spouse. **Pueden moverse de otra forma según el modelo**
 - Succión, apriete, empuje, rotación, calor, luces, etc. requieren «Usar funciones además de la vibración». Un juguete sin vibración no se mueve hasta activarlo

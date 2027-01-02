@@ -4,7 +4,7 @@
 #   links: service:port0,port1[:battery characteristic@byte][:r = wait for a reply], alternatives separated by a space
 #   functions: id:top, or id:@list for uneven steps. A stroke also gets its two ends and a position.
 #   commands, separated by ";" and sent when one of their functions changed: [port>]bytes[/bytes when all of them are 0]
-#     hex byte, id = its value, id?on or id?on:off, id+n = value+n, id~n = at least n, sel any max nib st all all4 = several motors at once
+#     hex byte, id = its value, id?on or id?on:off, id+n = value+n, id~n = at least n, id=a,b = a for 1 and b from 2 on, sel any max nib st all all4 = several motors at once
 # name;name*|title|id[|functions|commands]
 #
 # The public Buttplug device table is one of the sources.
@@ -221,3 +221,11 @@ SX218A|Tara X|sv|v1:3 v2:3|55 03 00 00 v1 v1?02/55 03 00 00 01 01;55 09 00 00 v2
 Sam Neo|Sam Neo|sam
 @sam2|Svakom|FFE0:FFE1::r|||2000||v:10 s:5|55 03 00 00 v?05 v 00;55 09 00 00 s?01 s 00
 Sam Neo 2;Sam Neo 2 Pro|Sam Neo 2|sam2
+
+# ---- Love Spouse toys that are connected instead of listening to broadcasts
+# A strength and a rhythm end each other, so the strength comes last and wins.
+@lsl|LoveSpouseLink|aaa0:aaa1,aaa3|||||v:10 beat beat2 heat zap voice power|beat+48 00/30 00;beat2+64 00/40 00;v 01/00 00;1>heat 01;heat?25:24 00;zap?27:26 00;voice?29:28 00;power=51,52,53,54,55 00/51 00
+@ipao|LoveSpouseLink|8ac0:8ac1|||||v:@I beat beat2|AA 01 beat beat=3C,50,64/AA 01 00 00;AA 05 beat2 64/AA 05 00 00;AA 01 01 v/AA 01 00 00
+KGL*;WB-*|Love Spouse|lsl
+omysky01|Love Spouse|ipao
+XY-2502|Love Spouse|ipao|v:@I beat e:@I|AA 01 beat beat=3C,50,64/AA 01 00 00;AA 09 01 e/AA 09 00 00;AA 01 01 v/AA 01 00 00

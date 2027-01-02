@@ -117,7 +117,7 @@ namespace HapticDeck
                     var q = command.Split('/');
                     int value = 1;
                     if (q.Length > 3 || q.Length == 3 && (!int.TryParse(q[2], out value) || value < 0)) { Reply(c, 400, new { error = "use /API/part/{id}/{value}" }); return; }
-                    var hub = Hub(target); var part = hub?.Model?.Find(q[1]);
+                    var hub = Hub(target); var part = hub?.Full?.Find(q[1]);
                     if (part == null) { Reply(c, 404, new { error = "the connected toy has no such function, see /API/parts" }); return; }
                     if (q.Length == 2 && !part.Action) { Reply(c, 400, new { error = "use /API/part/{id}/{value}" }); return; }
                     if (!hub.Set(part.Id, value, "api")) { Reply(c, 409, new { error = "functions other than vibration are not allowed yet" }); return; }

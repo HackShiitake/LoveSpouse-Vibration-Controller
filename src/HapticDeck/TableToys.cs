@@ -80,6 +80,7 @@ namespace HapticDeck
             ["B"] = new[] { 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 19, 22, 25 },
             ["W"] = new[] { 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 19, 22, 25, 28 },
             ["C"] = new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 19, 21, 24, 27, 30 },
+            ["I"] = new[] { 0, 16, 21, 27, 32, 38, 44, 49, 55, 60, 66 },
             ["S"] = new[] { 0, 44, 49, 54, 59, 65, 70, 75, 80, 85, 90, 95, 100 }, // Sly does not turn below 44
         };
         const int Fine = 20; // a wider scale is shown in this many steps
@@ -97,7 +98,7 @@ namespace HapticDeck
 
         static readonly Dictionary<string, string> Labels = new Dictionary<string, string>
         {
-            ["v"] = "振動", ["s"] = "吸引", ["t"] = "ピストン", ["o"] = "たたき", ["k"] = "なめる動き", ["b"] = "甘がみ", ["w"] = "首ふり", ["r"] = "回転", ["g"] = "動き",
+            ["v"] = "振動", ["s"] = "吸引", ["t"] = "ピストン", ["o"] = "たたき", ["k"] = "なめる動き", ["b"] = "甘がみ", ["w"] = "首ふり", ["r"] = "回転", ["g"] = "動き", ["e"] = "電気刺激",
         };
 
         Func Make(string spec)
@@ -113,6 +114,11 @@ namespace HapticDeck
                 case "light": return new Func { Id = id, Label = "ライト", Max = 1, Free = true, Setting = true };
                 case "bright": return new Func { Id = id, Label = "ライトの明るさ", Max = 10, Free = true, Setting = true };
                 case "color": return new Func { Id = id, Label = "ライトの色", Max = Colors.Length - 1, Free = true, Setting = true };
+                case "beat": return new Func { Id = id, Label = "本体のリズム", Max = 9, Free = true };
+                case "beat2": return new Func { Id = id, Label = "機能2のリズム（電気刺激の場合あり）", Max = 9, Free = true, Electric = true };
+                case "zap": return new Func { Id = id, Label = "電気刺激・たたき（機種による）", Max = 1, Free = true, Electric = true };
+                case "voice": return new Func { Id = id, Label = "音声", Max = 1, Free = true, Setting = true };
+                case "power": return new Func { Id = id, Label = "強弱の段階", Max = 5, Free = true, Setting = true };
                 case "turn": return new Func { Id = id, Label = "回転の向き", Max = 1, Free = true, Setting = true };
             }
             var s = _scales[id] = p[1][0] == '@' ? new Scale { List = Steps[p[1].Substring(1)] } : new Scale { Top = int.Parse(p[1]) };
@@ -257,12 +263,13 @@ namespace HapticDeck
                 case "colorG": return new[] { (byte)(Colors[Get(now, "color")] >> 8) };
                 case "colorB": return new[] { (byte)Colors[Get(now, "color")] };
             }
-            int i = token.IndexOfAny(new[] { '?', '+', '^', '~' });
+            int i = token.IndexOfAny(new[] { '?', '+', '^', '~', '=' });
             if (i < 0) return new[] { (byte)Named(token) };
             int value = Named(token.Substring(0, i)); string rest = token.Substring(i + 1);
             if (token[i] == '+') return new[] { (byte)(value + int.Parse(rest)) };
             if (token[i] == '^') return new[] { (byte)(value | (Get(now, rest) > 0 ? 0x80 : 0)) };
             if (token[i] == '~') return new[] { (byte)Math.Max(value, Hex(rest)) };
+            if (token[i] == '=') { var list = rest.Split(','); return new[] { value > 0 ? Hex(list[Math.Min(value, list.Length) - 1]) : (byte)0 }; }
             var when = rest.Split(':');
             return new[] { value > 0 ? Hex(when[0]) : when.Length > 1 ? Hex(when[1]) : (byte)0 };
         }

@@ -5,7 +5,8 @@ using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Threading;
-using System.Web.Script.Serialization;
+using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace HapticDeck
 {
@@ -23,12 +24,43 @@ namespace HapticDeck
 
     public static class Json
     {
-        public static string Write(object value) => new JavaScriptSerializer { MaxJsonLength = 32 << 20 }.Serialize(value);
+        // Keep non-ASCII (Japanese and the like) and characters such as < > & readable, as the old serializer did.
+        static readonly JsonSerializerOptions WriteOptions = new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+        public static string Write(object value) => JsonSerializer.Serialize(value, WriteOptions);
 
         public static Dictionary<string, object> Read(string text, int longest = 2 << 20)
         {
-            try { return new JavaScriptSerializer { MaxJsonLength = longest }.DeserializeObject(text) as Dictionary<string, object> ?? new Dictionary<string, object>(); }
-            catch (Exception e) when (e is ArgumentException || e is InvalidOperationException) { return new Dictionary<string, object>(); }
+            try
+            {
+                using (var doc = JsonDocument.Parse(text))
+                    return Node(doc.RootElement) as Dictionary<string, object> ?? new Dictionary<string, object>();
+            }
+            catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is JsonException) { return new Dictionary<string, object>(); }
+        }
+
+        /// <summary>Turns parsed JSON into the same shapes the old serializer produced: maps, object[] arrays and int/bool/string values.</summary>
+        static object Node(JsonElement e)
+        {
+            switch (e.ValueKind)
+            {
+                case JsonValueKind.Object:
+                    var map = new Dictionary<string, object>();
+                    foreach (var p in e.EnumerateObject()) map[p.Name] = Node(p.Value);
+                    return map;
+                case JsonValueKind.Array:
+                    var list = new List<object>();
+                    foreach (var x in e.EnumerateArray()) list.Add(Node(x));
+                    return list.ToArray();
+                case JsonValueKind.String: return e.GetString();
+                case JsonValueKind.True: return true;
+                case JsonValueKind.False: return false;
+                case JsonValueKind.Number:
+                    if (e.TryGetInt32(out int i)) return i;
+                    if (e.TryGetInt64(out long l)) return l;
+                    return e.GetDouble();
+                default: return null;
+            }
         }
 
         public static string Str(this Dictionary<string, object> d, string key) => d.TryGetValue(key, out var v) ? v as string : null;
@@ -71,6 +103,21 @@ namespace HapticDeck
             int column = Array.IndexOf(Codes, _code) - 1;
             string s = column >= 0 && Table.TryGetValue(text, out var row) ? (string)((object[])row)[column] : text;
             return name == null ? s : s.Replace("{" + name + "}", Convert.ToString(value));
+        }
+    }
+
+    /// <summary>Whether the user has accepted the disclaimer. Raise the number when its meaning changes.</summary>
+    public static class Consent
+    {
+        static string Saved => Path.Combine(Assets.DataDir, "agreed-1");
+        static volatile bool _given = File.Exists(Saved);
+        public static bool Given => _given;
+
+        public static void Give()
+        {
+            _given = true;
+            try { Directory.CreateDirectory(Assets.DataDir); File.WriteAllText(Saved, ""); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { Log.Warn(e.Message); }
         }
     }
 

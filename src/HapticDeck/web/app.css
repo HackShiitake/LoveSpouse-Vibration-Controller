@@ -27,6 +27,8 @@
 html, body { height: 100%; }
 body {
   color: var(--text); overflow: hidden; font: 13.5px/1.55 var(--font); -webkit-tap-highlight-color: transparent;
+  /* Android hands the system-bar sizes in through these (0 everywhere else), so controls keep clear of them. */
+  padding: var(--sat, 0) var(--sar, 0) var(--sab, 0) var(--sal, 0);
   background:
     radial-gradient(60% 48% at 6% 4%, var(--w1), transparent 72%),
     radial-gradient(46% 52% at 98% 88%, var(--w4), transparent 74%),

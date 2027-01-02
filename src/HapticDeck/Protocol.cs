@@ -41,6 +41,18 @@ namespace HapticDeck
 
         public static byte[] Frame(byte command) => Encode(Address, new[] { command });
 
+        // The toy only reacts when the encoded frame sits at the right offset in the advertisement. The
+        // official app reaches that offset with an extra service-UUID element; broadcasting from a PC (and
+        // the proven ReleaseV1.1 build) has no such element, so three leading zero bytes take its place.
+        // Without them the toy ignores the packet — which is why plain Frame(...) alone drove nothing.
+        public static byte[] Broadcast(byte command)
+        {
+            var frame = Frame(command);
+            var data = new byte[3 + frame.Length];
+            frame.CopyTo(data, 3);
+            return data;
+        }
+
         static byte[] Encode(byte[] address, byte[] payload)
         {
             int body = 18 + address.Length + payload.Length;
